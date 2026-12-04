@@ -15,7 +15,7 @@ Input: affinity_transect.csv (written from Htz_transition's qout/fort.99), with
 columns P, T and n_<phase>, A_<phase> (kJ/mol-atom, HeFESTo sign: positive =
 undersaturated) and F_<phase> (0 present, 1 minimised affinity, 3 not evaluated).
 
-Usage (defaults: generated/affinity_transect.csv -> generated/fig_affinity_vs_extrapolation.pdf):
+Usage (defaults: source/affinity_transect.csv -> generated/fig_affinity_vs_extrapolation.pdf):
     python fig_affinity_vs_extrapolation.py [path/to/affinity_transect.csv] [out.pdf]
 """
 import sys
@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot_style import apply_style  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / 'generated' / 'affinity_transect.csv'
+CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / 'source' / 'affinity_transect.csv'
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / 'generated' / 'fig_affinity_vs_extrapolation.pdf'
 
 PHASES = ['garnet', 'gamma-iron', 'akimotoite']

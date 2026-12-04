@@ -185,17 +185,20 @@ def hold_projection(ht=None, T_hold=250.0, n_short=3, phi=None, npts=400,
     return out
 
 
-def make_hold_figure(fname="hydrothermal_hold_projection"):
+def make_hold_figure(fname="hydrothermal_hold_projection", big=False):
     """Chapter 2: single panel, the 250 C holds with first-order and diffusion
     projections calibrated on the three 5 h steps (bounding-method central
-    values; shaded bands from the lower- and upper-bound series)."""
+    values; shaded bands from the lower- and upper-bound series).
+    big=True: larger text (for slides/posters); same data and layout."""
     ht = load_ht()
+    fs_small, fs_label, fs_tick = (14, 17, 15) if big else (8, 10, 10)
     r = {c: hold_projection(ht, col=c) for c in ("F", "F_LB", "F_UB")}
     c = r["F"]
-    fig, ax = plt.subplots(figsize=(6.5, 4.8), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(8.5, 6.2) if big else (6.5, 4.8),
+                           constrained_layout=True)
     ax.errorbar(c["t_obs"], c["F_obs"],
                 yerr=[c["F_obs"] - r["F_LB"]["F_obs"], r["F_UB"]["F_obs"] - c["F_obs"]],
-                fmt="ko", ms=6, capsize=2, label="observed (bounding method)",
+                fmt="ko", ms=8 if big else 6, capsize=2, label="observed (bounding method)",
                 zorder=3)
     for m, col, lab in [("F1 first order", "tab:red", "first-order conversion"),
                         ("D3 sphere diffusion", "tab:blue", "volume diffusion (sphere)")]:
@@ -204,14 +207,15 @@ def make_hold_figure(fname="hydrothermal_hold_projection"):
         ax.fill_between(c["t_curve"], np.minimum(lo, hi), np.maximum(lo, hi),
                         color=col, alpha=0.15, lw=0)
         mm = c["models"][m]
-        ax.plot(c["t_curve"], mm["curve"], color=col, lw=2,
+        ax.plot(c["t_curve"], mm["curve"], color=col, lw=2.5 if big else 2,
                 label=f"{lab}: F = {mm['F_end']:.3f}")
     ax.axvspan(0, c["t_obs"][3], color="0.92", zorder=0)
     ax.text(c["t_obs"][3] / 2, c["F_obs"][-1], "calibration\n(3 × 5 h)",
-            ha="center", va="top", fontsize=8, color="0.4")
-    ax.set_xlabel("time at 250 °C (h)")
-    ax.set_ylabel(r"cumulative $^3$He fraction $F$")
-    ax.legend(fontsize=8, loc="lower right")
+            ha="center", va="top", fontsize=fs_small, color="0.4")
+    ax.set_xlabel("time at 250 °C (h)", fontsize=fs_label)
+    ax.set_ylabel(r"cumulative $^3$He fraction $F$", fontsize=fs_label)
+    ax.tick_params(labelsize=fs_tick)
+    ax.legend(fontsize=fs_small, loc="lower right")
     for ext in ("png", "pdf"):
         fig.savefig(OUTDIR / f"{fname}.{ext}", dpi=200)
     return fig, r
@@ -220,6 +224,7 @@ def make_hold_figure(fname="hydrothermal_hold_projection"):
 if __name__ == "__main__":
     ht = load_ht()
     _, proj = make_hold_figure()
+    make_hold_figure("hydrothermal_hold_projection_bigtext", big=True)
     summ = dict(history=history_test(ht),
                 hold_projection={c: {m: {k: v for k, v in d.items() if k != "curve"}
                                      for m, d in p["models"].items()}

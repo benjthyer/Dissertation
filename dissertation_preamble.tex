@@ -19,6 +19,11 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}        % improved justification
+% No widows/orphans: forbid a page break after the first line of a paragraph
+% (club/orphan) or before its last line (widow), including around displays.
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \usepackage{textcomp}         % \textperthousand (per mille, U+2030) below --
                                % most other common unicode punctuation (curly
                                % quotes, en/em dash, degree, plus-minus,
@@ -136,7 +141,7 @@
   linkcolor  = NavyBlue,
   citecolor  = OliveGreen,
   urlcolor   = Maroon,
-  pdftitle   = {From Surface to Core},
+  pdftitle   = {Recipes for Rare Metals},
   pdfauthor  = {Ben Thyer},
 ]{hyperref}
 \usepackage{doi}
@@ -185,7 +190,12 @@
                               % this, biblatex only offers its own
                               % \parencite/\textcite commands.
 ]{biblatex}
-\addbibresource{references.bib}   % master .bib file — keep alongside dissertation.tex
+\addbibresource{references.bib}
+
+% Shared paper/thesis text: \ThesisOr{<thesis>}{<paper>} prints the thesis variant here
+% (internal cross-references in place of citations to thyer2026*). The shared bodies
+% \providecommand the paper variant for the standalone manuscripts. Added 2026-11-06.
+\newcommand{\ThesisOr}[2]{#1}   % master .bib file — keep alongside dissertation.tex
 
 % --- Header / footer ---------------------------------------------------------
 \usepackage{fancyhdr}
@@ -221,6 +231,23 @@
 % \titleformat{\chapter}[display]
 %   {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
 % \titlespacing*{\chapter}{0pt}{40pt}{20pt}
+
+% --- Section numbering depth --------------------------------------------------
+% caltech_thesis.cls sets secnumdepth=3, but memoir's \mainmatter resets
+% secnumdepth to \maxsecnumdepth, which memoir defaults to `section`. That left
+% subsections unnumbered, so \ref{} to a subsection label printed the parent
+% section's number (2.1 instead of 2.1.1). Numbering subsections fixes that;
+% subsubsections stay unnumbered (a \ref to one gives its parent subsection).
+% Added 2026-11-06.
+\maxsecnumdepth{subsection}
+
+% \sssref{label}: cross-reference to an (unnumbered) subsubsection. Prints the
+% parent subsection's number followed by the subsubsection's title in italics,
+% e.g. \S\sssref{sec:affinity} -> "§4.3.2 Affinity-aware abundance loss".
+% Both parts link to the subsubsection itself. Write the prefix (\S or
+% Section~) yourself, as with \ref. Robust, so it is safe in captions.
+% Shared paper bodies \providecommand a plain-\ref fallback for standalone builds.
+\DeclareRobustCommand{\sssref}[1]{\ref{#1}~\emph{\nameref{#1}}}
 
 % --- Per-chapter Supplementary Information (SI) -------------------------------
 % Each chapter's SI (Chapter<N>/chapter<N>_SI.tex) is \input{} immediately
@@ -286,6 +313,8 @@
   % section 5.1 share the anchor "section.5.1" (pdfTeX "destination with the
   % same identifier" warning) and links to the SI section land in the chapter.
   \renewcommand{\theHsection}{\thechapter.\arabic{section}s}
+  % SI subsections read "5.1.2s" rather than the inherited "5.1s.2".
+  \renewcommand{\thesubsection}{\thechapter.\arabic{section}.\arabic{subsection}s}
 }{}
 
 % --- Appendix ----------------------------------------------------------------

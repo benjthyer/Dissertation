@@ -135,6 +135,7 @@ def plot_full(outname, use_asymmetric):
     plt.title('Win-06-01b Goethite Apparent Helium Diffusivities')
     fig.tight_layout()
     fig.savefig(os.path.join(OUTDIR, outname), dpi=300)
+    fig.savefig(os.path.join(OUTDIR, os.path.splitext(outname)[0] + '.png'), dpi=300)
     plt.close(fig)
 
 
@@ -181,6 +182,7 @@ def plot_zoom(outname, use_asymmetric, fit):
     plt.title('Win-06-01b Goethite Apparent Helium Diffusivities')
     fig.tight_layout()
     fig.savefig(os.path.join(OUTDIR, outname), dpi=300)
+    fig.savefig(os.path.join(OUTDIR, os.path.splitext(outname)[0] + '.png'), dpi=300)
     plt.close(fig)
 
 

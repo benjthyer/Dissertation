@@ -51,7 +51,8 @@ import matplotlib.pyplot as plt
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
-from plot_style import diffusivity_errorbar  # noqa: E402
+from plot_style import diffusivity_errorbar, _enable_png_sidecar  # noqa: E402
+_enable_png_sidecar()  # also write .png beside each .pdf (fonts here are set locally, so no apply_style())
 import matplotlib as mpl  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
 

@@ -1,7 +1,7 @@
 """
 Plot the HeFESTo emulator benchmark from a saved CSV (no model, no GPU needed).
 
-Reads generated/performance_results1.csv, written by performance_benchmarking.py
+Reads source/laptop_performance/performance_results1.csv, written by performance_benchmarking.py
 (columns: Batch Size, GPU Emulator, CPU Emulator, and GPU/CPU Properties
 (isomorphic | metamorphic | +fast)), and writes 300 dpi PDFs to generated/:
 
@@ -15,8 +15,8 @@ masked here, as are any NaN rows from an interrupted run.
 
 Usage
     python performance_benchmarking_plot_only.py
-    python performance_benchmarking_plot_only.py --csv generated/performance_results.csv
-    python performance_benchmarking_plot_only.py --csv generated/performance_results.csv --buildup
+    python performance_benchmarking_plot_only.py --csv source/laptop_performance/performance_results.csv
+    python performance_benchmarking_plot_only.py --csv source/laptop_performance/performance_results.csv --buildup
         # five cumulative wall-time figures: GPU emulator; + CPU emulator;
         # + CPU isomorphic; + metamorphic; + fast  (performance_buildup_*.pdf)
 """
@@ -31,6 +31,7 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
 OUT_DIR = HERE / 'generated'
+DATA_DIR = HERE / 'source' / 'laptop_performance'
 
 VARIANTS = ('isomorphic', 'metamorphic', '+fast')
 # Colour = what is being timed (emulator, then the three property variants in order of
@@ -136,7 +137,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--buildup', action='store_true',
                     help='write the step-by-step build-up wall-time figures instead of the usual three')
-    ap.add_argument('--csv', type=Path, default=OUT_DIR / 'performance_results1.csv')
+    ap.add_argument('--csv', type=Path, default=DATA_DIR / 'performance_results1.csv')
     ap.add_argument('--out-dir', type=Path, default=OUT_DIR)
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)

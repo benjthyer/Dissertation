@@ -1,7 +1,7 @@
 """
 Benchmark: PetThermoTools (alphaMELTS) isobaric cooling paths vs. the nGibbs MELTS emulator.
 
-Two independent parts, each writing its own CSV to generated/:
+Two independent parts, each writing its own CSV (measurements -> source/laptop_performance/):
 
   ptt     benchmark_results_ptt_scaling.csv
           PTT full equilibration on isobaric MELTS 1.0.2 cooling paths
@@ -17,7 +17,7 @@ Two independent parts, each writing its own CSV to generated/:
           plot_benchmark_combined.py extrapolates that line.
 
   ngibbs  benchmark_results_ngibbs_melts.csv
-          MELTS102EmulatorCPU.ForwardMB(outputs=['ptt_out']) on N rows of the
+          make_ngibbs('MELTS102').ForwardMB(outputs=['ptt_out']) on N rows of the
           same kind of cooling path (N = 16 ... 262144, the batch sizes of the
           HeFESTo emulator benchmark; one path holds 201 rows), then
           PetThermoTools' calc_phase_props_MELTS_parallel on its
@@ -50,7 +50,7 @@ import contextlib
 import multiprocessing
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-OUT_DIR = SCRIPT_DIR / "generated"
+OUT_DIR = SCRIPT_DIR / "source" / "laptop_performance"   # raw measurements, not generated output
 
 # ---- Benchmark settings -------------------------------------------------- #
 T_START_C   = 1200.0
@@ -255,8 +255,9 @@ if __name__ == "__main__":
     if part in ("all", "ngibbs"):
         from petthermotools.MELTS import calc_phase_props_MELTS_parallel
         from petthermotools.core_config import MAX_WORKERS
-        from ngibbs.engine.models import MELTS102EmulatorCPU
+        from ngibbs import make_ngibbs
 
+        MELTS102EmulatorCPU = make_ngibbs('MELTS102', device='cpu')   # built once, outside the timed loop
         headers = ["Pressure(System_main)", "Temperature(System_main)"] + list(MORB.keys())
         # Warm-up so the first timed call doesn't carry one-off init cost
         MELTS102EmulatorCPU.ForwardMB(path_rows(all_comps.iloc[:1], STEPS_PER_PATH), headers=headers, outputs=["ptt_out"])

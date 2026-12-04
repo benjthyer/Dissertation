@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+%\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist{nosep, leftmargin=1.4em}
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+
+\newcommand{\entry}[2]{\textbf{#1} \hfill #2\par}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\LARGE\bfseries Ben J. Thyer (Ph.D. expected Dec 2026)}\\[0.4em]
+  benjthyer@gmail.com \,$\cdot$\, +1 626-944-2248 \,$\cdot$\, https://github.com/benjthyer \,$\cdot$\, 0000-0002-5341-0316
+\end{center}
+
+% ---------- Summary ----------
+\section*{Research Summary}
+Geochemist, igneous petrologist, and software engineer studying planetary interiors,
+magmatic and hydrothermal processes, and the chemistry of interplanetary dust as observed by Time-of-Flight (TOF) mass spectrometry 
+on NASA's Cassini spacecraft and the upcoming Europa Clipper mission. My tools include machine learning, (U-Th)/He and U/Pb geochronology, 
+thermodynamic modeling, and geologic field studies. 
+
+% ---------- Education ----------
+\section*{Education}
+\entry{Ph.D., Geology; California Institute of Technology}{Expected Dec 2026}
+Thesis: \textit{Recipes for Rare Metal Ores: Magmas, Metasomatism, and Meteoric
+Mobilization via Sulfide/Goethite (U-Th)/He Geochronology and ML-Accelerated
+Thermodynamic Modeling}. \\ Advisors: Paul Asimow and Ken Farley. Committee: Claire Bucholz, Zachary Ross, and Paulo Vasconcelos.
+
+\medskip
+\entry{B.S., Geology; B.A., Music, University of North Carolina at Chapel Hill}{2020}
+GPA: 3.942, Phi Beta Kappa, Class Rank: 239/7129 \\
+Undergraduate thesis: \textit{Insights from Zircon Geochronology and Trace Element 
+Geochemistry on the Interplay of Plutonism and Volcanism within the Mount Princeton Magmatic Complex of Central Colorado}. Advisors: Ryan Mills, Drew Coleman.
+
+% ---------- Manuscripts ----------
+\section*{Manuscripts in Preparation}
+\begin{enumerate}
+  \item \textbf{[Thyer, B.]}, Treffkorn, J., Farley, K. A simple method for helium step-heat
+    experiments at high water or sulfur fugacity. Target: \textit{Geochronology}
+  \item \textbf{[Thyer, B.]}, Treffkorn, J., Farley, K. Helium Step Heats on Goethite at Water 
+  Saturated Conditions Show Diffusive Helium Loss and High Retentivity at Surface Temperatures. Target: \textit{Geochimica et Cosmochimica Acta}.
+  \item  Seaton, K., \textbf{[Thyer, B]}, Henderson, B., Cardwell, H., Chandra, S., Kempf, S., Bouwman, J., Asimow, P., Cable, M. L.
+  Detection of Ammonium Sourced from Enceladus by the Cassini Cosmic Dust Analyzer. Target: \textit{Nature Astronomy}.
+  \item \textbf{[Thyer, B.]}, Asimow, P. nGibbs: Fast Phase Equilibria and Material Property Calculations for Multicomponent 
+  Silicate Systems via Deep Learning. Target: \textit{Geochemistry, Geophysics, Geosystems}.
+  \item \textbf{[Thyer, B.]}, Mills, R., Coleman, D. Zircon Geochronology Reveals the Interplay of Plutonism, Volcanism, and Metasomatism within the 
+  Mount Princeton Magmatic Complex of Central Colorado. Target: \textit{Geology}.
+\end{enumerate}
+
+% ---------- Software ----------
+\section*{Software}
+\begin{itemize}
+  \item \textbf{nGibbs}: Neural network emulator of HeFESTo and MELTS thermodynamic calculations for silicate phase
+    equilibria. 
+    https://github.com/benjthyer/nGibbs \,$\cdot$\, https://doi.org/10.5281/zenodo.20766922
+  \item \textbf{DustMAP}: Automated mass calibration for TOF mass spectrometry by peak mass correlations with a 
+    four-stage machine learning pipeline for Cassini Cosmic Dust Analyzer time-of-flight mass spectra. https://doi.org/10.5281/zenodo.18895489. 
+\end{itemize}
+
+% ---------- Research experience ----------
+\section*{Research Experience}
+\begin{itemize}
+  \item \textbf{Helium diffusion and geochronology.} Developed a silica-ampoule step-heating method
+    to stabilize hydrous and sulfide phases during helium step heat experiments and applied it to goethite and sulfides.
+  \item \textbf{Thermodynamic and ML modeling.} Built a deep-learning emulator for free-energy
+    minimization in multicomponent silicate systems.
+  \item \textbf{Machine learning in mass spectrometry.} Built the DustMAP pipeline and analyzed 13 years of
+    Cassini CDA data to build a database of Enceladian ice and interplanetary dust chemistry.
+  \item \textbf{Field geology.} Field mapping of the Bushveld Layered Intrusion at Draaikraal, Mpumalanga (2023). 
+  Field mapping course at the University of St. Andrews, Scotland (2019). Sampling of the Mount Princeton Magmatic Complex, Colorado (2019).
+
+\end{itemize}
+
+% ---------- Skills ----------
+\section*{Technical Skills}
+Python, SLURM/HPC, SPICE/NAIF, Git, R, PyTorch, vacuum line chemistry, 
+ICPMS, SEM, CA-ID-TIMS, noble gas mass spectrometry, clean lab chemistry, field mapping and sampling.
+
+% ---------- Presentations ----------
+\section*{Presentations}
+\begin{itemize}
+  \item The Astrobiology Science Conference (AbSciCon), Madison, WI. 2026. \textit{Chemically Mapping Saturn's Outer Rings with DustMAP: 
+  an Automated Mass Calibration and Categorization Pipeline for TOF Mass Spectra}. Poster, presented by Marshall Seaton.
+  \item Goldschmidt Conference, Chicago, IL. 2024. \textit{Helium Diffusivity Measurements Under Hydrothermal Conditions Indicate 
+  High Retentivity of Helium in Goethite at Surface Temperatures}. Oral Presentation.
+  \item American Geophysical Union (AGU), San Francisco, CA. 2023. \textit{High Helium Retention, Activation Energy, and 
+  Apparent Multiple Diffusion Domain (MDD) Systematics in Pyrite: Implications for Ore Genesis Geochronology}. Poster.
+  \item Geological Society of America (GSA), Denver, CO. 2022. \textit{The Potential of Pyrite as a U-Th Thermochronometer}. Oral Presentation.
+  \item Geological Society of America (GSA), Denver, CO. 2022. \textit{Recovering 'Phantom Melts' with Cumulate Inversion Using Melts Thermodynamic 
+  Modelling and Machine Learning}. Oral Presentation.
+\end{itemize}
+
+% ---------- Awards ----------
+\section*{Awards and Funding}
+\begin{itemize}
+  \item Graduate Research Fellowship with the Schmidt Academy for Software Engineering, 2026.
+  \item Pignatiello Grant for Undergraduate Research, 2019-2020.
+\end{itemize}
+
+% ---------- Teaching ----------
+\section*{Teaching and Service}
+\begin{itemize}
+  \item Reviewer for \textit{Journal of Geophysical Research}, 2026; \textit{Geochemistry, Geophysics, Geosystems}, 2025.
+  \item Mentor for the Caltech Summer Undergraduate Research Fellowship (SURF) program.
+  \item Teaching Assistant for Ge/Ch 127, Nuclear Chemistry. Instructor: Don Burnett, Caltech, 2025. 
+  \item Teaching Assistant for Ge 115a, Petrology and Petrography: Igneous Petrology. Instructor: Ed Stolper, Caltech, 2024. 
+  \item Resident Associate for Dabney House, Caltech, 2021-2023. Mentoring $\sim$30 undergraduates.
+  \item Teaching Assistant for Ge 16, First-year Seminar: Earthquakes. Instructor: Joann Stock, Caltech, 2023. 
+  %\item Teaching Assistant for Ge 217, Radiogenic Isotopes Seminar. Instructor: Ken Farley, Caltech, 2022. 
+\end{itemize}
+
+\end{document}

@@ -36,8 +36,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from ngibbs_thesis_plots import (FAMILIES, FS, LAND_W, MELTS_STANDARDS, MELTS_VARIANT, _fonts, _save, _tex,
-                                 _restrict_to_training)
+from ngibbs_thesis_plots import (FAMILIES, FS, LAND_W, MELTS_VARIANT, _fonts, _save, _tex,
+                                 _restrict_to_training, get_api, routed_sub)
 
 LIQ_MIN = 0.01  # minimum liquid mass fraction of the system for a row to be drawn
 OTHERS = ['TiO2', 'Al2O3', 'Cr2O3', 'Fe2O3', 'FeO', 'MgO', 'CaO', 'Na2O', 'K2O', 'P2O5', 'H2O']
@@ -80,28 +80,28 @@ def _ngibbs_liquid(api, emu, sysmain, bulk):
 
 
 def main(out_dir: Path, use_gpu: bool):
-    import ngibbs.engine.models as models
     from ngibbs.deployment_tests.melts_comparison import read_system_main, read_bulk_comp
-    suffix = 'GPU' if use_gpu and torch.cuda.is_available() else 'CPU'
+    device = 'cuda' if use_gpu and torch.cuda.is_available() else 'cpu'
 
     curves = {}
     for rock, name in ROCK_FAMILY.items():
         fam = FAMILIES[name]
-        api = getattr(models, f"{fam['singleton']}{suffix}")
-        sub = api.cr if MELTS_VARIANT == 'Cr' else api.nocr
-        rock_dir = MELTS_STANDARDS / fam['std_version'] / MELTS_VARIANT / rock
+        api = get_api(fam['model'], device)
+        rock_dir = api.standard_workspace_dir / MELTS_VARIANT / rock
         if not rock_dir.exists():
             warnings.warn(f'missing MELTS standard {rock_dir}')
             continue
-        emu = sub.isothermal_emulator
         sysmain = read_system_main(rock_dir)
+        bulk = read_bulk_comp(rock_dir)
+        sub = routed_sub(api, bulk)      # Cr or NoCr, as ForwardMB routes this bulk composition
+        emu = sub.isothermal_emulator
         # Both curves are drawn only where the emulator was trained.
         path = _restrict_to_training(
-            {'sysmain': sysmain, 'bulk': read_bulk_comp(rock_dir)}, emu,
+            {'sysmain': sysmain, 'bulk': bulk}, emu,
             {'Pressure(System_main)': sysmain['Pressure'].values,
              'Temperature(System_main)': sysmain['Temperature'].values}, rock)
         curves[rock] = (_melts_liquid(rock_dir, path['sysmain']),
-                        _ngibbs_liquid(api, emu, path['sysmain'], path['bulk']))
+                        _ngibbs_liquid(sub, emu, path['sysmain'], path['bulk']))
         print(f'  {rock} ({fam["label"]}): {len(curves[rock][0]["SiO2"])} alphaMELTS / '
               f'{len(curves[rock][1]["SiO2"])} nGibbs liquid rows')
 
@@ -128,12 +128,14 @@ def main(out_dir: Path, use_gpu: bool):
     fig.supxlabel(f'{_tex("SiO2")} in liquid (wt%)', fontsize=FS['label'])
     fig.supylabel('oxide in liquid (wt%)', fontsize=FS['label'])
     _save(fig, out_dir / 'liquid_harker_MELTS.pdf')
+    _save(fig, out_dir / 'liquid_harker_MELTS.png')
+
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out-dir', default=str(Path(__file__).resolve().parent / 'generated'))
-    ap.add_argument('--gpu', action='store_true', help='use the GPU singletons when CUDA is available')
+    ap.add_argument('--gpu', action='store_true', help='use the GPU models when CUDA is available')
     args = ap.parse_args()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)

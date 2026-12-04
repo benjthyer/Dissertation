@@ -145,6 +145,7 @@ def make_plot(outname, use_asymmetric):
               handlelength=1.8, labelspacing=0.3, borderpad=0.4)
     fig.tight_layout()
     fig.savefig(os.path.join(OUTDIR, outname), dpi=300)
+    fig.savefig(os.path.join(OUTDIR, os.path.splitext(outname)[0] + '.png'), dpi=300)
     plt.close(fig)
 
 

@@ -3181,3 +3181,21 @@ Backups of the six edited .tex files are in the local VM at $HOME/bak_1104.
 - `Chapter1/Writing/chapter1_SI_body.tex`: removed the section "Sample Preparation and SEM Imaging of Buffered and Decomposed Sulfides" (4 paragraphs, label `sem-imaging-of-buffered-and-decomposed-sulfides`), which followed the in-situ λ section.
 - `Chapter3/Writing/HeInSulfides_SI_body.tex`: inserted that section verbatim (label unchanged) as the first SI section, ahead of the Cu/Pb sulfide section, because the main text cites it first (Fig. `fig:ch3-sulfide-sem-grid`, ~l. 153); added it to the header "Contents" comment.
 - The four existing `\ref{sem-imaging-of-buffered-and-decomposed-sulfides}` calls in `HeInSulfides_Main_Body.tex` now point within Chapter 3; there are no hard-coded section numbers in either chapter. The Tube paper SI never held this section. Backups in local VM `$HOME/bak_1105b`.
+
+## 2026-11-06 — Subsections numbered so \ref gives 2.1.1
+
+- Cause: `caltech_thesis.cls` sets `secnumdepth`=3, but memoir's `\mainmatter` resets `secnumdepth` to `\maxsecnumdepth` (memoir default: `section`), so subsections were unnumbered and `\ref` to them printed the parent section number.
+- `dissertation_preamble.tex`: added `\maxsecnumdepth{subsection}` (new "Section numbering depth" block before the SI block). Subsection headings now show numbers; subsubsections stay unnumbered (a `\ref` to one gives its parent subsection's number).
+- `ChapterSI` environment: `\thesubsection` → `<ch>.<sec>.<subsec>s` (e.g. 5.1.2s) instead of the inherited 5.1s.2.
+- Verified with a minimal memoir+hyperref test; the full thesis was not built here (no siunitx in the local VM). Backup: `dissertation_preamble.tex.pre_subsecnum_20261106`.
+
+## 2026-11-06b — \sssref for references to unnumbered subsubsections
+
+- `dissertation_preamble.tex`: new robust macro `\sssref{label}` → `\ref{label}~\emph{\nameref{label}}`, e.g. `\S\sssref{sec:affinity}` → "§4.x.y *Affinity-aware abundance loss*". The prefix (`\S` / `Section~`) stays in the text. Safe in captions/LoF (tested).
+- Converted 19 `\ref`s that pointed at subsubsections: Ch1 SI (1), Ch2 SI merged (2), GoethitePaper_body (2), Ch3 geochron tables (3, incl. a caption), HeInSulfides_Main_Body (3), Ch4 main body (7: mb-reg, mb-lagrange ×2, mb-iter, affinity ×2, state-var-sampling), Ch5 body (1).
+- `GoethitePaper_body.tex` is shared with the standalone paper, so it now `\providecommand`s `\sssref` as plain `\ref` (subsubsections are numbered in the copernicus build).
+- Not converted: `ngibbs_methods.tex` (not \input anywhere); `sec:pxsp` in Ch4 (a higher-level heading in the main body).
+- Backups: `*.pre_sssref_20261106` next to each edited file.
+
+## 2026-11-09: photo-60 schematic -- "viscous" instead of "plastic"
+- `Chapter5/Figures/fig_photo60_deformation.py` (backup `.pre_viscous_20261109`): stage (2) label now "Synmagmatic viscous deformation produces sigmoid geometry" (panel label and docstring). `generated/photo60_deformation_schematic.{pdf,png}` regenerated. The Chapter 5 text and figure caption contain no "plastic", so nothing else changed.

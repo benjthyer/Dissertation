@@ -65,11 +65,17 @@ SAMPLE_META = {
     'LVCOPy230630':      dict(label='Pyrite: LVCOPy230630 (Leadville, 200 µm)', marker='o', color='tab:blue', fit_key='LVCO'),
     'BigLVCOPy230707':   dict(label='Pyrite: BigLVCOPy230707 (Leadville, 400 µm)', marker='o', color='tab:cyan', fit_key=None),
     '112123LVCOPyIrr':   dict(label='Pyrite: 112123LVCOPyIrr (Leadville, S-isolated)', marker='o', color='tab:purple', fit_key=None),
-    'Rustenburg Pyrite': dict(label='Pyrite: Rustenburg (4He)', marker='D', color='tab:orange', fit_key='Rust'),
+    'Rustenburg Pyrite': dict(label='Pyrite: Rustenburg (4He)', marker='D', color='tab:orange', fit_key='Rust', isotope='4'),
     'SalAspIrr':         dict(label='Arsenopyrite: 112123SalAspIrr', marker='s', color='tab:green', fit_key=None),
     'GalTS230630':       dict(label='Galena: GalTS230630', marker='X', color='tab:red', fit_key=None),
     'CCpTS230630':       dict(label='Chalcopyrite: CCpTS230630', marker='v', color='tab:brown', fit_key='CCp'),
 }
+
+# Measured He isotope per sample: proton-irradiated 3He everywhere except
+# Rustenburg, which is a natural 4He step-heat.
+def _isotope(meta):
+    return meta.get('isotope', '3')
+
 
 # Pyrites shown together on the combined delta plot, all referenced to the
 # shared LVCO line (see module docstring) regardless of each sample's own
@@ -136,9 +142,10 @@ def plot_sample_arrhenius(df, sample, meta, ref_key, regressions):
     ax1.set_ylabel(r'$\ln(D/a^2)$ (s$^{-1}$)')
     ax1.grid(alpha=0.3)
     ax1.legend(fontsize=10)
-    ax1.set_title(f'{sample}: Apparent 3He Diffusivity')
+    ax1.set_title(f'{sample}: Apparent $^{_isotope(meta)}$He Diffusivity')
     fig.tight_layout()
     fig.savefig(os.path.join(OUTDIR, f'{_safe_name(sample)}_arrhenius.pdf'), dpi=300, bbox_inches='tight')
+    fig.savefig(os.path.join(OUTDIR, f'{_safe_name(sample)}_arrhenius.png'), dpi=300, bbox_inches='tight')
     plt.close(fig)
 
 
@@ -162,13 +169,14 @@ def plot_sample_delta(df, sample, meta, ref_key, regressions):
     diffusivity_errorbar(ax, fim[order], delta[order], lb[order], ub[order],
                          meta['color'], meta['marker'], normal_alpha=0.7)
     ax.axhline(0, color='black', linestyle='--', linewidth=1)
-    ax.set_xlabel(r'Cumulative $^3$He Yield, $F_i$')
+    ax.set_xlabel(f'Cumulative $^{_isotope(meta)}$He Yield, $F_i$')
     ax.set_ylabel(r'$\Delta = \ln(D/a^2)_\mathrm{meas} - \ln(D/a^2)_\mathrm{ref}$')
     ax.grid(alpha=0.3)
     ref_sample = regressions[ref_key]['sample']
     ref_note = 'own regression' if meta['fit_key'] == ref_key else f'{ref_sample} reference'
     ax.set_title(f'{sample}: Delta Plot\n(referenced to {ref_note}, Ea={m["Ea_kcal_mol"]:.1f} kcal/mol)')
     fig.tight_layout()
+    fig.savefig(os.path.join(OUTDIR, f'{_safe_name(sample)}_delta.png'), dpi=300, bbox_inches='tight')
     fig.savefig(os.path.join(OUTDIR, f'{_safe_name(sample)}_delta.pdf'), dpi=300, bbox_inches='tight')
     plt.close(fig)
 
@@ -195,6 +203,8 @@ def plot_pyrite_delta_compilation(cache, regressions):
     fig.tight_layout()
     outpath = os.path.join(OUTDIR, 'Pyrite_delta_compilation.pdf')
     fig.savefig(outpath, dpi=300, bbox_inches='tight')
+    fig.savefig(os.path.join(OUTDIR, 'Pyrite_delta_compilation.png'), dpi=300, bbox_inches='tight')
+
     plt.close(fig)
     print(f"Wrote {outpath}")
 

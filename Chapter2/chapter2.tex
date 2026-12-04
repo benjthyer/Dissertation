@@ -50,7 +50,8 @@
 % --- Chapter abstract / summary -----------------------------------------------
 \begin{quote}
   \itshape
-  \input{Chapter2/Writing/chapter2_abstract}
+  % 2026-11-05: abstract now shared with the GCA paper. Previous: chapter2_abstract
+  \input{Chapter2/Writing/GoethitePaper_abstract}
 \end{quote}
 
 % --- Author contributions (CRediT) ---------------------------------------------
@@ -60,4 +61,7 @@
 % --- Shared body (Introduction through Conclusions) ---------------------------
 % Figures for this chapter live in Chapter2/Figures/{source,generated}/ (see
 % the \graphicspath entry in dissertation_preamble.tex).
-\input{Chapter2/Writing/chapter2_body}
+% 2026-11-05: body now IS the GCA paper body (GoethitePaper_body.tex).
+% Thesis-only material formerly in chapter2_body.tex was moved to the supplement
+% (Chapter2/Writing/chapter2_SI_merged.tex). Previous: \input{Chapter2/Writing/chapter2_body}
+\input{Chapter2/Writing/GoethitePaper_body}

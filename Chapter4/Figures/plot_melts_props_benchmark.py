@@ -1,7 +1,7 @@
 """
 Wall time of the MELTS 1.0.2 phase-property calculation on an nGibbs-predicted assemblage table.
 
-Reads generated/benchmark_results_ngibbs_props.csv, written by
+Reads source/laptop_performance/benchmark_results_ngibbs_props.csv, written by
 petthermotools/Unit_tests/benchmark_ngibbs_props.py (fixed MORB, balanced P-T grid over
 2-10 kbar and 900-1400 C, N = 128 ... 32768), and writes generated/benchmark_melts_props_time.pdf.
 
@@ -27,7 +27,7 @@ from performance_benchmarking_plot_only import FIGSIZE, RC
 
 HERE = Path(__file__).resolve().parent
 OUT_DIR = HERE / 'generated'
-CSV = OUT_DIR / 'benchmark_results_ngibbs_props.csv'
+CSV = HERE / 'source' / 'laptop_performance' / 'benchmark_results_ngibbs_props.csv'
 
 # (label, time column or callable, colour)
 SERIES = (

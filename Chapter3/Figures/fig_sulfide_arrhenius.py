@@ -1,17 +1,15 @@
 """
 Combined Arrhenius compilation of the three Leadville pyrite step-heat
-experiments and the arsenopyrite step-heat experiment (figure 3.3 in the
-manuscript text), with the LVCO regression line
-(prepare_ch3_regression_cache.py) overlaid, plus a reference line for He
-diffusion in Durango apatite (r=150 um, Ea=33 kcal/mol; Farley 2000).
+experiments (figure 3.3 in the manuscript text), with the LVCO regression
+line (prepare_ch3_regression_cache.py) overlaid, plus a reference line for
+He diffusion in Durango apatite (r=150 um, Ea=33 kcal/mol; Farley 2000).
 
-Rustenburg pyrite is deliberately NOT included here -- it's a different
-locality/generation (South African, octahedral, 4He/isotope-dilution)
-with its own distinct short-circuit-diffusion Arrhenius geometry (Rust
-regression) that doesn't belong on the same shared-slope compilation as
-the three similar Leadville experiments; it gets its own dedicated plot
-from fig_ch3_step_heat_regressions.py (Rustenburg_Pyrite_arrhenius.pdf /
-Rustenburg_Pyrite_delta.pdf) instead.
+Arsenopyrite and Rustenburg pyrite are deliberately NOT included. Rustenburg
+(South African, octahedral, 4He/isotope-dilution) has its own distinct
+Arrhenius geometry (Rust regression) that doesn't belong on the shared-slope
+LVCO compilation; it gets its own dedicated plot from
+fig_ch3_step_heat_regressions.py (Rustenburg_Pyrite_arrhenius.pdf /
+Rustenburg_Pyrite_delta.pdf).
 
 Previously this script read a standalone plotable_sulfides.xlsx snapshot
 via a bare relative path -- fragile (depended on the caller's cwd) and
@@ -46,16 +44,15 @@ os.makedirs(OUTDIR, exist_ok=True)
 
 Ctemps = np.array([100, 150, 200, 250, 300, 350, 400, 500, 600])
 
-# Samples plotted here: the three Leadville pyrites + arsenopyrite
-# (Rustenburg pyrite gets its own plot -- see module docstring; galena
-# and chalcopyrite are excluded -- they're plotted together on their own
-# compilation elsewhere, since their retentivity is an order of magnitude
-# lower and would compress the pyrite/arsenopyrite data on a shared axis).
+# Samples plotted here: the three Leadville pyrites only (arsenopyrite and
+# Rustenburg pyrite are not shown; galena and chalcopyrite are excluded --
+# they're plotted together on their own compilation elsewhere, since their
+# retentivity is an order of magnitude lower and would compress the pyrite
+# data on a shared axis).
 SAMPLES = [
     ('LVCOPy230630', 'Pyrite: LVCOPy230630 (Leadville, 200 um)', 'o', 'tab:blue'),
     ('BigLVCOPy230707', 'Pyrite: BigLVCOPy230707 (Leadville, 400 um)', 'o', 'tab:cyan'),
     ('112123LVCOPyIrr', 'Pyrite: 112123LVCOPyIrr (Leadville, S-isolated)', 'o', 'tab:purple'),
-    ('SalAspIrr', 'Arsenopyrite: 112123SalAspIrr', 's', 'tab:green'),
 ]
 
 
@@ -113,7 +110,7 @@ def main():
     ax1.set_ylabel(r'$\ln(D/a^2)$ (s$^{-1}$)')
     ax1.grid(alpha=0.3)
     ax1.legend(fontsize=10, loc='lower left')
-    ax1.set_title('Irradiated Encapsulated Leadville Pyrite and Arsenopyrite\n3He Apparent Diffusivity Compilation')
+    ax1.set_title('Irradiated Encapsulated Leadville Pyrite\n3He Apparent Diffusivity Compilation')
     fig.tight_layout()
     outpath = os.path.join(OUTDIR, 'Sulfide_compilation_Arr.pdf')
     fig.savefig(outpath, dpi=300, bbox_inches='tight')

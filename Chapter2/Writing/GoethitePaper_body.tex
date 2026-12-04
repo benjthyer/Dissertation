@@ -1,3 +1,8 @@
+% \ThesisOr{<thesis text>}{<paper text>}: the dissertation preamble defines it to print
+% the first argument (internal cross-references); standalone paper wrappers fall back to
+% this definition and print the second (the original citation). Added 2026-11-06.
+\providecommand{\ThesisOr}[2]{#2}
+\providecommand{\sssref}[1]{\ref{#1}}   % paper build: subsubsections are numbered, plain \ref suffices
 % Built by Chapter2/Paper/build_paper_from_chapter2.py -- see PORT_CHANGELOG.md
 
 \section{Introduction}\label{introduction}
@@ -53,7 +58,7 @@ introduced by proton irradiation for comparison with radiogenic \textsuperscript
 was partially lost in nature. The results of \citet{shustervasconcelos2005} could
 be well-fit with a model of two distinct diffusion domains or migration
 mechanisms with significant differences in helium retention under
-surface conditions, e.g. crystallite interiors and intergranular space.
+surface conditions, e.g., crystallite interiors and intergranular space.
 Although these results may have been impacted by dehydration in vacuum,
 certain aspects may remain applicable to helium loss in goethite in
 nature if helium loss in nature and the laboratory advance through the
@@ -147,7 +152,7 @@ the results of \citet{farley2024} clearly agree well with \citet{monteiro2017}.
 
 In this study, an aliquot of the same irradiated Win-06-01b goethite
 used by \citet{monteiro2017} and \citet{farley2024} was encapsulated with
-MilliQ water within a silica glass tube following \citet{thyer2026method}. The ampoule retained all of its water through the experiment, including more than a week at
+MilliQ water \ThesisOr{within a silica glass tube following Chapter~\ref{ch:apparatus} (\S\ref{sec:ampoules-samples}).}{within a silica glass tube following \citet{thyer2026method}.} The ampoule retained all of its water through the experiment, including more than a week at
 250°C with an internal vapor pressure of about 40~bar \citep{haar1984} (SI Fig.~\ref{fig:ch2-ampoule-post}).
 
 The sealed ampoule, now referred to as HT-Win-06-01b, was placed in a
@@ -162,11 +167,11 @@ cycles to investigate possible MDD behavior. Step durations varied from
 2 hours to about a week; the total experiment was conducted over about
 40 days and included experimental steps ranging from 170-250°C. We
 elected not to heat the sample hotter out of an abundance of caution, because
-similar ampoules explode above 300$^{\circ}$C \citep{thyer2026method}.
+\ThesisOr{similar ampoules explode above 300$^{\circ}$C (Chapter~\ref{ch:apparatus}, \S\ref{sec:ampoules-samples}).}{similar ampoules explode above 300$^{\circ}$C \citep{thyer2026method}.}
 
 Recorded temperatures oscillated by \textasciitilde1°C around each target. We 
 believe that the recorded temperatures are accurate: encapsulated Durango apatite 
-heated in the same way reproduces published diffusivities \citep{thyer2026method}.
+heated in the same way \ThesisOr{reproduces published diffusivities (Chapter~\ref{ch:apparatus}, Fig.~\ref{fig:durango-arrhenius-lag-corrected}).}{reproduces published diffusivities \citep{thyer2026method}.}
 
 Helium isotope measurements of evolved gases from water vapor saturated step heats of glass-encapsulated irradiated HT-Win-06-01b goethite were
 acquired at Caltech on a Thermo Fisher
@@ -195,11 +200,11 @@ measurement was conducted on a Thermo Fisher Helix SFT mass spectrometer. Blank,
 
 Helium released by the sample reaches the mass spectrometer only after permeating the ampoule
 wall, so each measured step yield lags the true release. Step yields were corrected for this
-permeation lag with the bounding method of \citet{thyer2026method},
+\ThesisOr{permeation lag with the bounding method of Chapter~\ref{ch:apparatus} (\S\ref{bounding-method}),}{permeation lag with the bounding method of \citet{thyer2026method},}
 which gives lower-bound, central and upper-bound values for every step. The correction and the
 ampoule permeabilities measured during the experiment are described in the Supplementary
 Information (\S\ref{sec:ch2-si-permeation}). The propagation of the permeation-lag bounds into apparent
-diffusivities and isotope ratios are described by \citet{thyer2026thesis}.
+\ThesisOr{diffusivities and isotope ratios are described in the SI (\S\ref{helium-in-goethite-diffusivity-inversions} and~\ref{helium-isotope-ratio-uncertainty}).}{diffusivities and isotope ratios are described by \citet{thyer2026thesis}.}
 
 \subsection{Kinetic and Diffusive Reductions of Step-Heat Data}\label{sec:gt_kin_methods}
 
@@ -269,7 +274,7 @@ We compare two types of thermal histories: steady cooling with two free paramete
 three free parameters. 
 \begin{itemize}
   \item \textbf{Steady cooling:} goethite crystallizes at an elevated temperature $T_0$ at
-  formation age $t_\mathrm{form}$ (e.g. in a hydrothermal environment) and linearly cools to 25\,\textdegree C today. 
+  formation age $t_\mathrm{form}$ (e.g., in a hydrothermal environment) and linearly cools to 25\,\textdegree C today. 
   \item \textbf{Burial and exhumation:} goethite crystallizes at the surface (20$^{\circ}$C) at formation age $t_\mathrm{form}$. 
   It is buried and linearly heated, reaching a peak temperature $T_\mathrm{max}$ at time $t_\mathrm{peak}$. 
   It is then exhumed to the surface by the paleogene: it is linearly cooled to (20$^{\circ}$C) at 50~Ma. This model roughly 
@@ -577,7 +582,7 @@ If the slope and intercept on the regression of \textsuperscript{3}He apparent
 diffusivities from Fig.~\ref{fig:ch2-arrhenius-zoom} are taken to represent a real
 diffusion domain, then it has a closure temperature of \ChTwoTc ± \ChTwoTcErr °C assuming a cooling rate of 
 10°C/Ma and considering uncertainty only in the intercept D\textsubscript{0}/a\textsuperscript{2} \citep{dodson1973}.
-The multiple diffusion domain inversion (\S\ref{consistency-with-mdd-systematics}) indicates
+The multiple diffusion domain inversion (\S\sssref{consistency-with-mdd-systematics}) indicates
 that the dominant domain, which holds 97\% of the $^3$He, diffuses at 0.80 times the rate of
 the Stage~1 line. Its closure temperature is correspondingly about 1.6\,\textdegree C higher,
 well within the closure temperature's uncertainty, so the Stage~1 parameters are used throughout this section.
@@ -663,7 +668,7 @@ the $^3$He release, can reproduce the measured spectrum.
 
 To test whether thermally activated diffusion alone can reproduce the measured $^4$He/$^3$He spectrum, 
 we explore a subspace of geologically reasonable, yet simple thermal paths. With the four-domain structure of
-\S\ref{consistency-with-mdd-systematics} held fixed, we fit steady-cooling and
+\S\sssref{consistency-with-mdd-systematics} held fixed, we fit steady-cooling and
 burial-and-exhumation thermal histories to the $^4$He/$^3$He spectrum of HT-Win-06-01b
 (\S\ref{sec:gt_mdd_methods}). Previous studies constrain our exploration of the burial-and-exhumation paths. 
 \citet{gibsonstuwe2000,mitchell1998} interpret regional cooling 
@@ -734,7 +739,7 @@ available to constrain a region's thermal history.
 
 \section{Conclusions}\label{conclusions}
 
-We applied the silica-glass ampoule method of \citet{thyer2026method} to conduct the first
+\ThesisOr{We applied the silica-glass ampoule method of Chapter~\ref{ch:apparatus} to}{We applied the silica-glass ampoule method of \citet{thyer2026method} to} conduct the first
 helium step heat experiment on goethite under water-saturated conditions, using
 proton-irradiated goethite Win-06-01b, which was previously been step heated in vacuum. The main
 findings are:
@@ -780,7 +785,7 @@ which this approach makes straightforward.
 \section*{Data Availability}
 
 The step heat data, permeation-lag bounds, and model outputs supporting this study are archived
-on Zenodo \citep{thyer2026data}: \url{https://doi.org/10.5281/zenodo.22113166}.
+\ThesisOr{on Zenodo: \url{https://doi.org/10.5281/zenodo.22113166}. The step-heat and permeation datasets are also tabulated in the SI (\S\ref{sec:ch2-si-bounding-dataset} and~\ref{sec:ch2-si-detailed-methods}).}{on Zenodo \citep{thyer2026data}: \url{https://doi.org/10.5281/zenodo.22113166}.}
 
 \section*{CRediT authorship contribution statement}
 

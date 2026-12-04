@@ -8,7 +8,7 @@ CPU and one GPU row per machine:
     performance_results.csv          performance_benchmarking.py
     benchmark_results_hefesto.csv    benchmark_hefesto.sh (run in WSL)
 
-from ../Figures/generated/ (laptop) and ../Figures/source/desktop_performance/ (desktop).
+from ../Figures/source/laptop_performance/ (laptop) and ../Figures/source/desktop_performance/ (desktop).
 
 The property columns of performance_results.csv are timed separately from the emulator and
 each holds every term up to its level (isomorphic, metamorphic = isomorphic + phase-change
@@ -26,7 +26,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 MACHINES = {                                  # row label -> directory holding its CSVs
-    'Laptop': HERE.parent / 'Figures' / 'generated',
+    'Laptop': HERE.parent / 'Figures' / 'source' / 'laptop_performance',
     'Desktop': HERE.parent / 'Figures' / 'source' / 'desktop_performance',
 }
 N = 2 ** 15

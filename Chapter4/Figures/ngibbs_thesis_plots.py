@@ -49,7 +49,7 @@ Usage
 -----
     python ngibbs_thesis_plots.py                         # -> generated/
     python ngibbs_thesis_plots.py --out-dir thesis_plots
-    python ngibbs_thesis_plots.py --only density          # no model loading
+    python ngibbs_thesis_plots.py --only density          # loads the models only for their standard-workspace paths
     python ngibbs_thesis_plots.py --only sections --gpu
     python ngibbs_thesis_plots.py --only eos_terms
 """
@@ -79,10 +79,7 @@ from ngibbs.deployment_tests.training_coverage import (
 )
 
 ENGINE_DIR = Path(_ngibbs_engine.__file__).resolve().parent
-TRAINED_DIR = ENGINE_DIR / 'TrainedModels'
 DT_DIR = Path(_ngibbs_dt.__file__).resolve().parent
-HEFESTO_STANDARDS = DT_DIR / 'HeFESToAdiabatStandards'
-MELTS_STANDARDS = DT_DIR / 'MELTSIsobaricStandards'
 
 MELTS_VARIANT = 'Cr'
 PATHWAYS = ('isothermal', 'isentropic')
@@ -90,40 +87,80 @@ PATHWAYS = ('isothermal', 'isentropic')
 # --------------------------------------------------------------------------- #
 # data families
 # --------------------------------------------------------------------------- #
-# name -> (model sub-dir, bundle glob(s), composition space, standards)
+# name -> (make_ngibbs model, bundle glob(s), composition space, standards)
 FAMILIES = {
     'HeFESToMars': dict(
-        model_dir='HeFESToMars', label='HeFESTo Mars',
+        label='HeFESTo Mars',
         bundles=['HeFESToMars_NPT_Test_subset*.tar.gz', 'HeFESToMars_NPS_Test_subset*.tar.gz'],
-        space='elements', singleton='HeFESToMarsEmulator', std_planet='Mars'),
+        space='elements', model='HeFESToMars'),
     'HeFESToEarth': dict(
-        model_dir='HeFESToEarth', label='HeFESTo Earth',
+        label='HeFESTo Earth',
         bundles=['HeFESToEarth_NPT_Test_subset*.tar.gz', 'HeFESToEarth_NPS_Test_subset*.tar.gz'],
-        space='elements', singleton='HeFESToEmulator', std_planet='Earth',
+        space='elements', model='HeFESToEarth',
         section_rocks=['BASALTadiabat', 'DMMadiabat', 'SILICAadiabat']),
     'MELTS102': dict(
-        model_dir='102', label='MELTS 1.0.2',
+        label='MELTS 1.0.2',
         bundles=[f'102Closed_{MELTS_VARIANT}_NPT_Test_subset*.tar.gz',
                  f'102Closed_{MELTS_VARIANT}_NPS_Test_subset*.tar.gz'],
-        space='oxides', singleton='MELTS102Emulator', std_version='102',
+        space='oxides', model='MELTS102', std_version='102',
         property_pathways=('isothermal',)),
     'MELTS120': dict(
-        model_dir='120', label='MELTS 1.2.0',
+        label='MELTS 1.2.0',
         bundles=[f'120Closed_{MELTS_VARIANT}_NPT_Test_subset*.tar.gz',
                  f'120Closed_{MELTS_VARIANT}_NPS_Test_subset*.tar.gz'],
-        space='oxides', singleton='MELTS120Emulator', std_version='120',
+        space='oxides', model='MELTS120', std_version='120',
         property_pathways=()),
 }
 
 
-def _find_bundle(model_dir: str, pattern: str) -> Optional[Path]:
-    """Same lookup order as EmulatorAPI: the model's own directory first,
+_API_CACHE = {}
+
+
+def get_api(model: str, device: str = 'cpu'):
+    """``make_ngibbs(model, device=...)``, built once per (model, device): make_ngibbs returns a
+    new object on every call, and loading a model is slow."""
+    if (model, device) not in _API_CACHE:
+        from ngibbs import make_ngibbs
+        _API_CACHE[(model, device)] = make_ngibbs(model, device=device)
+    return _API_CACHE[(model, device)]
+
+
+def standard_workspace(fam: dict) -> Path:
+    """The raw simulator runs (standard workspace) shipped with a family's model, read from the
+    model's own ``standard_workspace_dir`` rather than hard-coded. Directory names are
+    device-independent, so the CPU model is used."""
+    ws = get_api(fam['model'], 'cpu').standard_workspace_dir
+    if ws is None or not Path(ws).is_dir():
+        raise FileNotFoundError(f"{fam['label']}: no standard workspace shipped (got {ws!r})")
+    return Path(ws)
+
+
+def routed_sub(api, bulk):
+    """The MELTS sub-API (``api.cr`` or ``api.nocr``) that ``api.ForwardMB`` sends this bulk
+    composition to: an all-zero Cr2O3 column means chromium-free, i.e. the NoCr model. The two
+    models have different phase lists (NoCr adds whitlockite), so the emulator whose
+    ml_indexer reads the output must be the routed one, not always ``api.cr``. The Bishop Tuff
+    standard is Cr-free, so it needs NoCr even though it sits in the Cr standards folder."""
+    cr = bulk['Cr2O3'].fillna(0.0).to_numpy() if 'Cr2O3' in bulk.columns else np.zeros(len(bulk))
+    return api._route(cr[:, None], ['Cr2O3'])
+
+
+def model_folder(fam: dict) -> Path:
+    """The folder ``make_ngibbs`` loaded a family's model from (checkpoints, test bundles,
+    standards): the parent of its checkpoint, wherever that is (hub cache or source checkout)."""
+    api = get_api(fam['model'], 'cpu')
+    api = getattr(api, 'cr', api)                    # MELTS: both variants share one folder
+    return Path(api._iso_path or api._isen_path).parent
+
+
+def _find_bundle(fam: dict, pattern: str) -> Optional[Path]:
+    """Same lookup order as EmulatorAPI: the model's own folder first,
     then anywhere under ngibbs/deployment_tests."""
-    hits = sorted((TRAINED_DIR / model_dir).glob(pattern))
+    hits = sorted(model_folder(fam).glob(pattern))
     if not hits:
         hits = sorted(DT_DIR.rglob(pattern))
     if not hits:
-        warnings.warn(f'No test bundle matching {pattern!r} for {model_dir}')
+        warnings.warn(f"No test bundle matching {pattern!r} for {fam['model']}")
         return None
     return hits[-1]
 
@@ -132,7 +169,7 @@ def _load_family(fam: dict):
     """Pool every bundle of a family -> (P, T, comp dict, oxide labels)."""
     P_all, T_all, comps = [], [], []
     for pat in fam['bundles']:
-        b = _find_bundle(fam['model_dir'], pat)
+        b = _find_bundle(fam, pat)
         if b is None:
             continue
         print(f'  reading {b.name}')
@@ -202,8 +239,9 @@ def plot_pt_density(name, fam, P, T, std, out_dir):
     ax.invert_yaxis()
     ax.locator_params(axis='x', nbins=5)
     _fonts(ax, title=f"n = {np.isfinite(T).sum():,}")
-    path = out_dir / f'density_PT_{name}.pdf'
-    fig.savefig(path, dpi=300, facecolor='white')
+    path = out_dir / f'density_PT_{name}'
+    fig.savefig(path.with_suffix('.pdf'), dpi=300, facecolor='white')
+    fig.savefig(path.with_suffix('.png'), dpi=300, facecolor='white')
     plt.close(fig)
     print(f'  -> {path}')
 
@@ -277,8 +315,9 @@ def plot_harker_density(name, fam, comp, std_comp, out_dir, ncols=4):
     print(f'  {fam["label"]}: n = {n:,}')
     fig.supxlabel(f'{_tex(pivot)} ({unit})', fontsize=FS['label'])
     fig.supylabel(unit, fontsize=FS['label'])
-    path = out_dir / f'density_Harker_{name}.pdf'
-    fig.savefig(path, dpi=300, facecolor='white')
+    path = out_dir / f'density_Harker_{name}'
+    fig.savefig(path.with_suffix('.pdf'), dpi=300, facecolor='white')
+    fig.savefig(path.with_suffix('.png'), dpi=300, facecolor='white')
     plt.close(fig)
     print(f'  -> {path}')
 
@@ -288,10 +327,10 @@ def run_density(out_dir: Path):
         print(f'[density] {fam["label"]}')
         P, T, comp, keys = _load_family(fam)
         if fam['space'] == 'elements':
-            std = hefesto_standard_points(HEFESTO_STANDARDS / fam['std_planet'])
+            std = hefesto_standard_points(standard_workspace(fam))
             plot_pt_density(name, fam, P, T, std, out_dir)
         else:
-            std = melts_standard_points(MELTS_STANDARDS / fam['std_version'],
+            std = melts_standard_points(standard_workspace(fam),
                                         variant=MELTS_VARIANT, oxide_cols=keys)
         plot_harker_density(name, fam, comp, std[3] if std is not None else None, out_dir)
 
@@ -492,7 +531,7 @@ def hefesto_sections(name, fam, api, out_dir):
     from ngibbs.deployment_tests._phase_plotting import (
         phase_colors, build_ordered_phases, draw_phase_stack,
     )
-    rocks = find_tables(HEFESTO_STANDARDS / fam['std_planet'], fam.get('section_rocks'))[:3]
+    rocks = find_tables(api.standard_workspace_dir, fam.get('section_rocks'))[:3]
     mpd = api.isothermal_emulator.ml_indexer.mass_phasedict
     ordered = build_ordered_phases(mpd)
     colors = phase_colors()
@@ -529,8 +568,12 @@ def hefesto_sections(name, fam, api, out_dir):
             ))
         _phase_grid(rows, draw, 'HeFESTo', pathway, 'P (GPa)', f"{fam['label']}: phase abundances",
                     out_dir / f'sections_phase_{name}_{pathway}.pdf')
+        _phase_grid(rows, draw, 'HeFESTo', pathway, 'P (GPa)', f"{fam['label']}: phase abundances",
+                            out_dir / f'sections_phase_{name}_{pathway}.png')
         _property_grid(rows, HEFESTO_SECTION_PROPS, 'HeFESTo', pathway, 'P (GPa)', fam['label'],
                        out_dir / f'sections_property_{name}_{pathway}.pdf')
+        _property_grid(rows, HEFESTO_SECTION_PROPS, 'HeFESTo', pathway, 'P (GPa)', fam['label'],
+                               out_dir / f'sections_property_{name}_{pathway}.png')
         if isen:
             # Entropy of the emulated assemblage at the predicted T against the S imposed on the isentrope.
             dS = [np.abs(r['em']['S'] - r['S']) for r in rows]
@@ -572,7 +615,7 @@ def hefesto_eos_terms(api, out_dir, pathway='isentropic'):
     isen = pathway == 'isentropic'
     header = 'S(J/g/K)(System_main)' if isen else 'T(K)(System_main)'
     emu = api.isentropic_emulator if isen else api.isothermal_emulator
-    d = _hefesto_standard(api, HEFESTO_STANDARDS / 'Earth' / EOS_TERMS_ROCK)
+    d = _hefesto_standard(api, api.standard_workspace_dir / EOS_TERMS_ROCK)
     d = _restrict_to_training(d, emu, {'P(GPa)(System_main)': d['P'],
                                        header: d['S'] if isen else d['T']},
                               f"{d['title']} ({pathway})")
@@ -605,15 +648,13 @@ def hefesto_eos_terms(api, out_dir, pathway='isentropic'):
     macros['EosErrVpNoFast'] = _pct(mre['+metamorphic', 'Vp_fast'][0])                    # no order-disorder term
     _write_macros(out_dir / f"eos_terms_{d['title']}_macros.tex", macros)
     _property_grid(rows, HEFESTO_SECTION_PROPS, 'HeFESTo', pathway, 'P (GPa)', 'HeFESTo Earth',
-                   out_dir / f"eos_terms_HeFESToEarth_{d['title']}.pdf", show_T=False, show_err=True, show_em=False,
-                   gi_color='#4da6ff', gi_lw=2.2)
+                   out_dir / f"eos_terms_HeFESToEarth_{d['title']}.pdf", show_T=False, show_err=True)
 
 
 def run_eos_terms(out_dir: Path, use_gpu: bool):
-    import ngibbs.engine.models as models
-    suffix = 'GPU' if use_gpu and torch.cuda.is_available() else 'CPU'
-    print(f'[eos_terms] HeFESTo Earth ({suffix})')
-    hefesto_eos_terms(getattr(models, f'HeFESToEmulator{suffix}'), out_dir)
+    device = 'cuda' if use_gpu and torch.cuda.is_available() else 'cpu'
+    print(f'[eos_terms] HeFESTo Earth ({device})')
+    hefesto_eos_terms(get_api('HeFESToEarth', device), out_dir)
 
 
 # --------------------------------------------------------------------------- #
@@ -715,8 +756,7 @@ def melts_sections(name, fam, api, out_dir):
         MELTS_PHASE_STACK_ORDER, melts_phase_colors, build_ordered_melts_phases,
         draw_melts_phase_stack,
     )
-    sub = api.cr if MELTS_VARIANT == 'Cr' else api.nocr
-    std_dir = MELTS_STANDARDS / fam['std_version'] / MELTS_VARIANT
+    std_dir = api.standard_workspace_dir / MELTS_VARIANT
     ordered = build_ordered_melts_phases(MELTS_PHASE_STACK_ORDER)
     colors = melts_phase_colors()
     model = MELTS_PTT_MODEL[fam['std_version']]
@@ -730,8 +770,9 @@ def melts_sections(name, fam, api, out_dir):
         sysmain = read_system_main(rock_dir)
         mass_g = sysmain['mass'].values
         P_bar = sysmain['Pressure'].values
+        bulk = read_bulk_comp(rock_dir)
         d = dict(
-            rock_dir=rock_dir, bulk=read_bulk_comp(rock_dir),
+            rock_dir=rock_dir, bulk=bulk, sub=routed_sub(api, bulk),
             title=f"{rock}, {P_bar[0] / _BARS_PER_GPA:.3g} GPa",
             T_C=sysmain['Temperature'].values, P_bar=P_bar,
             S_spec=_system_main_feature(sysmain, _ENTROPY_FEATURE),
@@ -746,23 +787,32 @@ def melts_sections(name, fam, api, out_dir):
 
     for pathway in PATHWAYS:
         isen = pathway == 'isentropic'
-        emu = sub.isentropic_emulator if isen else sub.isothermal_emulator
         header = _ENTROPY_FEATURE if isen else 'Temperature(System_main)'
         title = f"{fam['label']} ({MELTS_VARIANT})"
-        if emu is None:
-            warnings.warn(f'{title} has no {pathway} emulator; {pathway} sections skipped.')
-            continue
         rows = []
         for d in data:
+            # Each rock uses the emulator its bulk composition is routed to (Cr-free rocks:
+            # NoCr, which has a different phase list from Cr).
+            sub = d['sub']
+            emu = sub.isentropic_emulator if isen else sub.isothermal_emulator
+            if emu is None:
+                warnings.warn(f"{title}: {d['title']} has no {pathway} emulator; left out.")
+                continue
             # GT and emulator are both shown only where this pathway's emulator was trained.
             d = _restrict_to_training(d, emu, {'Pressure(System_main)': d['P_bar'],
                                                header: d['S_spec'] if isen else d['T_C']},
                                       f"{d['title']} ({pathway})")
             second = d['S_spec'] if isen else d['T_C']
-            rows.append(dict(d, x=d['T_C'], second=second, em_phase=_emulator_phase_mass_fractions(
-                api, emu, d['P_bar'], second, header, d['bulk'])))
+            rows.append(dict(d, emu=emu, x=d['T_C'], second=second,
+                             em_phase=_emulator_phase_mass_fractions(
+                                 sub, emu, d['P_bar'], second, header, d['bulk'])))
+        if not rows:
+            warnings.warn(f'{title}: no {pathway} sections to draw.')
+            continue
         _phase_grid(rows, draw, 'alphaMELTS', pathway, 'T (°C)', f'{title}: phase mass fractions',
                     out_dir / f'sections_phase_{name}_{pathway}.pdf', ylabel='mass fraction')
+        _phase_grid(rows, draw, 'alphaMELTS', pathway, 'T (°C)', f'{title}: phase mass fractions',
+                            out_dir / f'sections_phase_{name}_{pathway}.png', ylabel='mass fraction')
         if pathway not in fam.get('property_pathways', PATHWAYS):
             continue
 
@@ -770,11 +820,11 @@ def melts_sections(name, fam, api, out_dir):
         # only by the isentropic property pathway) doesn't cost the phase plot.
         try:
             for row in rows:
-                oxides = _emulator_input_oxides(emu)
+                oxides = _emulator_input_oxides(row['emu'])
                 table = np.column_stack([row['P_bar'], row['second']]
                                         + [_bulk_oxide(row['bulk'], ox) for ox in oxides])
                 with torch.no_grad():
-                    out = api.ForwardMB(table.astype(np.float32),
+                    out = row['sub'].ForwardMB(table.astype(np.float32),
                                         headers=['Pressure(System_main)', header] + oxides,
                                         outputs=['ptt_out'] + (['temperature'] if isen else []))
                 T_C_eval = _np(out['temperature']) if isen else row['T_C']
@@ -791,11 +841,10 @@ def melts_sections(name, fam, api, out_dir):
 
 
 def run_sections(out_dir: Path, use_gpu: bool):
-    import ngibbs.engine.models as models  # loads every packaged emulator
-    suffix = 'GPU' if use_gpu and torch.cuda.is_available() else 'CPU'
+    device = 'cuda' if use_gpu and torch.cuda.is_available() else 'cpu'
     for name, fam in FAMILIES.items():
-        api = getattr(models, f"{fam['singleton']}{suffix}")
-        print(f"[sections] {fam['label']} ({suffix})")
+        api = get_api(fam['model'], device)
+        print(f"[sections] {fam['label']} ({device})")
         try:
             if fam['space'] == 'elements':
                 hefesto_sections(name, fam, api, out_dir)
@@ -810,7 +859,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out-dir', default=str(Path(__file__).resolve().parent / 'generated'))
     ap.add_argument('--only', choices=['density', 'sections', 'eos_terms'], default=None)
-    ap.add_argument('--gpu', action='store_true', help='use the GPU singletons when CUDA is available')
+    ap.add_argument('--gpu', action='store_true', help='use the GPU models when CUDA is available')
     args = ap.parse_args()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)

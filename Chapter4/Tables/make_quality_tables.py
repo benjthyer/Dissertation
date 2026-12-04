@@ -38,29 +38,19 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 QDIR = HERE / 'quality'
 
-# (label, header text, API attribute in ngibbs.engine.models, sub-API, emulator)
+# (label, header text, make_ngibbs model name, sub-API, emulator)
 MELTS_MODELS = [
-    ('MELTS102_Cr_iso', r'1.0.2, Cr', 'MELTS102EmulatorCPU', 'cr', 'isothermal'),
-    ('MELTS102_NoCr_iso', r'1.0.2, no Cr', 'MELTS102EmulatorCPU', 'nocr', 'isothermal'),
-    ('MELTS120_Cr_iso', r'1.2.0, Cr', 'MELTS120EmulatorCPU', 'cr', 'isothermal'),
-    ('MELTS120_NoCr_iso', r'1.2.0, no Cr', 'MELTS120EmulatorCPU', 'nocr', 'isothermal'),
+    ('MELTS102_Cr_iso', r'1.0.2, Cr', 'MELTS102', 'cr', 'isothermal'),
+    ('MELTS102_NoCr_iso', r'1.0.2, no Cr', 'MELTS102', 'nocr', 'isothermal'),
+    ('MELTS120_Cr_iso', r'1.2.0, Cr', 'MELTS120', 'cr', 'isothermal'),
+    ('MELTS120_NoCr_iso', r'1.2.0, no Cr', 'MELTS120', 'nocr', 'isothermal'),
 ]
 HEFESTO_MODELS = [
-    ('HeFESToEarth_iso', r'Earth ($P$, $T$)', 'HeFESToEmulatorCPU', None, 'isothermal'),
-    ('HeFESToEarth_isen', r'Earth ($P$, $S$)', 'HeFESToEmulatorCPU', None, 'isentropic'),
-    ('HeFESToMars_iso', r'Mars ($P$, $T$)', 'HeFESToMarsEmulatorCPU', None, 'isothermal'),
-    ('HeFESToMars_isen', r'Mars ($P$, $S$)', 'HeFESToMarsEmulatorCPU', None, 'isentropic'),
+    ('HeFESToEarth_iso', r'Earth ($P$, $T$)', 'HeFESToEarth', None, 'isothermal'),
+    ('HeFESToEarth_isen', r'Earth ($P$, $S$)', 'HeFESToEarth', None, 'isentropic'),
+    ('HeFESToMars_iso', r'Mars ($P$, $T$)', 'HeFESToMars', None, 'isothermal'),
+    ('HeFESToMars_isen', r'Mars ($P$, $S$)', 'HeFESToMars', None, 'isentropic'),
 ]
-# label -> checkpoint under ngibbs/engine/TrainedModels whose bundled stats.txt gives the
-# training-set size ("Dataset Size: N samples").
-TRAIN_TARS = {
-    'MELTS102_Cr_iso': '102/102Closed_Cr_NPT.tar', 'MELTS102_NoCr_iso': '102/102Closed_NoCr_NPT.tar',
-    'MELTS120_Cr_iso': '120/120Closed_Cr_NPT.tar', 'MELTS120_NoCr_iso': '120/120Closed_NoCr_NPT.tar',
-    'HeFESToEarth_iso': 'HeFESToEarth/HeFESToEarth_NPT.tar',
-    'HeFESToEarth_isen': 'HeFESToEarth/HeFESToEarth_NPS.tar',
-    'HeFESToMars_iso': 'HeFESToMars/HeFESToMars_NPT.tar',
-    'HeFESToMars_isen': 'HeFESToMars/HeFESToMars_NPS.tar',
-}
 METRICS = ('proportion_in_dataset', 'precision', 'recall')
 # Precision/recall cells are shaded on a one-way scale: white at 1.00 to SHADE_RED at
 # SHADE_FLOOR and below (linear in RGB). Needs \usepackage{colortbl} in the preamble.
@@ -70,18 +60,24 @@ SHADE_RED = (232, 120, 112)
 
 
 # --------------------------------------------------------------------------- run tests
-def _api(models, attr, sub):
-    api = getattr(models, attr)
+_MODELS = {}
+
+
+def _api(name, sub):
+    """The CPU model ``make_ngibbs(name)`` (built once per name) or its Cr/NoCr sub-API."""
+    if name not in _MODELS:
+        from ngibbs import make_ngibbs
+        _MODELS[name] = make_ngibbs(name, device='cpu')
+    api = _MODELS[name]
     return getattr(api, sub) if sub else api
 
 
 def run_quality(model_list):
-    import ngibbs.engine.models as models
     from ngibbs.deployment_tests import evaluate_emulator_quality
 
     QDIR.mkdir(parents=True, exist_ok=True)
-    for label, _, attr, sub, emu in model_list:
-        api = _api(models, attr, sub)
+    for label, _, name, sub, emu in model_list:
+        api = _api(name, sub)
         bundle = api._test_bundles[emu]
         print(f'[quality] {label}: {Path(bundle).name}')
         r = evaluate_emulator_quality(api, bundle, emulator_name=emu)
@@ -96,10 +92,9 @@ def load_quality(label):
 def train_size(label):
     """Training-set size from the "Dataset Size" line at the top of the checkpoint's stats.txt.
     The .tar checkpoints are zip archives; ngibbs does not expose this number on the model."""
-    import importlib.util
     import zipfile
-    root = Path(importlib.util.find_spec('ngibbs').submodule_search_locations[0])
-    tar = root / 'engine' / 'TrainedModels' / TRAIN_TARS[label]
+    _, _, name, sub, emu = next(m for m in MELTS_MODELS + HEFESTO_MODELS if m[0] == label)
+    tar = getattr(_api(name, sub), '_iso_path' if emu == 'isothermal' else '_isen_path')
     with zipfile.ZipFile(tar) as z:
         head = z.read('stats.txt').decode()[:2000]
     m = re.search(r'Dataset Size:\s*([\d,]+)\s*samples', head)
@@ -359,10 +354,9 @@ def components_table(entries, caption, label, marks_note, ncols=2, size=r'\footn
 
 
 def melts_components(c2o):
-    import ngibbs.engine.models as models
     cips = {}
-    for label, _, attr, sub, emu in MELTS_MODELS:
-        ix = getattr(_api(models, attr, sub), f'{emu}_emulator').ml_indexer
+    for label, _, name, sub, emu in MELTS_MODELS:
+        ix = getattr(_api(name, sub), f'{emu}_emulator').ml_indexer
         cips[label] = {p: list(c) for p, c in ix.components_in_phases.items()}
     phases, seen = [], set()
     for cip in cips.values():
@@ -403,10 +397,9 @@ def melts_components(c2o):
 
 
 def hefesto_components(c2o):
-    import ngibbs.engine.models as models
     cips = {}
-    for lab, attr in (('Earth', 'HeFESToEmulatorCPU'), ('Mars', 'HeFESToMarsEmulatorCPU')):
-        ix = getattr(models, attr).isothermal_emulator.ml_indexer
+    for lab, name in (('Earth', 'HeFESToEarth'), ('Mars', 'HeFESToMars')):
+        ix = _api(name, None).isothermal_emulator.ml_indexer
         cips[lab] = {p: list(c) for p, c in ix.components_in_phases.items()}
     phases = list(cips['Earth']) + [p for p in cips['Mars'] if p not in cips['Earth']]
     entries = []

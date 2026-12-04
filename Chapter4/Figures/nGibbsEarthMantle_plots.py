@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.cm import ScalarMappable
 from matplotlib.lines import Line2D
-from ngibbs.engine.models import HeFESToEmulatorCPU
+from ngibbs import make_ngibbs
 from ngibbs.utils.file_utils import load_fort99_componentMoles
 from ngibbs.deployment_tests._phase_plotting import build_ordered_phases, draw_phase_stack, phase_colors
 
@@ -98,6 +98,8 @@ for ax, (prop, xlabel, title) in zip(axes_11, prop_configs[1:]):
 # HeFESTo profiles: phase mass fractions from each run's fort.99 component moles,
 # through the same component -> phase-mass conversion the emulator uses
 
+# (make_phase_tables runs on CPU tensors here, so use a CPU model; reuse the profile run's if it was on CPU)
+HeFESToEmulatorCPU = HeFESToEmulator if str(device) == 'cpu' else make_ngibbs('HeFESToEarth', device='cpu')
 emulator = HeFESToEmulatorCPU.isentropic_emulator
 hefesto_fractions = {}
 for run in hefesto_runs:
@@ -150,15 +152,32 @@ for ax in axes2[:, 1]:
 for ax in axes2[-1]:
     ax.set_xlabel('Pressure (GPa)')
 
-# Legend below the grid: the phases present in any panel, grouped by color
+# Legend below the grid: the phases present in any panel, grouped by color, by full name
+# (the nGibbs phase keys are lowercase identifiers, so typeset names are given here)
+display_names = {
+    'alpha-pbo-type-sio2': r'$\alpha$-PbO$_2$-type SiO$_2$',
+    'hp-clinopyroxene': 'HP-clinopyroxene',
+    'ca-perovskite': 'Ca-perovskite',
+    'ca-ferrite': 'Ca-ferrite',
+    'nal-phase': 'NAL phase',
+}
+def display_name(long_name):
+    return display_names.get(long_name, long_name.capitalize())
+
 phases_by_color = {}
 for long_name, abbrev in ordered_phases:
     col = mass_phasedict[long_name]
     if max(phase_fractions[plot_rows][..., col].max(),
            max(f[:, col].max() for f in hefesto_fractions.values())) > 0.01:
-        phases_by_color.setdefault(colors.get(abbrev, '#aaaaaa'), []).append(abbrev)
+        phases_by_color.setdefault(colors.get(abbrev, '#aaaaaa'), []).append(display_name(long_name))
 fig2.legend([Line2D([], [], color=c, lw=6) for c in phases_by_color],
-            [', '.join(abbrevs) for abbrevs in phases_by_color.values()],
-            loc='outside lower center', ncol=4, fontsize=8, frameon=False)
+            [', '.join(names) for names in phases_by_color.values()],
+            loc='outside lower center', ncol=3, fontsize=7.5, frameon=False)
+
+# PNGs next to the PDFs that run_cached_listing.py writes (same fig1/fig2 names)
+png_dir = Path(__file__).resolve().parent / 'generated' / 'nGibbsEarthMantle'
+png_dir.mkdir(parents=True, exist_ok=True)
+for i, fig_out in enumerate((fig, fig2), start=1):
+    fig_out.savefig(png_dir / f'fig{i}.png', dpi=300, bbox_inches='tight', facecolor='white')
 
 plt.show()

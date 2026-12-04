@@ -114,7 +114,7 @@ if __name__ == '__main__':
         "%      reference line for BigLVCOPy230707, 112123LVCOPyIrr, and (qualitatively)\n",
         "%      SalAspIrr arsenopyrite.\n",
         "%    ChThreeRust* : Rustenburg Pyrite down-temperature retrograde cluster\n",
-        "%      (n=5, R2=0.998) -- the short-circuit/pipe-diffusion fast pathway.\n",
+        "%      (n=5, R2=0.998). \n",
         "%    ChThreeCCp*  : CCpTS230630 chalcopyrite retrograde/prograde tail (n=9,\n",
         "%      R2=0.981) -- shared reference line for GalTS230630 galena.\n",
         "%  Each region exposes:\n",

@@ -43,7 +43,13 @@ HEFESTO_CMD=${HEFESTO_CMD:-'$HOME/HeFESTo/HeFESToRepository/main'}
 WORK=${WORK:-$HOME/hefesto_earth_mantle_profiles}
 JOBS=${JOBS:-6}
 BASALT_FRACTIONS=${BASALT_FRACTIONS:-"0 0.2 0.4 0.6 0.8 1.0"}
-STANDARDS=${STANDARDS:-$NGIBBS/src/ngibbs/deployment_tests/HeFESToAdiabatStandards/Earth}
+# Default: the Earth HeFESTo emulator's own standard workspace (not a hard-coded directory name).
+STANDARDS=${STANDARDS:-$("$PYTHON" -c \
+    'from ngibbs import make_ngibbs; print(make_ngibbs("HeFESToEarth").standard_workspace_dir)')}
+if [ ! -d "$STANDARDS" ]; then
+    echo "Error: standard workspace '$STANDARDS' is not a directory; set STANDARDS=..." >&2
+    exit 1
+fi
 
 export OPENBLAS_NUM_THREADS=1
 export WORK BASALT_FRACTIONS STANDARDS

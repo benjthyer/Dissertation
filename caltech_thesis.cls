@@ -173,7 +173,7 @@
      {\large \@author}\par
      \authorskip
      In Partial Fulfillment of the Requirements for the\\
-     degree of\\
+     Degree of\\
      \@degreeaward\par
      \ifstrequal{#1}{logo}{
        \vspace{\stretch{2}}

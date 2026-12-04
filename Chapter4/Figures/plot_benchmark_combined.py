@@ -8,8 +8,8 @@ MELTS emulator on the CPU; HeFESTo emulator on the GPU (emulator alone, and with
 isomorphic EOS terms only), with the CPU time substituted where the GPU was not run
 (N < 2^13 on the laptop).
 
-Each machine's CSVs live in one directory (laptop: generated/, desktop:
-source/desktop_performance/):
+Each machine's CSVs live in one directory (laptop: source/laptop_performance/,
+desktop: source/desktop_performance/):
 
     performance_results.csv             performance_benchmarking.py (HeFESTo Earth emulator)
     benchmark_results_ngibbs_melts.csv  benchmark_ptt_vs_ngibbs.py --part ngibbs
@@ -21,7 +21,7 @@ Curves
                                       CPU Emulator where the GPU was not run
     HeFESTo GPU emulator + iso. EOS   GPU Emulator + GPU Properties (isomorphic); CPU equivalents
                                       where the GPU was not run
-    MELTS emulator                    MELTS102EmulatorCPU.ForwardMB (ptt_out only)
+    MELTS emulator                    make_ngibbs('MELTS102').ForwardMB (ptt_out only)
     MELTS emulator + PTT properties   the above plus calc_phase_props_MELTS_parallel
     HeFESTo, alphaMELTS via PTT       measured runs, marker = worker count, each continued as a
                                       thin line: a least-squares straight line (t = a + N / r)
@@ -50,7 +50,7 @@ from performance_benchmarking_plot_only import FIGSIZE, RC
 HERE = Path(__file__).resolve().parent
 OUT_DIR = HERE / 'generated'
 MACHINES = {                                  # panel title -> directory holding its CSVs
-    'Laptop (4 cores)': OUT_DIR,
+    'Laptop (4 cores)': HERE / 'source' / 'laptop_performance',
     'Desktop (20 cores)': HERE / 'source' / 'desktop_performance',
 }
 HEFESTO_EMU_CSV = 'performance_results.csv'
@@ -139,7 +139,7 @@ def _worker_handles(workers):
 
 
 def main():
-    hef = pd.read_csv(OUT_DIR / HEFESTO_EMU_CSV)
+    hef = pd.read_csv(MACHINES['Laptop (4 cores)'] / HEFESTO_EMU_CSV)
     N_h = hef.loc[hef['Batch Size'] > 16, 'Batch Size'].to_numpy(float)
     n_min, n_max = N_h.min(), N_h.max()
 
@@ -147,7 +147,7 @@ def main():
         # Laptop alone
         fig, ax = plt.subplots(figsize=FIGSIZE, layout='constrained')
         print('Laptop')
-        workers = _panel(ax, OUT_DIR, n_max)
+        workers = _panel(ax, MACHINES['Laptop (4 cores)'], n_max)
         ax.set_xlabel('Number of assemblages, $N$')
         ax.set_ylabel('Wall time (s)')
         ax.set_xlim(n_min, n_max)

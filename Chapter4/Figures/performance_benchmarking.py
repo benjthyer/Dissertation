@@ -11,15 +11,17 @@ import numpy as np
 
 # Uses only the installed ``ngibbs`` package (pip install -e <nGibbs>); nothing
 # from the nGibbs repo (src/, scripts/) is put on sys.path. Writes the timing CSV
-# and 300 dpi PDFs to generated/ next to this file. To re-plot a saved CSV
+# to source/laptop_performance/ (a measurement) and 300 dpi PDFs to generated/. To re-plot a saved CSV
 # without re-running the benchmark, use performance_benchmarking_plot_only.py.
 try:
     HERE = Path(__file__).resolve().parent
 except NameError:
     # Running in Jupyter notebook context
     HERE = Path.cwd()
-OUT_DIR = HERE / 'generated'
+OUT_DIR = HERE / 'generated'                       # plots
+DATA_DIR = HERE / 'source' / 'laptop_performance'  # the timings (measurements, not generated output)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def plot_path(name):
@@ -27,7 +29,7 @@ def plot_path(name):
     return OUT_DIR / Path(name).with_suffix('.pdf').name
 
 # Import utilities and API
-from ngibbs.engine.models import HeFESToEmulatorCPU, HeFESToEmulatorGPU
+from ngibbs import make_ngibbs
 from ngibbs.config.constants import HEFESTO_ABBREVIATION_TO_SHORT_NAMES
 REV_HEFESTO_ABBREVIATION_TO_SHORT_NAMES = {v: k for k, v in HEFESTO_ABBREVIATION_TO_SHORT_NAMES.items()}
 
@@ -35,14 +37,13 @@ REV_HEFESTO_ABBREVIATION_TO_SHORT_NAMES = {v: k for k, v in HEFESTO_ABBREVIATION
 print("Imports successful!")
 print(f"Output directory: {OUT_DIR}")
 
-# Check emulator availability
-if HeFESToEmulatorCPU is None:
-    print("\nNote: Pre-instantiated emulators not available (model files missing).")
-    print("Create HeFESToAPI instances with valid model paths when needed.")
-else:
-    print("\nEmulators available:")
-    print(f"  - HeFESToEmulatorCPU")
-    print(f"  - HeFESToEmulatorGPU")
+# Build the emulators (make_ngibbs downloads a model on first use and raises if it
+# cannot be loaded). The GPU copy exists only when a CUDA device is visible.
+HeFESToEmulatorCPU = make_ngibbs('HeFESToEarth', device='cpu')
+HeFESToEmulatorGPU = make_ngibbs('HeFESToEarth', device='cuda') if torch.cuda.is_available() else None
+print("\nEmulators available:")
+print("  - HeFESToEmulatorCPU")
+print(f"  - HeFESToEmulatorGPU{'' if HeFESToEmulatorGPU is not None else ' (no CUDA device: not built)'}")
 
 input_dict = {
     'S(J/g/K)(System_main)': 2.5,
@@ -215,7 +216,7 @@ _cols = {'Batch Size': batch_sizes, 'GPU Emulator': GPU_emulator, 'CPU Emulator'
 for dev in ('GPU', 'CPU'):
     for v in PROPERTY_VARIANTS:
         _cols[f'{dev} Properties ({v})'] = timings[dev][v]
-pd.DataFrame(_cols).to_csv(OUT_DIR / 'performance_results.csv', index=False)
+pd.DataFrame(_cols).to_csv(DATA_DIR / 'performance_results.csv', index=False)
 
 
 plt.loglog(batch_sizes, batch_sizes, label='Sequential HeFESTo', color = 'gray', linestyle='-', alpha=0.5)

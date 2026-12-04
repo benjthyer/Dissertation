@@ -61,6 +61,33 @@ LEGEND_SIZE = 11
 SUPTITLE_SIZE = 20
 
 
+def _enable_png_sidecar() -> None:
+    """Chapter 3 only: make every Figure.savefig('<name>.pdf', ...) also write
+    '<name>.png' alongside it (same kwargs; dpi defaults to 300), so all Ch3
+    figures get a PNG without editing each script's savefig calls. Idempotent;
+    a script's own explicit .png save (if any) simply overwrites the sidecar.
+    """
+    import os
+    from matplotlib.figure import Figure
+
+    if getattr(Figure.savefig, '_png_sidecar', False):
+        return
+    _orig = Figure.savefig
+
+    def savefig(self, fname, *args, **kwargs):
+        result = _orig(self, fname, *args, **kwargs)
+        if isinstance(fname, (str, os.PathLike)) and os.fspath(fname).lower().endswith('.pdf'):
+            png_kwargs = dict(kwargs)
+            png_kwargs.pop('format', None)
+            png_kwargs.setdefault('dpi', 300)
+            _orig(self, os.fspath(fname)[:-4] + '.png', **png_kwargs)
+        return result
+
+    savefig._png_sidecar = True
+    savefig.__doc__ = _orig.__doc__
+    Figure.savefig = savefig
+
+
 def apply_style(scale: float = 1.0) -> None:
     """Apply the shared, legible font-size scheme to matplotlib rcParams.
 
@@ -73,6 +100,7 @@ def apply_style(scale: float = 1.0) -> None:
         text ends up the same apparent size once both figures are
         placed at the same final printed width in the manuscript.
     """
+    _enable_png_sidecar()
     mpl.rcParams.update({
         'font.size': LABEL_SIZE * scale,
         'axes.titlesize': TITLE_SIZE * scale,

@@ -29,12 +29,11 @@ MassBalanceProjector.forward is running, and kappa*I is subtracted from the
 matrix it receives (exact for the zero entries: (0 + kappa) - kappa == 0 in
 float64). Nothing in the model is modified.
 
-Inputs. For reproducibility the defaults are read from the installed ngibbs
-package, not from paths in this repo:
-  checkpoint  <ngibbs>/engine/TrainedModels/HeFESToEarthAdiabat/HeFESToEarthAdiabat_NPS.tar
-  bundle      <ngibbs>/engine/TrainedModels/HeFESToEarthAdiabat/HeFESToEarthAdiabat_NPS_Test_subset15000.tar.gz
-The API is built from the checkpoint's directory (it auto-discovers checkpoints
-there), and the script checks that it loaded exactly this checkpoint.
+Inputs. For reproducibility the model is loaded with ``ngibbs.make_ngibbs`` (default
+``--model HeFESToEarth``; a name, ``name`` + ``v<version>`` or a model folder), not from
+paths in this repo, and the inputs are the Test_subset bundle that ships with the
+model's checkpoint for the chosen ``--pathway`` (default isentropic: HeFESToEarth_NPS.tar
+and HeFESToEarth_NPS_Test_subset15000.tar.gz). ``--bundle`` overrides the bundle.
 
 Usage
   python Chapter4/Figures/fig_mass_balance_G_hist.py              # defaults above, all 15000 rows
@@ -53,7 +52,6 @@ values (re-plot later with --from-npz, no model needed).
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import sys
 from pathlib import Path
 
@@ -64,13 +62,8 @@ OUT_DIR = HERE / "generated"
 sys.path.insert(0, str(HERE))
 from plot_style import BASE_FIGWIDTH_IN, TICK_SIZE, apply_style  # noqa: E402
 
-# Defaults resolved inside the installed ngibbs package (find_spec does not import it).
-_spec = importlib.util.find_spec('ngibbs')
-if _spec is None or _spec.origin is None:
-    sys.exit("The ngibbs package is not importable; install it (e.g. pip install -e <nGibbs>).")
-MODEL_DIR = Path(_spec.origin).parent / "engine" / "TrainedModels" / "HeFESToEarthAdiabat"
-DEFAULT_CHECKPOINT = MODEL_DIR / "HeFESToEarthAdiabat_NPS.tar"
-DEFAULT_BUNDLE = MODEL_DIR / "HeFESToEarthAdiabat_NPS_Test_subset15000.tar.gz"
+# API attribute holding each pathway's checkpoint path
+PATHWAY_PATH_ATTR = {'isothermal': '_iso_path', 'isentropic': '_isen_path', 'openox': '_open_path'}
 
 # Colours: validated categorical slot 1 (blue) on a white surface;
 # ink and hairline greys for chrome.
@@ -100,25 +93,22 @@ def bundle_inputs(bundle_path, batch, seed):
 
 
 # ----------------------------------------------------------------------------- capture
-def capture_G(checkpoint, api_kind, device, table, headers, mass_balance):
+def load_api(model, pathway, device, mass_balance):
+    """``make_ngibbs(model)`` with the chosen mass balance; returns it with the checkpoint
+    and Test_subset bundle of `pathway` (None if the model has no such emulator or bundle)."""
+    from ngibbs import make_ngibbs
+    print(f"Loading {model} (device={device}, mass_balance={mass_balance!r})")
+    api = make_ngibbs(model, device=device, mass_balance=mass_balance)
+    ckpt = getattr(api, PATHWAY_PATH_ATTR[pathway], None)
+    print(f"  {api.model_name} {api.model_version}; {pathway} checkpoint: {ckpt}")
+    return api, (Path(ckpt) if ckpt else None), api._test_bundles.get(pathway)
+
+
+def capture_G(api, device, table, headers):
     """Run ForwardMB; return G for every solve, its iteration number and row id,
     the final mass-balance residual per row, and kappa."""
     import torch
     from ngibbs.engine import mass_balance as mb
-    from ngibbs.engine.API import HeFESToAPI, MELTSAPI
-
-    checkpoint = Path(checkpoint).resolve()
-    model_dir = checkpoint.parent
-    if api_kind == 'auto':
-        api_kind = 'hefesto' if 'hefesto' in model_dir.name.lower() else 'melts'
-    cls = HeFESToAPI if api_kind == 'hefesto' else MELTSAPI
-    print(f"Loading {cls.__name__} from {model_dir} (device={device}, mass_balance={mass_balance!r})")
-    api = cls(model_dir=str(model_dir), device=device, mass_balance=mass_balance)
-    loaded = [Path(p).resolve() for p in (getattr(api, a, None) for a in
-              ('_iso_path', '_isen_path', '_open_path')) if p]
-    if loaded and checkpoint not in loaded:
-        raise RuntimeError(f"{cls.__name__} loaded {[p.name for p in loaded]}, not {checkpoint.name}")
-    print(f"  checkpoint: {checkpoint}")
 
     # One projector call per internal sub-batch; `offset` gives its rows global ids.
     state = {'active': False, 'it': 0, 'kappa': None, 'offset': 0, 'b': 0}
@@ -319,11 +309,13 @@ def plot_diag(vals, kappa, out_pdf, log_y=True, label=None):
 # ----------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--checkpoint', type=Path, default=DEFAULT_CHECKPOINT,
-                    help='emulator checkpoint (.tar); the API is built from its directory')
-    ap.add_argument('--api', choices=['auto', 'hefesto', 'melts'], default='auto')
-    ap.add_argument('--bundle', type=Path, default=DEFAULT_BUNDLE,
-                    help='ML-ready .tar.gz bundle whose features are the inputs')
+    ap.add_argument('--model', default='HeFESToEarth',
+                    help="make_ngibbs model: a name, name+version (e.g. HeFESToEarthv1.0) or a model folder")
+    ap.add_argument('--pathway', choices=list(PATHWAY_PATH_ATTR), default='isentropic',
+                    help='which emulator of the model to run')
+    ap.add_argument('--bundle', type=Path, default=None,
+                    help="ML-ready .tar.gz bundle whose features are the inputs "
+                         "(default: the model's Test_subset bundle for --pathway)")
     ap.add_argument('--batch', type=int, default=15000, help='rows sampled from the bundle (0 = all)')
     ap.add_argument('--device', default=None, help="'cuda' or 'cpu' (default: cuda if available)")
     ap.add_argument('--mass-balance', default='iterative')
@@ -346,13 +338,15 @@ def main():
     else:
         import torch
         device = args.device or ('cuda' if torch.cuda.is_available() else 'cpu')
-        for p in (args.checkpoint, args.bundle):
-            if not p.is_file():
-                ap.error(f"not found: {p}")
-        table, headers = bundle_inputs(args.bundle, args.batch, args.seed)
-        G, it, row, resid, kappa = capture_G(args.checkpoint, args.api, device, table, headers,
-                                             args.mass_balance)
-        stamp = f"{args.checkpoint.name} | {args.bundle.name} | {table.shape[0]} rows"
+        api, checkpoint, bundle = load_api(args.model, args.pathway, device, args.mass_balance)
+        bundle = args.bundle or (Path(bundle) if bundle else None)
+        if checkpoint is None:
+            ap.error(f"{args.model} has no {args.pathway} emulator")
+        if bundle is None or not bundle.is_file():
+            ap.error(f"no {args.pathway} Test_subset bundle for {args.model} (pass --bundle); got {bundle}")
+        table, headers = bundle_inputs(bundle, args.batch, args.seed)
+        G, it, row, resid, kappa = capture_G(api, device, table, headers)
+        stamp = f"{checkpoint.name} | {bundle.name} | {table.shape[0]} rows"
         npz_out.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(npz_out, G=G, iteration=it, row=row, resid=resid, kappa=kappa, stamp=stamp)
         print(f"Saved captured G to {npz_out}")

@@ -3,8 +3,8 @@ Phase sections of the MELTS Cr standard rocks: alphaMELTS 2.3.1 vs 2.3.2 vs nGib
 
 One figure per MELTS version (1.0.2, 1.2.0), laid out like
 ``sections_phase_<model>_isothermal.pdf`` but with three columns: the
-standards as run by alphaMELTS 2.3.1 (MELTSIsobaricStandards), the same inputs
-run by alphaMELTS 2.3.2 (MELTSIsobaricStandards232), and the closed-system
+standards as run by alphaMELTS 2.3.1 (the model's standard_workspace_dir), the same
+inputs run by alphaMELTS 2.3.2 (the sibling ...232 standards), and the closed-system
 isothermal emulator given each standard's P, T and bulk composition. Both
 alphaMELTS versions share the same P-T path and bulk composition, so the
 emulator column applies to either. Only states inside the emulator's training
@@ -29,10 +29,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from ngibbs_thesis_plots import (FAMILIES, LAND_W, MELTS_STANDARDS, MELTS_VARIANT, _fonts, _save,
-                                 _restrict_to_training, subset_rows)
+from ngibbs_thesis_plots import (FAMILIES, LAND_W, MELTS_VARIANT, _fonts, _save,
+                                 _restrict_to_training, get_api, routed_sub, subset_rows)
 
-MELTS_STANDARDS_232 = MELTS_STANDARDS.parent / 'MELTSIsobaricStandards232'
 FAMILY_NAMES = ('MELTS102', 'MELTS120')
 HEADS = ('alphaMELTS 2.3.1', 'alphaMELTS 2.3.2', 'Emulator (isothermal)')
 
@@ -45,6 +44,17 @@ def _mismatch(a, b):
     return float(np.mean(0.5 * diff))
 
 
+def _workspace_232(api):
+    """The alphaMELTS 2.3.2 re-run of the model's standard workspace. The models only expose
+    the 2.3.1 set (``api.standard_workspace_dir``, <root>231/<version>); 2.3.2 is its sibling
+    <root>232/<version>, so it is derived from the model's own path rather than hard-coded."""
+    ws = Path(api.standard_workspace_dir)
+    root = ws.parent
+    if '231' not in root.name:
+        raise ValueError(f'cannot derive the 2.3.2 standards from {ws}: parent {root.name!r} has no "231"')
+    return root.with_name(root.name.replace('231', '232')) / ws.name
+
+
 def version_sections(name, api, out_dir):
     from ngibbs.deployment_tests.melts_comparison import (
         ROCKS, read_system_main, read_bulk_comp, _gt_phase_mass_fractions,
@@ -55,15 +65,13 @@ def version_sections(name, api, out_dir):
         draw_melts_phase_stack,
     )
     fam = FAMILIES[name]
-    sub = api.cr if MELTS_VARIANT == 'Cr' else api.nocr
-    emu = sub.isothermal_emulator
     ordered = build_ordered_melts_phases(MELTS_PHASE_STACK_ORDER)
     colors = melts_phase_colors()
     header = 'Temperature(System_main)'
 
     rows = []
     for rock in ROCKS:
-        dirs = [root / fam['std_version'] / MELTS_VARIANT / rock for root in (MELTS_STANDARDS, MELTS_STANDARDS_232)]
+        dirs = [root / MELTS_VARIANT / rock for root in (Path(api.standard_workspace_dir), _workspace_232(api))]
         if not all(d.exists() for d in dirs):
             warnings.warn(f'missing MELTS standard for {rock}: {dirs}')
             continue
@@ -85,10 +93,14 @@ def version_sections(name, api, out_dir):
         keep = np.isin(sysmain['Temperature'].values, T_both)
         sysmain = subset_rows(sysmain, keep)
         P_bar = sysmain['Pressure'].values
+        bulk = subset_rows(read_bulk_comp(rock_dir), keep)
+        # The emulator this bulk composition is routed to (Cr-free rocks, e.g. Bishop Tuff: NoCr).
+        sub = routed_sub(api, bulk)
+        emu = sub.isothermal_emulator
         d = dict(title=f"{rock}, {P_bar[0] / _BARS_PER_GPA:.3g} GPa", T_C=sysmain['Temperature'].values,
-                 P_bar=P_bar, bulk=subset_rows(read_bulk_comp(rock_dir), keep), v231=fracs[0], v232=fracs[1])
+                 P_bar=P_bar, bulk=bulk, v231=fracs[0], v232=fracs[1])
         d = _restrict_to_training(d, emu, {'Pressure(System_main)': d['P_bar'], header: d['T_C']}, d['title'])
-        d['em'] = _emulator_phase_mass_fractions(api, emu, d['P_bar'], d['T_C'], header, d['bulk'])
+        d['em'] = _emulator_phase_mass_fractions(sub, emu, d['P_bar'], d['T_C'], header, d['bulk'])
         print(f"  {d['title']}: mismatch 2.3.1|2.3.2 {_mismatch(d['v231'], d['v232']):.3f}, "
               f"2.3.1|emulator {_mismatch(d['v231'], d['em']):.3f}, "
               f"2.3.2|emulator {_mismatch(d['v232'], d['em']):.3f}")
@@ -115,7 +127,6 @@ if __name__ == '__main__':
     args = ap.parse_args()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    import ngibbs.engine.models as models
     for name in FAMILY_NAMES:
         print(f'[alphaMELTS versions] {FAMILIES[name]["label"]}')
-        version_sections(name, getattr(models, f"{FAMILIES[name]['singleton']}CPU"), out)
+        version_sections(name, get_api(FAMILIES[name]['model'], 'cpu'), out)

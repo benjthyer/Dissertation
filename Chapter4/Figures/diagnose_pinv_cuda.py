@@ -45,8 +45,6 @@ for p in (REPO / "src", REPO / "src" / "ngibbs"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-DEFAULT_MODEL_DIR = REPO / "src" / "ngibbs" / "engine" / "TrainedModels" / "HeFESToEarthAdiabat"
-
 # Same bulk as scripts/performance_benchmarking.py (isentropic HeFESTo input).
 BULK = {
     'S(J/g/K)(System_main)': 2.5,
@@ -90,11 +88,11 @@ def bundle_inputs(bundle_path, batch, seed):
     return features.astype(np.float32), headers
 
 
-def capture_real(model_dir, batch, jitter, seed, bundle=None):
-    from ngibbs.engine.API import HeFESToAPI  # avoid models.py: it loads every model
+def capture_real(model, batch, jitter, seed, bundle=None):
+    from ngibbs import make_ngibbs
 
-    print(f"Loading HeFESTo emulator (CPU, mass_balance='pinv') from {model_dir}")
-    api = HeFESToAPI(model_dir=str(model_dir), device='cpu', mass_balance='pinv')
+    print(f"Loading HeFESTo emulator {model} (CPU, mass_balance='pinv')")
+    api = make_ngibbs(model, device='cpu', mass_balance='pinv')
     if bundle is not None:
         table, headers = bundle_inputs(bundle, batch, seed)
     else:
@@ -240,7 +238,8 @@ def replay(label, A, devices, dtypes, tikhonov):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--batch', type=int, default=2**14)
-    ap.add_argument('--model-dir', type=Path, default=DEFAULT_MODEL_DIR)
+    ap.add_argument('--model', default='HeFESToEarth',
+                    help='make_ngibbs HeFESTo model: a name, name+version (e.g. HeFESToEarthv1.0) or a folder')
     ap.add_argument('--bundle', type=Path,
                     help='ML-ready .tar.gz bundle: sample --batch rows of its features as model inputs')
     ap.add_argument('--jitter', type=float, default=0.0, help='log-normal sigma on bulk elements')
@@ -266,7 +265,7 @@ def main():
     elif args.synthetic:
         mats = synthetic(args.batch, args.E, args.C, args.zero_frac, args.seed)
     else:
-        mats = capture_real(args.model_dir, args.batch, args.jitter, args.seed, bundle=args.bundle)
+        mats = capture_real(args.model, args.batch, args.jitter, args.seed, bundle=args.bundle)
     if args.save:
         torch.save(mats, args.save)
         print(f"saved captured matrices to {args.save}")

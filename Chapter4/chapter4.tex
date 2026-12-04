@@ -16,7 +16,13 @@
 %  This stub will be replaced with the full chapter text.
 % =============================================================
 
-\chapter{nGibbs: Fast Phase Equilibria and Material Property Calculations for General Multicomponent Silicate Systems via Deep Learning}
+% The class sets chapter titles in capitals (\MakeUppercase), which would print the tool's
+% name as "NGIBBS". \MakeUppercase does not expand macros, so \ngibbsname survives it and
+% then expands to the name with its own casing. The optional argument (table of contents,
+% running heads) keeps the title as typed.
+\DeclareRobustCommand{\ngibbsname}{nGibbs}
+\chapter[nGibbs: Fast Phase Equilibria and Material Property Calculations for Multicomponent Silicate Systems via Deep Learning]%
+  {\texorpdfstring{\ngibbsname}{nGibbs}: Fast Phase Equilibria and Material Property Calculations for Multicomponent Silicate Systems via Deep Learning}
 \label{ch:ngibbs}
 
 \begin{quote}

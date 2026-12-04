@@ -89,3 +89,5 @@ Draaikraal_Photos
 *copy*
 *backup*
 *pre*
+# PowerPoint files (too large for git)
+*.pptx

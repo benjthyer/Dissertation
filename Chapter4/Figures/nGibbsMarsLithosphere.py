@@ -3,19 +3,15 @@ import torch
 import matplotlib.pyplot as plt
 from time import time
 from ngibbs.utils.math_utils import mix_compositions, IDX_2D_Lithosphere
-from ngibbs.engine.models import HeFESToMarsEmulatorCPU, HeFESToMarsEmulatorGPU
+from ngibbs import make_ngibbs
 
 np.random.seed(0)  # fixed seed so the random profiles (and the figure) are reproducible
 
 # Each profile is a conductive lid over an adiabatic (isentropic) mantle, as in a
 # 1D seismic-inversion forward model. All profiles are evaluated in one batch on
-# the GPU when one is available (HeFESToMarsEmulatorGPU is None otherwise).
-if torch.cuda.is_available() and HeFESToMarsEmulatorGPU is not None:
-    device = "cuda"
-    HeFESToMarsEmulator = HeFESToMarsEmulatorGPU
-else:
-    device = "cpu"
-    HeFESToMarsEmulator = HeFESToMarsEmulatorCPU
+# the GPU when one is available.
+device = "cuda" if torch.cuda.is_available() else "cpu"
+HeFESToMarsEmulator = make_ngibbs('HeFESToMars', device=device)
 print(f"Using the {device.upper()} emulator")
 
 n_pressures = 100  # pressure nodes per profile

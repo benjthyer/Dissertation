@@ -2,13 +2,13 @@ import numpy as np
 import torch
 from time import time
 from ngibbs.utils.math_utils import mix_compositions, IDX_2D_Split_3Part
-from ngibbs.engine.models import HeFESToEmulatorCPU, HeFESToEmulatorGPU
+from ngibbs import make_ngibbs
 
 # Each profile is a whole-mantle column: a conductive lid over an
 # adiabatic (isentropic) mantle over a conductive thermal boundary layer
 # (TBL) at the core-mantle boundary (CMB). All profiles are evaluated in
 # one batch, on the GPU when one is available.
-HeFESToEmulator = HeFESToEmulatorGPU or HeFESToEmulatorCPU
+HeFESToEmulator = make_ngibbs('HeFESToEarth', device='cuda' if torch.cuda.is_available() else 'cpu')
 device = HeFESToEmulator.device
 print(f"Using the {str(device).upper()} emulator")
 

@@ -26,8 +26,8 @@ between them is the polish. For each pass and each phase in PHASES it writes
                                         any negative oxide, per-oxide MAE
 
 and, across both passes, <OUT_DIR>/summary.csv (long format) and <OUT_DIR>/summary.txt, plus
-a publication figure (generated/px_sp_legality_<FIG_PHASE>.pdf, 300 dpi): a 2 x k grid of 1:1 panels for
-one phase and k oxides (FIG_OXIDES), uncorrected on top, corrected below.
+a publication figure per phase in FIGURES (generated/px_sp_legality_<phase>.pdf, 300 dpi): a 2 x k grid
+of 1:1 panels for k oxides, uncorrected on top, corrected below.
 
 Where the polish can run (and how this script switches it off)
 -------------------------------------------------------------
@@ -57,8 +57,7 @@ Usage
 -----
     python px_sp_legality_figure.py
 
-Note: importing `ngibbs.engine.models` builds every shipped emulator API (HeFESTo and
-MELTS), so start-up takes a while.
+Note: `make_ngibbs('MELTS120')` loads only that model (downloaded on first use).
 """
 from __future__ import annotations
 
@@ -72,11 +71,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from ngibbs.engine.models import MELTS120EmulatorCPU
+from ngibbs import make_ngibbs
 from ngibbs.utils.file_utils import load_ml_bundle
 
 # Emulator and its ground-truth bundle: MELTS 1.2.0, Cr variant, isothermal (120Closed_Cr_NPT)
-API = MELTS120EmulatorCPU.cr
+API = make_ngibbs('MELTS120', device='cpu').cr
 EMU = API.isothermal_emulator                     # NN_MELTS
 BUNDLE_PATH = Path(API._test_bundles['isothermal'])
 MODEL_NAME = Path(API._iso_path).name
@@ -90,8 +89,15 @@ MAX_SAMPLES = None              # random subset of bundle rows (None: all)
 BATCH_SIZE = 2 ** 14
 NEG_TOL = 1e-4                  # an oxide is negative when its wt% < -NEG_TOL (above float32 round-off)
 MAX_PLOT_POINTS = 30000
-FIG_PHASE = 'spinel'            # phase of the publication figure ('' to skip)
-FIG_OXIDES = ('FeO', 'Al2O3', 'MgO')
+# Publication figures, one per phase: phase -> oxides (one column each). {} skips them.
+# Spinel: the oxides that go negative. Orthopyroxene: only CaO goes negative (237 of 3931
+# predicted-present rows, down to about -7 wt%); MgO and FeO, the other En-Fs-Wo oxides, are
+# the ones the correction moves with it (MAE 0.26 -> 0.23 and 0.20 -> 0.19 wt%); SiO2 and
+# Al2O3 are essentially unchanged.
+FIGURES = {
+    'spinel': ('FeO', 'Al2O3', 'MgO'),
+    'orthopyroxene': ('CaO', 'MgO', 'FeO'),
+}
 PUB_MIN_LIMITS = {'FeO': -10.0, 'Al2O3': -10.0}   # publication figure: axes go no lower than this (wt%)
 PLOT_ABS_MAX = 100.0            # rows with any |oxide wt%| above this (true or predicted) are not plotted
 SEED = 1337
@@ -244,7 +250,7 @@ def plot_phase(path, phase, pass_name, mode, wt_true, wt_pred, both, any_neg, ox
         ax.axhline(0, color=GRID, lw=1, zorder=0)
         ax.scatter(wt_true[legal, c], wt_pred[legal, c], s=1.5, c=C_LEGAL, alpha=0.2,
                    linewidths=0, zorder=2, rasterized=True)
-        ax.scatter(wt_true[neg, c], wt_pred[neg, c], s=6, c=C_NEG, alpha=0.7,
+        ax.scatter(wt_true[neg, c], wt_pred[neg, c], s=3, c=C_NEG, alpha=0.5,
                    linewidths=0, zorder=3, rasterized=True)
         ax.set_xlim(lo, hi)
         ax.set_ylim(lo, hi)
@@ -309,7 +315,7 @@ def plot_pub_figure(path_base, phase, ox_sel, oxides, wt_true, wt_pred_by_pass,
                 ax.plot([lo, hi], [lo, hi], color=INK_2, lw=0.7, ls='--', zorder=1)
                 ax.scatter(wt_true[legal, c], wt_pred[legal, c], s=1.5, c=C_LEGAL, alpha=0.2,
                            linewidths=0, zorder=2, rasterized=True)
-                ax.scatter(wt_true[bad, c], wt_pred[bad, c], s=6, c=C_NEG, alpha=0.7,
+                ax.scatter(wt_true[bad, c], wt_pred[bad, c], s=3, c=C_NEG, alpha=0.5,
                            linewidths=0, zorder=3, rasterized=True)
                 ax.set_xlim(lo, hi)
                 ax.set_ylim(lo, hi)
@@ -487,34 +493,33 @@ def main():
                                       encoding='utf-8')
         summary_lines.append((pname, per_phase, overall))
 
-    if FIG_PHASE:
-        if FIG_PHASE not in phases:
-            print(f'[warn] FIG_PHASE {FIG_PHASE!r} not evaluated; figure skipped')
-        else:
-            ph = FIG_PHASE
-            missing_ox = [o for o in FIG_OXIDES if o not in oxides]
-            if missing_ox:
-                raise SystemExit(f'unknown oxides {missing_ox}; choose from {oxides}')
-            ox_sel = [oxides.index(o) for o in FIG_OXIDES]
-            gt_pos, wt_true = gt[ph]
-            both_all = gt_pos & ~plot_drop[ph]
-            wt_pred_by_pass, neg_by_pass, maes_by_pass, negc_by_pass = {}, {}, {}, {}
-            for pname in PASSES:
-                pred_pos, wt = results[pname][ph]
-                both_all &= pred_pos
-                wt_pred_by_pass[pname] = wt
-                neg = pred_pos[:, None] & (wt < -NEG_TOL)
-                neg_by_pass[pname] = neg
-                negc_by_pass[pname] = {c: int(neg[:, c].sum()) for c in ox_sel}
-                m = summary_lines[PASSES.index(pname)][1][ph]
-                maes_by_pass[pname] = {c: m[f'mae_wt_{oxides[c]}'] for c in ox_sel}
-            neg_before = neg_by_pass['uncorrected'][:, ox_cols[ph]].any(axis=1)
-            rows = plot_rows[both_all[plot_rows]][:MAX_PLOT_POINTS]
-            FIG_DIR.mkdir(parents=True, exist_ok=True)
-            base = FIG_DIR / f'px_sp_legality_{ph}'
-            plot_pub_figure(base, ph, ox_sel, oxides, wt_true, wt_pred_by_pass, neg_by_pass,
-                            rows, limits[ph], maes_by_pass, negc_by_pass, neg_before)
-            print(f'[figure] {base}.pdf')
+    for ph, fig_oxides in FIGURES.items():
+        if ph not in phases:
+            print(f'[warn] figure phase {ph!r} not evaluated; figure skipped')
+            continue
+        missing_ox = [o for o in fig_oxides if o not in oxides]
+        if missing_ox:
+            raise SystemExit(f'unknown oxides {missing_ox}; choose from {oxides}')
+        ox_sel = [oxides.index(o) for o in fig_oxides]
+        gt_pos, wt_true = gt[ph]
+        both_all = gt_pos & ~plot_drop[ph]
+        wt_pred_by_pass, neg_by_pass, maes_by_pass, negc_by_pass = {}, {}, {}, {}
+        for pname in PASSES:
+            pred_pos, wt = results[pname][ph]
+            both_all &= pred_pos
+            wt_pred_by_pass[pname] = wt
+            neg = pred_pos[:, None] & (wt < -NEG_TOL)
+            neg_by_pass[pname] = neg
+            negc_by_pass[pname] = {c: int(neg[:, c].sum()) for c in ox_sel}
+            m = summary_lines[PASSES.index(pname)][1][ph]
+            maes_by_pass[pname] = {c: m[f'mae_wt_{oxides[c]}'] for c in ox_sel}
+        neg_before = neg_by_pass['uncorrected'][:, ox_cols[ph]].any(axis=1)
+        rows = plot_rows[both_all[plot_rows]][:MAX_PLOT_POINTS]
+        FIG_DIR.mkdir(parents=True, exist_ok=True)
+        base = FIG_DIR / f'px_sp_legality_{ph}'
+        plot_pub_figure(base, ph, ox_sel, oxides, wt_true, wt_pred_by_pass, neg_by_pass,
+                        rows, limits[ph], maes_by_pass, negc_by_pass, neg_before)
+        print(f'[figure] {base}.pdf')
 
     df = pd.DataFrame(summary_rows)
     df.to_csv(out_dir / 'summary.csv', index=False)

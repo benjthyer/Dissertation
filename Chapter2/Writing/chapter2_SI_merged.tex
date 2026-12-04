@@ -1,0 +1,1163 @@
+% =============================================================
+%  chapter2_SI_merged.tex  --  Thesis Chapter 2 Supplement
+%  = GoethitePaper_SI_body.tex (paper SI, copied verbatim)
+%    + thesis-only paragraphs/sections/figures/tables moved verbatim
+%      from chapter2_body.tex and chapter2goethite_SI_body.tex (each block is
+%      bracketed by '% >>> ... moved verbatim from ...' comments).
+%  Built 2026-11-05. Only headings and \ref keys were changed in moved
+%  blocks (see PAPER_THESIS_PORT_2026-11-05.md in the repo root).
+% =============================================================
+
+% Built by Chapter2/Paper/build_paper_from_chapter2.py -- see PORT_CHANGELOG.md
+
+\section{Permeation Lag Correction and Ampoule Permeability}\label{sec:ch2-si-permeation}
+
+\subsection{Permeation Lag Correction}\label{permeation-lag-correction}
+
+Helium evolved from silica glass encapsulated Win-06-01b goethite sample was only available for 
+measurement after a secondary process of permeation through the silica glass ampoule, complicating the analysis. This
+effect is tractable, however. Following the procedures outlined in Chapter~\ref{ch:apparatus} (\S\ref{permeation-step-method}), 
+we made sequences of isothermal low-temperature measurements ($\leq115^{\circ}C$) for which the sample
+was assumed not to have evolved helium between each high-temperature step where the sample 
+does evolve significant helium. The low-temperature steps, referred to as "permeation steps," were entirely
+controlled by the process of permeation through silica glass, and
+therefore could be used to calculate the amount of helium remaining within the
+ampoule between high-temperature experimental steps in order to correct for the permeation lag. 
+However, for \textsuperscript{4}He, the measured signals at low temperature permeation steps were most often
+indistinguishable from the blank and thus Eq.~\eqref{eq:n0perm} of Chapter~\ref{ch:apparatus} could not be used to quantify the
+$^4$He inventory of the ampoule between high-temperature steps. 
+
+As a result, permeation lag is instead addressed using the bounding method described in Chapter~\ref{ch:apparatus} (\S\ref{bounding-method}), 
+which constrains the ampoule's residual helium from above rather than measuring it directly.
+In this approach, an upper bound constraint for the helium content of the ampoule 
+at the end of each high-temperature step was
+calculated using Eq.~\eqref{eq:steadystate} of Chapter~\ref{ch:apparatus}. \textsuperscript{3}He was reduced this way as well, 
+for consistency with \textsuperscript{4}He. Because \textsuperscript{3}He can also be reduced by the 
+permeation step method, the two reductions agree and produce the same results. This internal test 
+of the bounding method is reported in \S\ref{complete-degas-test}.
+
+Both the bounding and permeation step methods require the ampoule's permeation rate constant $\lambda$, 
+which was measured (for $^3$He) during the experiment itself following the procedure of Chapter~\ref{ch:apparatus} (\S\ref{in-situ-rate-constant}). 
+
+Ten series of 3--4 consecutive permeation steps held at a single
+temperature between 90--110°C for 120-180 minutes each with 26 minutes of
+cooling time before being inlet into the Helix-MC-Plus\textsuperscript{10K} were
+used to measure the permeation rate constant $\lambda$. The \textsuperscript{3}He measurements in these
+series were fit to Eq.~\eqref{eq:incyield} of Chapter~\ref{ch:apparatus} using a non-linear least
+squares optimization (Fig.~\ref{fig:ch2-permeation-fits}). 
+One additional series that otherwise qualified was not well fit by this
+model and was not used further for clarity, although it agreed with the other measurements within uncertainty. 
+The fitted rate constants span \ChTwoPermLamMin\ to \ChTwoPermLamMax\ s\textsuperscript{-1}, with 2$\sigma$ uncertainties of
+0.08 to 0.46 log units and no trend resolvable against step duration.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{PermeationStepFits_Grid.pdf}
+\caption{Cumulative yield against cumulative time for helium yields for isothermal permeation steps. 
+A non-linear least squares optimization fits $\lambda$ and $n_0$ (the rate constant of helium permeation and the 
+initial Helium inventory of the ampoule) to these data using Eq.~\eqref{eq:incyield} of Chapter~\ref{ch:apparatus}.
+These measured rate constants are plotted in Fig.~\ref{fig:ch2-ampoule-permeability}.}
+\label{fig:ch2-permeation-fits}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{AmpoulePermeability_Arrhenius_NoSim.pdf}
+\caption{Arrhenius plot of the measured permeation rate constants as $\ln(\lambda/T)$ 
+against inverse temperature for HT-Win-06-01b.
+The dashed line is the prediction from the ampoule geometry and the 
+literature permeabilities of \citet{swets1961} and \citet{jones1953}.}
+\label{fig:ch2-ampoule-permeability}
+\end{figure}
+
+All measured apparent \textsuperscript{3}He rate constants were equal to or in excess of those predicted by the ampouole geometry (Fig.~\ref{fig:ch2-ampoule-dims})
+and literature values for anhydrous silica glass (Fig.~\ref{fig:ch2-ampoule-permeability}), similar to observations discussed in Chapter~\ref{ch:apparatus} (\S\ref{resolving-the-paradoxically-high-apparent-helium-permeability-in-water-filled-tubes}). 
+Because the presence of water does not effect the relative permeation rates of $^3$He and $^4$He, the \textsuperscript{4}He 
+permeability is assumed to similarly exceed the literature values for anhydrous silica glass.
+We therefore use the predictions by the geometry and permeabilities from \citet{swets1961} and \citet{jones1953} as a
+lower bound estimate of the true permeability, which translates to a conservative (higher) upper bound on the residual 
+helium inventory of the ampoule.
+
+The first three experimental steps had values of $\lambda t$ lower than 4, and therefore could not be interpreted using the bounding
+method and are not discussed further in this work. The permeation step method, however, can be applied to recover the $^3$He signal 
+and shows that these measurements extend the same smooth decline observed in the arrhenius and delta plots of the main text 
+(Figs. 2 and 3, main text) to lower 
+cumulative fractional yields and do not affect the results or conclusions of this work (\S\ref{si:permlag-concordance}; Fig.~\ref{fig:ch2-permstep-arrhenius-zoom}). 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{measureGoeTube.jpg}
+\caption{Measurements of the inner and outer diameter of the ampoule used in the water vapor saturated step heats of Win-06-01b. The inner walls of the ampoule are only clearly visible within air bubbles.}
+\label{fig:ch2-ampoule-dims}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{zoomout2.jpg}
+\caption{A view of the entire experimental ampoule after the completion of the step heat experiment before it was broken for the final step in the resistance furnace. At room temperature, the tube is approximately half-filled with gas, one-third filled with liquid water, and one-sixth filled with $<$2\,mm long shards of irradiated Win-06-01b goethite. A gel-like substance was observed lining the inner walls of the tube, which is likely to be amorphous silica dissolved from the tube and redeposited by the thermally-cycled, high pressure liquid water phase.}
+\label{fig:ch2-ampoule-post}
+\end{figure}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 100-171
+\subsection{Measurement and Numerical Simulation of Apparent Permeability of Experimental Ampoule}\label{internal-measurement-of-ampoule-apparent-permeability}
+
+The apparent permeability values used in the numerical simulation (\S\ref{finite-difference-diffusion-model-of-cooling-tube}) are taken from the literature \citep{swets1961,jones1953} and explicitly apply to
+an ampoule without water. However, the purpose of these simulations was simply
+to quantify the excess apparent permeabilities that would be observed for ampoules
+with a cooling history similar to that of the hydrothermal experiments. Because
+the predicted offset is universally small and a weak function of temperature or
+permeability, these simulations demonstrate that the much larger experimentally observed permeability
+is not an artifact of the cooling history of the hydrothermal experiments, reaffirming the conclusion
+that the hydrothermal experiments are indeed more permeable than the vacuum experiments.
+
+The difference in log permeability between the actual and apparent
+permeabilities of the anhydrous simulation was significantly smaller
+than nearly all the 2$\sigma$ uncertainties of the apparent permeabilities
+determined above for the hydrothermal Win-06-01b experiment, which
+ranged from 0.08 to 0.46 log units. Thus, no trends with step duration could be identified in the
+effective permeability values. 
+
+Therefore, the literature values underestimate the helium
+permeabilities of the ampoule used in this experiment, which is permissible because these values are used
+to calculate an upper bound constraint of the helium content of the ampoule, and lower permeabilities produce more
+conservative (higher) upper bound constraints.
+
+A linear regression of ln($K$) against inverse temperature (Fig.~\ref{fig:ch2-ampoule-permeability}) fit to these isothermal
+3He permeation measurements over 90-110°C yields an R\textsuperscript{2} of \ChTwoPermRtwo\ and an activation energy of
+\ChTwoPermEakJ$\pm$\ChTwoPermEaErrkJ\ kJ/mol (2 s.e.), significantly higher than expected for pure silica glass with or without water
+\citep{swets1961,jones1953,masaryk1968,shelby1972}, but similar to glasses with a high abundance of network-modifying cations such as
+Na, K, Pb, or Li \citep{norton1953,altemose1961}. Because 4He signals during these isothermal steps were blank-level,
+only the ampoule's 3He permeability could be measured directly this way, using the fitting procedure described above.
+
+Every 3He permeability measurement for HT-Win-06-01b equals or exceeds the anhydrous literature value, which
+runs counter to expectations for a hydrothermal experiment: water and hydroxyl groups dissolved in silica glass are
+reported to \emph{decrease} helium permeation at all temperatures \citep{tsuru2011,shelby1972,masaryk1968}, under the
+common paradigm that species such as (OH)\textsuperscript{-} occupy interstitial space within the amorphous glassy
+network \citep{norton1953,shackelford1999}. The offset is nonetheless real: it cannot be accounted for by the ampoule's
+extended permeation during cooling before measurement (\S\ref{finite-difference-diffusion-model-of-cooling-tube}), and a
+similarly elevated permeability was independently observed at 100°C in a separate silica glass ampoule at Caltech
+partially filled with MilliQ water and equilibrated with \textasciitilde0.1 torr of tank helium, as discussed in
+Chapter~\ref{ch:apparatus} (\S\ref{resolving-the-paradoxically-high-apparent-helium-permeability-in-water-filled-tubes}).
+
+The likely explanation is geometric. Helium is only sparingly soluble in water and diffuses through it rapidly,
+roughly $7\times10^{-5}$ cm\textsuperscript{2}/s at room temperature \citep{verhallen1984} against about
+$2\times10^{-8}$ cm\textsuperscript{2}/s in silica glass \citep{swets1961}. On the timescale of permeation through
+the glass wall, transport through the water is effectively instantaneous, so the gas phase stays in equilibrium with
+the glass over the entire inner surface of the ampoule, including where liquid water contacts it. Helium partitions
+strongly into the gas phase over both water and glass: helium concentrations in the glass and water are about 3\% and
+1\%, respectively, of the gas-phase concentration, using solubilities from \citet{sander2015} and \citet{swets1961}.
+Displacing gas-phase volume with water therefore raises the helium partial pressure without changing the surface area
+available for permeation, and because the rate of permeation is proportional to the gas-phase partial pressure
+\citep{norton1953,altemose1961,swets1961,masaryk1968}, the ampoule's rate constant scales with the inverse volume
+fraction of the gas phase (Chapter~\ref{ch:apparatus}, Eq.~\eqref{eq:keff}), generalized here to any condensed payload:
+$\lambda_{ampoule} = \lambda_{empty}\left(V_{condensed} + V_{gas}\right)/V_{gas}$. This observed complexity emphasizes
+the need to measure the ampoule's rate constant in-experiment as described in Chapter~\ref{ch:apparatus}
+(\S\ref{in-situ-rate-constant}).
+
+\subsection{Consistency of the Bounding Method with Direct Permeation-Step Quantification: The Complete Degas Test}\label{complete-degas-test}
+
+All Win-06-01b step heat data presented in this chapter are reduced using the bounding method (Eq.~\eqref{eq:steadystate}), because 4He permeation-step yields were near blank level and could not support the permeation step method directly. As an internal check on this choice, the ampoule's 3He inventory was also reconstructed directly from the permeation steps themselves, using the in-experiment rate constants of Fig.~\ref{fig:ch2-ampoule-permeability} (\S\ref{sec:ch2-si-detailed-methods}). Reducing 3He by the bounding method gives Stage 1 activation energies between 157.1 and 160.6\,kJ/mol and closure temperatures between 97.5 and 101.2\textdegree C across its lower-bound, central, and upper-bound reductions, a spread comparable to the regression uncertainty itself. Fig.~\ref{fig:ch2-nt-vs-ntss} compares the two: $n_t$, the ampoule's residual helium quantified directly from a permeation step, against $n_{t,SS}$ (equivalent to $n_{t,\mathrm{UB}}$ used elsewhere in this chapter), the upper bound on that same residual calculated independently from the preceding high-temperature step. For every ordinary permeation step in the experiment, $n_t \leq n_{t,SS}$, exactly as expected if the steady-state approximation genuinely bounds the ampoule's residual helium from above. This agreement is the justification for reducing the 4He dataset by the bounding method alone, since no analogous direct check of 4He is possible.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{Winsor_nt_vs_ntSS.pdf}
+\caption{Two independent estimates of the ampoule's residual 3He inventory, $n_t$, following each permeation step of HT-Win-06-01b: quantified directly from the permeation step itself (\emph{permeation step method}, $y$-axis, \S\ref{sec:ch2-si-detailed-methods}), against the upper bound calculated independently from the preceding high-temperature step (\emph{bounding method}, $x$-axis, Eq.~\eqref{eq:steadystate}). Color indicates the duration of the permeation step. Circles are ordinary steps; triangles are the two ``attempted complete degas'' steps, held at 100°C for far longer than any other permeation step (1580 and 7200 minutes) in an attempt to drive the ampoule's 3He inventory toward zero. The dashed line is 1:1. Excepting the two complete-degas steps, $n_t$ never exceeds $n_{t,SS}$, as required if permeation lag is genuinely bounded above by the steady-state approximation. Both complete-degas steps instead record more helium than their own $n_{t,SS}$ permits.}
+\label{fig:ch2-nt-vs-ntss}
+\end{figure}
+
+Beyond the ampoule's residual helium content itself, the two methods' derived apparent diffusivities agree just as closely (Fig.~\ref{fig:ch2-diffusivity-comparison}, \S\ref{sec:ch2-si-detailed-methods}): $\ln(D/a^2)$ from the permeation step method tracks the bounding method's central value along the 1:1 line within uncertainty across the full range of the experiment. Fitting the permeation step method's own diffusivities with the same Stage 1 procedure used for the bounding method in the main text (Fig.~\ref{fig:ch2-permstep-arrhenius-zoom}, \S\ref{sec:ch2-si-detailed-methods}) yields an activation energy of \ChTwoPermStepEa$\pm$\ChTwoPermStepEaErr\ kJ/mol (R\textsuperscript{2}=\ChTwoPermStepRtwo, n=\ChTwoPermStepN) and a closure temperature of \ChTwoPermStepTc$\pm$\ChTwoPermStepTcErr\textdegree C, indistinguishable from the bounding method's own \ChTwoEa$\pm$\ChTwoEaErr\ kJ/mol and \ChTwoTc$\pm$\ChTwoTcErr\textdegree C (Fig.~\ref{fig:ch2-arrhenius-zoom}).
+
+The two ``complete degas'' permeation steps depart from this pattern. For the longer of the two (7200 minutes; predicted $n_t/n_0 \approx 1\times10^{-8}$ under simple first-order decay), the directly measured 3He inventory exceeds $n_{t,SS}$ by a factor of 1.5. For the shorter (1580 minutes; predicted $n_t/n_0 \approx 0.02$), the excess is smaller, 25\% over $n_{t,SS}$. A measured inventory in excess of $n_{t,SS}$ requires that the source term ($\Omega$: \S\ref{bounding-method}) increased during the high temperature experimental step, or the goethite sample was not effectively closed to helium loss during the low temperature permeation step (\S\ref{permeation-step-method}), or both. The measured diffusivity is constant at a given temperature for these high temperature measurements at the end of the experiment (Figs.~\ref{fig:ch2-arrhenius-zoom},~\ref{fig:ch2-delta-zoom}), so there is no evidence the source term ($\Omega$) is increasing during the high temperature measurements.
+
+The size of the two excesses scales with the duration of their respective permeation step. The 7200-minute step is associated with the larger (1.5$\times$) excess whereas the 1580-minute step is associated with the smaller (25\%) excess. An artifact intrinsic to the first-order process of helium permeation through the ampoule itself, such as an underestimated rate constant, has no reason to strongly scale with the step duration, since both of these long steps would be expected to empty the vast majority of the helium inventory of the ampoule. That the excess does scale this way points to open system behavior in the sample. The preferred explanation is short-circuit or fast pathway diffusion \citep{lee1992} of residual helium held within the interstitial space of the goethite crystallite aggregate (\S\sssref{consistency-with-mdd-systematics}), recharged during the preceding high-temperature step, released slowly and with weak temperature dependence during the following extended low-temperature hold. This requires communication between a lattice or grain-boundary source and an interstitial reservoir, a departure from the independent, non-communicating domains of a strict MDD interpretation, but it is consistent with the interstitial framework already invoked to explain the early, low-retention fraction of 3He release (\S\sssref{consistency-with-mdd-systematics}). Unlike dehydration, it requires no change in the intrinsic retentivity of the crystalline lattice recorded by the bulk of the experiment.
+
+% <<< end of moved content
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 174-273
+\section{Analytical Methods}\label{ch2-analytical-methods}
+
+\subsection{Finite Difference Diffusion Model of Cooling Tube}\label{finite-difference-diffusion-model-of-cooling-tube}
+
+One potential concern about the results of the internally measured permeabilities is that some additional helium was permeated 
+during the cooling period after each permeation step. In order to evaluate the significance of 
+this effect, a finite difference model was built in Python to simulate diffusion, influx, and
+outflux of helium across a hollow glass cylinder containing an
+arbitrary amount of helium gas within a helium-free chamber using the procedure described in Chapter~\ref{ch:apparatus} (\S\ref{a-numerical-model-for-diffusive-permeation-of-helium-through-silica-glass-ampoules}). The glass
+cylinder was given the same dimensions of the ampoule used in the
+Win-06-01b hydrothermal experiment, and was subjected to the same
+heating and cooling schedule as the hydrothermal experiment's permeation
+steps. The tube was charged with 100 arbitrary units of helium atoms at
+the end of each experimental step and a steady state concentration
+profile was assumed for the new arbitrary charge at T = 24°C. Permeability
+values for 3He were assumed as the product of the 4He permeability
+values given by \citet{swets1961} and the 3He/4He relative
+permeabilities given by \citet{jones1953}.
+
+To simulate cooling, a cooling rate had to be assumed. To most
+accurately simulate the cooling of the experimental ampoule, Watlow temperature records
+of the experimental ampoule during cooling steps were used to calculate the cooling rate dT/dt for discrete time intervals.
+A quadratic function was fit to these data points to model the cooling rate as a function of temperature with a single root at 
+T = 24°C such that the temperature would stabilize at T = 24°C by design.
+\[
+\frac{dT}{dt} = -\left(9.23081\times10^{-6}\right)(T-24)^{2} - \left(7.74304\times10^{-4}\right)(T-24)
+\]
+(dT/dt in \textdegree C/s, T in \textdegree C; \(R^{2} = 0.9633\)). 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{goethite_cooling_rate_fit.pdf}
+\caption{Discrete cooling rate (dT/dt) values calculated from the Watlow temperature record for the Winsor Goethite experiment, plotted against temperature, with the quadratic fit used to simulate cooling in the finite difference diffusion model overlain.}
+\label{fig:ch2-goethite-cooling-rate}
+\end{figure}
+
+\subsection{Uncertainty for Diffusivity Inversions}\label{helium-in-goethite-diffusivity-inversions}
+
+
+Apparent values of D/a\textsuperscript{2} for 3He and 4He were
+calculated from times and cumulative measured yields using the equations of \citet{fechtigkalbitzer1966}. 
+Lower and upper bounds for diffusivity were calculated 
+using the upper bound for the helium contents of the 
+ampoules before and after each step, evaluated using Eq.~\eqref{eq:steadystate}. 
+Diffusivity for step $i$ is a function of the cumulative fractional yield for step i 
+$\Sigma ^{i}F$ and the cumulative fractional yield of the previous step $\Sigma ^{i-1}F$. The diffusivity
+is maximized when the difference between the fractional yields is largest, and minimized when the difference is smallest. 
+This difference is maximized for the extreme case where the previous step ended with no permeation lag, and the current step ended 
+with the maximum amount of permeation lag $\left(_{SS}^{i}n_t\right)$, whereas the opposite is true for the minimum diffusivity. 
+
+
+\begin{equation}
+\label{eq:diffusivity-bounds}
+\begin{gathered}
+{}^{UB}D_\omega = D\!\left(\Sigma^{i-1}F_m ,~ \Sigma^{i}F_m + {}_{SS}^{i}n_t\right) \\
+{}^{LB}D_\omega = D\!\left(\Sigma^{i-1}F_m + {}_{SS}^{i-1}n_t ,~ \Sigma^{i}F_m\right)
+\end{gathered}
+\end{equation}
+
+For the 3He diffusivities, a linear regression was fit to the steps with cumulative 3He fractional
+yield $\geq$7\% (\ChTwoN\ steps, Fig.~\ref{fig:ch2-arrhenius-zoom}),
+yielding an R\textsuperscript{2} statistic of \ChTwoRtwo. The fit's slope and intercept are used as a reference line to
+calculate ``Delta'' values for the diffusivities of 3He and 4He (Fig.~\ref{fig:ch2-delta-zoom}). No uncertainty on
+the total amounts of 3He and 4He is propagated into the diffusivities
+because the experiment operated at low cumulative yields where this
+error affects all diffusivities approximately homogeneously, so it is only
+relevant for the y-intercept of the regression and the corresponding
+calculated closure temperature. The uncertainty from the
+intercept and slope parameters of the linear regression is significantly
+larger than the uncertainty related to the total yield, so it is
+neglected.
+
+\subsection{Helium Isotope Ratio Uncertainty}\label{helium-isotope-ratio-uncertainty}
+
+The upper and lower bounds of the $\frac{^4He}{^3He}$ isotope ratios for each heating step are taken as the maximum and minimum  $\frac{^4He}{^3He}$ 
+isotope ratio calculated out of the 4 hypothetical end-member permeation scenarios, which would have been experienced by both helium isotope systems:
+
+\begin{enumerate}
+\item $n_t = 0,\ n_0 = 0$
+\item $n_t = n_t^{\mathrm{UB}},\ n_0 = 0$
+\item $n_t = n_t^{\mathrm{UB}},\ n_0 = n_0^{\mathrm{UB}}$
+\item $n_t = 0,\ n_0 = n_0^{\mathrm{UB}}$
+\end{enumerate}
+
+Intuitively, higher differential permeability between the two helium isotopes ($\delta = \frac{K_{3He}}{K_{4He}}$ here) will result in greater isotope fractionation between the measured $\left(\frac{m_{4}}{m_{3}}\right)$ and true $\left(\frac{\omega_{4}}{\omega_{3}}\right)$.
+Furthermore, lower absolute permeabilities will result in stronger permeation lag, additionally producing higher isotope fractionation in the measured value. The 4He permeability is thus conservatively taken to be identical to \citet{swets1961}, an anhydrous
+literature value which this experiment's own isothermal 3He permeation measurements show to underestimate the ampoule's true permeability (Fig.~\ref{fig:ch2-ampoule-permeability}); 4He permeability itself could not be independently measured in this experiment. For the purposes of evaluating the measured isotope ratios, the relative 3He/4He permeability ($\delta$) is taken to be 1.29, the 2$\sigma$ upper bound of the value measured independently for a water-filled ampoule in Chapter~\ref{ch:apparatus} (\S\ref{results}):
+1.10 $\pm$ 0.19 (2$\sigma$). This value of 1.29 far exceeds realistic values of the relative 3He/4He permeability, which is expected to be between 1.06 and 1.11 for the temperature range relevant to this experiment \citep{jones1953}. These
+conservative assumptions taken together guarantee that the calculated upper and lower bounds for the isotope ratios accurately constrain the true value. The upper bounds of the
+ampoule contents are calculated using the steady-state approximation of Eq.~\eqref{eq:steadystate} (Chapter~\ref{ch:apparatus}): $n_{ss} = \frac{m}{\lambda t - 1}$. For the four extreme cases listed above, the following equations apply:
+
+\begin{enumerate}
+\item \scalebox{1.5}{$\frac{\omega_{4}}{\omega_{3}} = \frac{m_{4}}{m_{3}}$}
+\item \scalebox{1.5}{$\frac{\omega_{4}}{\omega_{3}} = \frac{m_{4}+\frac{m_{4}}{\lambda t - 1}}{m_{3}+\frac{m_{3}}{\delta \lambda t - 1}}$}
+\item \scalebox{1.5}{$\frac{\omega_{4}}{\omega_{3}} = \frac{m_{4}+\frac{m_{4}}{\lambda t - 1} - \frac{m_4^{i-1}}{\left(\lambda t\right)^{i-1} - 1}}{m_{3}+\frac{m_{3}}{\delta \lambda t - 1} - \frac{m_3^{i-1}}{\delta\left(\lambda t\right)^{i-1} - 1}}$}
+\item \scalebox{1.5}{$\frac{\omega_{4}}{\omega_{3}} = \frac{m_{4} - \frac{m_4^{i-1}}{\left(\lambda t\right)^{i-1} - 1}}{m_{3} - \frac{m_3^{i-1}}{\delta\left(\lambda t\right)^{i-1} - 1}}$}
+\end{enumerate}
+
+Where $m_{x}^{i-1}$ and $\left(\lambda t \right)^{i-1}$ refer to the measured helium content and $\lambda t$ of the previous step, respectively. $\lambda$ here applies explicitly to 4He, whereas $\delta \lambda$ applies to 3He. The upper and lower bounds of the isotope ratios are then taken to be the maximum and minimum of these four extreme cases.
+
+% <<< end of moved content
+\subsection{Temperature Records}\label{sec:ch2-si-temperature}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 261-276
+Experimental temperature records show \textasciitilde1°C amplitude
+oscillations around the target temperature. While we cannot exclude the
+possibility that sustained temperature gradients were present throughout
+the sample due to the use of the comparatively large \textasciitilde1 mm
+thick ampoule, we are confident that the conclusions of this work are
+robust. The ampoule was in direct contact with the thermocouple junction
+and was in front of the thermocouple junction with respect to the projector
+lamp heating source, suggesting that if there were a temperature
+discrepancy, the sample would have been hotter than the recorded
+temperature, which would not affect the conclusions of this work.
+Additionally, during early trials of this method for helium step heats,
+silica-glass encapsulated Durango apatite had been subjected to step
+heats at Caltech and gave corrected 4He yields indistinguishable from those of
+unencapsulated Durango apatite, suggesting that the temperature recorded
+by the thermocouple for our experimental setup is sufficiently accurate.
+
+% <<< end of moved content
+\subsection{Final Step Furnace Measurement}\label{sec:ch2-si-finalstep}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 309-322
+For the final step, the HT-Win-06-01b ampoule was broken and dried
+overnight in a 50°C oven, then completely degassed by heating to
+\textasciitilde1100 °C in a resistance furnace. The final step
+measurement was conducted on a Thermo Fisher Helix SFT mass spectrometer. A
+hot furnace blank subjected to the same volume splits as the final
+HT-Win-06-01b measurement gave a 3He blank of 6.8 fccSTP and a 4He blank
+of 0.31 nccSTP. This blank correction was less than 1\% of the measured
+4He and negligible for 3He. A re-extract of HT-Win-06-01b immediately
+following the measurement yielded above-blank 3He and 4He signals, which
+were added to the total measurement, although both constituted less than
+1\% of the final step yield. Sensitivity was calculated by measuring a
+3He-enriched air standard with known 3He and 4He contents immediately
+before the measurement.
+
+% <<< end of moved content
+\clearpage
+\section{Bounding-Method Step-Heat Dataset}\label{sec:ch2-si-bounding-dataset}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 487-488
+The complete corrected step-heat dataset underlying the diffusivities, delta plots, and Arrhenius regressions discussed below is reported in Tables~\ref{tab:ch2-distilled-3he} and~\ref{tab:ch2-distilled-4he}, including the lower-bound, central, and upper-bound values from the bounding method's permeation-lag correction for $^3$He and $^4$He respectively.
+
+% <<< end of moved content
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 489-555
+% Larger than the document-wide \scriptsize longtable default (set by
+% \AtBeginEnvironment in dissertation_preamble.tex): \scriptsize is
+% locally redefined, since a bare size command cannot sit between
+% \begin{longtable} and \caption.
+{\let\scriptsize\normalsize
+\begin{landscape}
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{r r r r r r r r r r}
+\caption{$^3$He step-heat dataset for HT-Win-06-01b under the bounding method: measured and cumulative $^3$He, the upper-bound residual ampoule content ($n_{t,\mathrm{UB}}$), the lower- and upper-bound true step production ($\omega_{\mathrm{LB}}$, $\omega_{\mathrm{UB}}$), and the corresponding lower-bound, central, and upper-bound apparent diffusivities. ``--'' denotes early steps with $\lambda t < 4$, for which bounds could not be determined (see \S\ref{permeation-lag-correction}). Six rows have derived values marked with ``*'': these steps have measured $^3$He $<0.1$ pccSTP and are excluded as low-signal from all plots (Fig.~\ref{fig:ch2-ratio-spectra} and others derived from this dataset).}\label{tab:ch2-distilled-3he}\\
+\toprule
+Temp & Time & $^3$He meas. & Cum. $^3$He & $n_{t,\mathrm{UB}}$ & \multicolumn{2}{c}{$\omega$ (pccSTP)} & \multicolumn{3}{c}{$\ln(D/a^2)$} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+(°C) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & LB & UB & LB & $m$ & UB \\
+\midrule
+\endfirsthead
+\multicolumn{10}{l}{\textit{(continued)}} \\
+\toprule
+Temp & Time & $^3$He meas. & Cum. $^3$He & $n_{t,\mathrm{UB}}$ & \multicolumn{2}{c}{$\omega$ (pccSTP)} & \multicolumn{3}{c}{$\ln(D/a^2)$} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+(°C) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & LB & UB & LB & $m$ & UB \\
+\midrule
+\endhead
+\midrule
+\multicolumn{10}{r}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+170 & 300 & 0.9630 & 0.0000 & 1.1660 & -- & -- & -- & -- & -- \\
+180 & 463 & 0.5442 & 0.9630 & 0.2413 & -- & -- & -- & -- & -- \\
+190 & 550 & 0.5292 & 1.6241 & 0.1538 & -- & -- & -- & -- & -- \\
+200 & 500 & 0.5190 & 2.2112 & 0.1430 & 0.3651 & 0.6619 & -22.16 & -21.77 & -21.50 \\
+210 & 475 & 0.5770 & 2.7646 & 0.1440 & 0.4341 & 0.7210 & -21.71 & -21.41 & -21.16 \\
+220 & 450 & 0.6333 & 3.3799 & 0.1447 & 0.4894 & 0.7781 & -21.34 & -21.07 & -20.84 \\
+230 & 425 & 0.7899 & 4.0551 & 0.1685 & 0.6452 & 0.9584 & -20.82 & -20.60 & -20.39 \\
+225 & 908 & 0.7513 & 4.8885 & 0.0716 & 0.5827 & 0.8229 & -21.52 & -21.25 & -21.15 \\
+215 & 450 & 0.1415 & 5.6842 & 0.0349 & 0.0699 & 0.1764 & -22.84 & -22.12 & -21.90 \\
+205 & 520 & 0.0763 & 5.8529 & 0.0184$^*$ & 0.0413$^*$ & 0.0947$^*$ & -23.48$^*$ & -22.86$^*$ & -22.65$^*$ \\
+195 & 1106 & 0.0670 & 5.9491 & 0.0080$^*$ & 0.0487$^*$ & 0.0750$^*$ & -24.05$^*$ & -23.73$^*$ & -23.62$^*$ \\
+185 & 740 & 0.0227 & 6.0246 & 0.0049$^*$ & 0.0147$^*$ & 0.0276$^*$ & -24.84$^*$ & -24.40$^*$ & -24.21$^*$ \\
+175 & 920 & 0.0180 & 6.0610 & 0.0036$^*$ & 0.0131$^*$ & 0.0216$^*$ & -25.17$^*$ & -24.85$^*$ & -24.66$^*$ \\
+200 & 260 & 0.0224 & 6.0814 & 0.0163$^*$ & 0.0189$^*$ & 0.0388$^*$ & -23.53$^*$ & -23.36$^*$ & -22.81$^*$ \\
+210 & 520 & 0.0812 & 6.1081 & 0.0181$^*$ & 0.0649$^*$ & 0.0993$^*$ & -22.98$^*$ & -22.76$^*$ & -22.55$^*$ \\
+220 & 1167 & 0.5766 & 6.1914 & 0.0447 & 0.5585 & 0.6213 & -21.59 & -21.55 & -21.48 \\
+230 & 370 & 0.3577 & 6.7796 & 0.0903 & 0.3130 & 0.4480 & -20.95 & -20.81 & -20.58 \\
+240 & 320 & 0.6767 & 7.1563 & 0.1776 & 0.5864 & 0.8543 & -20.06 & -19.91 & -19.67 \\
+245 & 250 & 0.5549 & 7.8582 & 0.1888 & 0.3773 & 0.7437 & -20.18 & -19.78 & -19.47 \\
+250 & 210 & 0.6934 & 8.4743 & 0.2786 & 0.5047 & 0.9721 & -19.63 & -19.30 & -18.94 \\
+245 & 270 & 0.4659 & 9.2086 & 0.1413 & 0.1872 & 0.6071 & -20.80 & -19.87 & -19.60 \\
+240 & 320 & 0.2857 & 9.7206 & 0.0749 & 0.1445 & 0.3606 & -21.18 & -20.49 & -20.25 \\
+235 & 370 & 0.2199 & 10.0357 & 0.0517 & 0.1450 & 0.2716 & -21.28 & -20.86 & -20.65 \\
+230 & 420 & 0.1400 & 10.2736 & 0.0303 & 0.0883 & 0.1703 & -21.89 & -21.42 & -21.22 \\
+225 & 652 & 0.1494 & 10.4279 & 0.0206 & 0.1191 & 0.1700 & -22.01 & -21.78 & -21.65 \\
+230 & 500 & 0.1550 & 10.5908 & 0.0271 & 0.1344 & 0.1820 & -21.61 & -21.46 & -21.30 \\
+235 & 450 & 0.1951 & 10.7582 & 0.0361 & 0.1681 & 0.2313 & -21.26 & -21.11 & -20.94 \\
+240 & 400 & 0.2425 & 10.9638 & 0.0483 & 0.2063 & 0.2908 & -20.91 & -20.75 & -20.57 \\
+245 & 350 & 0.3150 & 11.2328 & 0.0690 & 0.2667 & 0.3840 & -20.50 & -20.33 & -20.12 \\
+250 & 300 & 0.3716 & 11.5689 & 0.0939 & 0.3026 & 0.4656 & -20.18 & -19.97 & -19.74 \\
+250 & 300 & 0.3640 & 11.9627 & 0.0899 & 0.2700 & 0.4539 & -20.26 & -19.96 & -19.73 \\
+250 & 300 & 0.3452 & 12.3490 & 0.0852 & 0.2553 & 0.4304 & -20.29 & -19.98 & -19.75 \\
+250 & 10250 & 8.4829 & 12.7167 & 0.0494 & 8.3977 & 8.5324 & -19.99 & -19.98 & -19.97 \\
+240 & 785 & 0.2261 & 21.2187 & 0.0209 & 0.1767 & 0.2470 & -21.03 & -20.78 & -20.69 \\
+\midrule
+\textbf{Total} &  &  & 146.1483 &  &  &  &  &  &  \\
+\end{longtable}
+\end{landscape}
+}
+
+% <<< end of moved content
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 556-622
+% Larger than the document-wide \scriptsize longtable default (set by
+% \AtBeginEnvironment in dissertation_preamble.tex): \scriptsize is
+% locally redefined, since a bare size command cannot sit between
+% \begin{longtable} and \caption.
+{\let\scriptsize\normalsize
+\begin{landscape}
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{r r r r r r r r r r r r r}
+\caption{$^4$He step-heat dataset and absolute $^4$He/$^3$He ratios for HT-Win-06-01b under the bounding method, structured as in Table~\ref{tab:ch2-distilled-3he}. ``--'' denotes steps for which bounds could not be determined. The Total row reports the bulk (total-yield) $^4$He/$^3$He ratio, i.e., the normalizing value used to bulk-normalize these ratios for the plot in Fig.~\ref{fig:ch2-ratio-spectra}. Six rows have derived values marked with ``*'': these steps have measured $^3$He $<0.1$ pccSTP and are excluded as low-signal from all plots, as in Table~\ref{tab:ch2-distilled-3he}.}\label{tab:ch2-distilled-4he}\\
+\toprule
+Temp & Time & $^4$He meas. & Cum. $^4$He & $n_{t,\mathrm{UB}}$ & \multicolumn{2}{c}{$\omega$ (nccSTP)} & \multicolumn{3}{c}{$\ln(D/a^2)$} & \multicolumn{3}{c}{$^4\mathrm{He}/^3\mathrm{He}$} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+(°C) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & LB & UB & LB & $m$ & UB & LB & $m$ & UB \\
+\midrule
+\endfirsthead
+\multicolumn{13}{l}{\textit{(continued)}} \\
+\toprule
+Temp & Time & $^4$He meas. & Cum. $^4$He & $n_{t,\mathrm{UB}}$ & \multicolumn{2}{c}{$\omega$ (nccSTP)} & \multicolumn{3}{c}{$\ln(D/a^2)$} & \multicolumn{3}{c}{$^4\mathrm{He}/^3\mathrm{He}$} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+(°C) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & LB & UB & LB & $m$ & UB & LB & $m$ & UB \\
+\midrule
+\endhead
+\midrule
+\multicolumn{13}{r}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+170 & 300 & 0.0192 & 0.0000 & 0.0280 & -- & -- & -- & -- & -- & -- & -- & -- \\
+180 & 463 & 0.0305 & 0.0192 & 0.0152 & -- & -- & -- & -- & -- & -- & -- & -- \\
+190 & 550 & 0.0558 & 0.0660 & 0.0179 & -- & -- & -- & -- & -- & -- & -- & -- \\
+200 & 500 & 0.1024 & 0.1375 & 0.0313 & 0.0845 & 0.1337 & -26.21 & -25.96 & -25.62 & -- & 197 & -- \\
+210 & 475 & 0.1460 & 0.2500 & 0.0404 & 0.1147 & 0.1864 & -25.31 & -25.02 & -24.72 & 248 & 253 & 269 \\
+220 & 450 & 0.2091 & 0.4055 & 0.0530 & 0.1686 & 0.2620 & -24.41 & -24.15 & -23.88 & 326 & 330 & 349 \\
+230 & 425 & 0.3243 & 0.6319 & 0.0760 & 0.2714 & 0.4004 & -23.43 & -23.21 & -22.96 & 404 & 411 & 432 \\
+225 & 908 & 0.3483 & 0.9799 & 0.0363 & 0.2722 & 0.3845 & -23.81 & -23.53 & -23.41 & 443 & 464 & 474 \\
+215 & 450 & 0.0716 & 1.3487 & 0.0196 & 0.0353 & 0.0912 & -24.95 & -24.23 & -23.98 & 429 & 506 & 537 \\
+205 & 520 & 0.0385 & 1.4359 & 0.0103$^*$ & 0.0189$^*$ & 0.0487$^*$ & -25.66$^*$ & -24.94$^*$ & -24.70$^*$ & 392$^*$ & 504$^*$ & 535$^*$ \\
+195 & 1106 & 0.0336 & 1.4912 & 0.0043$^*$ & 0.0233$^*$ & 0.0379$^*$ & -26.16$^*$ & -25.80$^*$ & -25.68$^*$ & 447$^*$ & 501$^*$ & 515$^*$ \\
+185 & 740 & 0.0079 & 1.5467 & 0.0019$^*$ & 0.0037$^*$ & 0.0098$^*$ & -27.59$^*$ & -26.81$^*$ & -26.59$^*$ & 225$^*$ & 350$^*$ & 369$^*$ \\
+175 & 920 & 0.0152 & 1.6020 & 0.0033$^*$ & 0.0133$^*$ & 0.0185$^*$ & -26.48$^*$ & -26.34$^*$ & -26.14$^*$ & 843$^*$ & 843$^*$ & 982$^*$ \\
+200 & 260 & 0.0107 & 1.6351 & 0.0091$^*$ & 0.0073$^*$ & 0.0198$^*$ & -25.79$^*$ & -25.41$^*$ & -24.79$^*$ & 376$^*$ & 476$^*$ & 555$^*$ \\
+210 & 520 & 0.2166 & 1.6547 & 0.0535$^*$ & 0.2075$^*$ & 0.2701$^*$ & -23.07$^*$ & -23.02$^*$ & -22.79$^*$ & 2667$^*$ & 2667$^*$ & 3104$^*$ \\
+220 & 1167 & 0.3187 & 1.8714 & 0.0269 & 0.2652 & 0.3456 & -23.50 & -23.30 & -23.21 & 472 & 553 & 563 \\
+230 & 370 & 0.2113 & 2.6766 & 0.0590 & 0.1844 & 0.2703 & -22.39 & -22.25 & -21.99 & 575 & 591 & 628 \\
+240 & 320 & 0.4286 & 3.1616 & 0.1243 & 0.3697 & 0.5529 & -21.36 & -21.20 & -20.93 & 612 & 633 & 675 \\
+245 & 250 & 0.3988 & 3.6430 & 0.1521 & 0.2746 & 0.5510 & -21.29 & -20.90 & -20.56 & 666 & 719 & 778 \\
+250 & 210 & 0.4440 & 4.2359 & 0.2020 & 0.2918 & 0.6460 & -20.91 & -20.47 & -20.07 & 542 & 640 & 703 \\
+245 & 270 & 0.3123 & 4.7263 & 0.1053 & 0.1103 & 0.4176 & -22.04 & -20.98 & -20.68 & 469 & 670 & 721 \\
+240 & 320 & 0.1927 & 5.0846 & 0.0559 & 0.0874 & 0.2485 & -22.38 & -21.57 & -21.32 & 506 & 674 & 718 \\
+235 & 370 & 0.1517 & 5.3031 & 0.0393 & 0.0958 & 0.1910 & -22.39 & -21.92 & -21.69 & 600 & 690 & 730 \\
+230 & 420 & 0.0991 & 5.4714 & 0.0236 & 0.0598 & 0.1227 & -22.96 & -22.45 & -22.23 & 608 & 708 & 746 \\
+225 & 652 & 0.0995 & 5.5835 & 0.0151 & 0.0760 & 0.1146 & -23.14 & -22.86 & -22.72 & 608 & 666 & 689 \\
+230 & 500 & 0.1051 & 5.6969 & 0.0202 & 0.0900 & 0.1253 & -22.68 & -22.52 & -22.34 & 652 & 678 & 708 \\
+235 & 450 & 0.1369 & 5.8251 & 0.0279 & 0.1167 & 0.1648 & -22.29 & -22.13 & -21.94 & 675 & 702 & 734 \\
+240 & 400 & 0.1781 & 5.9762 & 0.0390 & 0.1502 & 0.2171 & -21.89 & -21.72 & -21.52 & 705 & 735 & 771 \\
+245 & 350 & 0.2305 & 6.1807 & 0.0556 & 0.1915 & 0.2861 & -21.48 & -21.29 & -21.07 & 694 & 732 & 772 \\
+250 & 300 & 0.2777 & 6.4385 & 0.0758 & 0.2221 & 0.3535 & -21.13 & -20.91 & -20.66 & 703 & 747 & 793 \\
+250 & 300 & 0.2654 & 6.7374 & 0.0725 & 0.1896 & 0.3379 & -21.25 & -20.91 & -20.66 & 654 & 729 & 774 \\
+250 & 300 & 0.2489 & 7.0231 & 0.0680 & 0.1764 & 0.3169 & -21.28 & -20.93 & -20.65 & 647 & 721 & 765 \\
+250 & 10250 & 6.8042 & 7.2901 & 0.0430 & 6.7362 & 6.8472 & -20.70 & -20.69 & -20.68 & 801 & 802 & 803 \\
+240 & 785 & 0.1853 & 14.1156 & 0.0187 & 0.1423 & 0.2040 & -21.69 & -21.42 & -21.32 & 770 & 819 & 838 \\
+\midrule
+\textbf{Total} &  &  & 145.8145 &  &  &  &  &  &  &  & 998 &  \\
+\end{longtable}
+\end{landscape}
+}
+
+% <<< end of moved content
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 276-380
+\section{Goethite Permeation Rate Constant Dataset}\label{sec:ch2-si-detailed-methods}
+\markright{\MakeUppercase{In-Experiment Permeation Rate Constant Dataset}}
+
+The in-experiment permeation rate constants used to correct for permeation lag are reported below. Table~\ref{tab:ch2-permeation-isothermal-raw} gives the raw per-step data for all 10 isothermal sequences, and Table~\ref{tab:ch2-permeation-isothermal-fits} gives the lambda/$n_0$ fit to each sequence (Fig.~\ref{fig:ch2-permeation-fits}) that together define the Arrhenius regression of Fig.~\ref{fig:ch2-ampoule-permeability}.
+
+\ChTwoPermStepRawTable
+
+\clearpage
+
+\ChTwoPermStepFitTable
+
+\subsection*{\textsuperscript{3}He Step Heat Dataset, Corrected with the Permeation Step Method}\label{ch2-si-distilled-permstep}
+
+The complete corrected step-heat dataset produced by the permeation step
+method, using the in-experiment rate constants above
+(Fig.~\ref{fig:ch2-ampoule-permeability}), is reported in
+Table~\ref{tab:ch2-distilled-permstep-3he}, giving the central value and
+2$\sigma$ uncertainty for each quantity, analogous to
+Table~\ref{tab:ch2-distilled-3he} in the main text for the bounding method.
+4He is not treated by the permeation step method here: 4He
+permeation-step signals were blank level,
+so no direct, step-by-step quantification of the ampoule's 4He inventory was
+possible, and 4He throughout this chapter is instead reduced exclusively by
+the bounding method of the main text (\S\ref{ch2-analytical-methods}). The
+permeation step dataset reported here is retained only for 3He,
+as the internal check on the bounding method discussed in
+\S\ref{complete-degas-test}. 
+
+\begin{landscape}
+\begin{footnotesize}
+\begin{longtable}{@{\extracolsep{\fill}}r r r r r r r r r r r r}
+\caption{$^3$He step-heat dataset for HT-Win-06-01b under the permeation step method: measured and cumulative $^3$He, the initial and residual ampoule content ($n_{0}$, $n_{t}$), the true step production ($\omega$), and the apparent diffusivity $\ln(D/a^2)$, each with its 2$\sigma$ uncertainty. Six rows have derived values marked with ``$^*$'': these steps have measured $^3$He $<0.1$ pccSTP and are excluded as low-signal, as in Table~\ref{tab:ch2-distilled-3he}.}\label{tab:ch2-distilled-permstep-3he}\\
+\toprule
+Temp & Time & $^3$He meas. & Cum. $^3$He & $n_{0}$ & $\pm2\sigma$ & $n_{t}$ & $\pm2\sigma$ & $\omega$ & $\pm2\sigma$ & $\ln(D/a^2)$ & $\pm2\sigma$ \\
+(°C) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & & (pccSTP) & & (pccSTP) & & & \\
+\midrule
+\endfirsthead
+\multicolumn{12}{l}{\textit{(continued)}} \\
+\toprule
+Temp & Time & $^3$He meas. & Cum. $^3$He & $n_{0}$ & $\pm2\sigma$ & $n_{t}$ & $\pm2\sigma$ & $\omega$ & $\pm2\sigma$ & $\ln(D/a^2)$ & $\pm2\sigma$ \\
+(°C) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & & (pccSTP) & & (pccSTP) & & & \\
+\midrule
+\endhead
+\midrule
+\multicolumn{12}{r}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+170 & 300 & 0.9630 & 0.0000 & 0 & 0 & 0.197 & 0.022 & 1.160 & 0.026 & -21.910 & 0.045 \\
+180 & 463 & 0.5442 & 0.9630 & 0.073 & 0.013 & 0.0782 & 0.0049 & 0.550 & 0.016 & -22.184 & 0.089 \\
+190 & 550 & 0.5292 & 1.6241 & 0.0195 & 0.0025 & 0.0679 & 0.0082 & 0.578 & 0.013 & -21.976 & 0.085 \\
+200 & 500 & 0.5190 & 2.2112 & 0.0328 & 0.0054 & 0.0532 & 0.0058 & 0.539 & 0.012 & -21.702 & 0.088 \\
+210 & 475 & 0.5770 & 2.7646 & 0.0141 & 0.0021 & 0.0552 & 0.0057 & 0.618 & 0.012 & -21.311 & 0.082 \\
+220 & 450 & 0.6333 & 3.3799 & 0.0110 & 0.0018 & 0.0469 & 0.0046 & 0.669 & 0.012 & -20.991 & 0.080 \\
+230 & 425 & 0.7899 & 4.0551 & 0.0059 & 0.0019 & 0.0639 & 0.0035 & 0.848 & 0.012 & -20.514 & 0.066 \\
+225 & 908 & 0.7513 & 4.8885 & 0.0195 & 0.0024 & 0.0420 & 0.0049 & 0.774 & 0.014 & -21.20 & 0.12 \\
+215 & 450 & 0.1415 & 5.6842 & 0.0131 & 0.0018 & 0.0278 & 0.0035 & 0.1563 & 0.0065 & -22.02 & 0.32 \\
+205 & 520 & 0.0763 & 5.8529 & 0.0072$^*$ & 0.0012$^*$ & 0.0125$^*$ & 0.0016$^*$ & 0.0816$^*$ & 0.0081$^*$ & -22.79$^*$ & 0.83$^*$ \\
+195 & 1106 & 0.0670 & 5.9491 & 0.00212$^*$ & 0.00040$^*$ & 0.0307$^*$ & 0.0029$^*$ & 0.0956$^*$ & 0.0032$^*$ & -23.4$^*$ & 1.1$^*$ \\
+185 & 740 & 0.0227 & 6.0246 & 0.0125$^*$ & 0.0016$^*$ & 0.0090$^*$ & 0.0011$^*$ & 0.0192$^*$ & 0.0020$^*$ & -24.6$^*$ & 2.8$^*$ \\
+175 & 920 & 0.0180 & 6.0610 & 0.00368$^*$ & 0.00050$^*$ & 0.0045$^*$ & 0.0004$^*$ & 0.0189$^*$ & 0.0007$^*$ & -24.8$^*$ & 3.8$^*$ \\
+200 & 260 & 0.0224 & 6.0814 & 0.00065$^*$ & 0.00012$^*$ & 0.0095$^*$ & 0.0012$^*$ & 0.0313$^*$ & 0.0016$^*$ & -23.0$^*$ & 1.5$^*$ \\
+210 & 520 & 0.0812 & 6.1081 & 0.0075$^*$ & 0.0010$^*$ & 0.0145$^*$ & 0.0013$^*$ & 0.0882$^*$ & 0.0038$^*$ & -22.7$^*$ & 1.1$^*$ \\
+220 & 1167 & 0.5766 & 6.1914 & 0.0028 & 0.0014 & 0.0276 & 0.0032 & 0.601 & 0.024 & -21.50 & 0.18 \\
+230 & 370 & 0.3577 & 6.7796 & 0.0087 & 0.0040 & 0.0422 & 0.0051 & 0.391 & 0.015 & -20.71 & 0.15 \\
+240 & 320 & 0.6767 & 7.1563 & 0.0172 & 0.0024 & 0.0826 & 0.0099 & 0.742 & 0.016 & -19.807 & 0.099 \\
+245 & 250 & 0.5549 & 7.8582 & 0.0213 & 0.0089 & 0.0516 & 0.0056 & 0.585 & 0.015 & -19.71 & 0.12 \\
+250 & 210 & 0.6934 & 8.4743 & 0.0108 & 0.0045 & 0.0718 & 0.0082 & 0.754 & 0.014 & -19.20 & 0.10 \\
+245 & 270 & 0.4659 & 9.2086 & 0.0248 & 0.0035 & 0.0498 & 0.0058 & 0.491 & 0.010 & -19.81 & 0.20 \\
+240 & 320 & 0.2857 & 9.7206 & 0.0207 & 0.0028 & 0.0339 & 0.0041 & 0.2989 & 0.0066 & -20.43 & 0.31 \\
+235 & 370 & 0.2199 & 10.0357 & 0.0166 & 0.0022 & 0.0273 & 0.0033 & 0.2307 & 0.0052 & -20.81 & 0.40 \\
+230 & 420 & 0.1400 & 10.2736 & 0.0132 & 0.0018 & 0.0255 & 0.0025 & 0.1523 & 0.0040 & -21.33 & 0.60 \\
+225 & 652 & 0.1494 & 10.4279 & 0.0126 & 0.0016 & 0.0131 & 0.0015 & 0.1499 & 0.0034 & -21.77 & 0.75 \\
+230 & 500 & 0.1550 & 10.5908 & 0.0007 & 0.0017 & 0.0128 & 0.0013 & 0.1671 & 0.0034 & -21.38 & 0.46 \\
+235 & 450 & 0.1951 & 10.7582 & 0.00257 & 0.00042 & 0.0334 & 0.0018 & 0.2259 & 0.0033 & -20.96 & 0.36 \\
+240 & 400 & 0.2425 & 10.9638 & 0.0069 & 0.0014 & 0.0251 & 0.0032 & 0.261 & 0.012 & -20.67 & 0.32 \\
+245 & 350 & 0.3150 & 11.2328 & 0.0058 & 0.0010 & 0.0395 & 0.0046 & 0.3487 & 0.0094 & -20.22 & 0.24 \\
+250 & 300 & 0.3716 & 11.5689 & 0.0165 & 0.0022 & 0.0467 & 0.0052 & 0.4018 & 0.0096 & -19.89 & 0.21 \\
+250 & 300 & 0.3640 & 11.9627 & 0.0243 & 0.0044 & 0.0339 & 0.0038 & 0.3735 & 0.0080 & -19.93 & 0.24 \\
+250 & 300 & 0.3452 & 12.3490 & 0.0113 & 0.0016 & 0.0395 & 0.0045 & 0.3733 & 0.0079 & -19.90 & 0.24 \\
+250 & 10250 & 8.4829 & 12.7167 & 0.0191 & 0.0025 & 0.1165 & 0.0074 & 8.58 & 0.13 & -19.96 & 0.19 \\
+240 & 785 & 0.2261 & 21.2187 & \(2.9\!\times\!10^{-9}\) & \(6.8\!\times\!10^{-9}\) & 0.0263 & 0.0029 & 0.252 & 0.022 & -20.66 & 0.58 \\
+\midrule
+\textbf{Total} &  &  & 146.1483 &  &  &  &  &  &  &  &  \\
+\end{longtable}
+\end{footnotesize}
+\end{landscape}
+
+\subsection{Permeation Step Approach and Concordance with Bounding Approach}\label{si:permlag-concordance}
+
+Beyond the ampoule's residual helium content itself (\S\ref{complete-degas-test}), the two methods' derived apparent diffusivities also agree closely. Fig.~\ref{fig:ch2-diffusivity-comparison} compares $\ln(D/a^2)$ from the permeation-step method against the bounding method's central value for every step in the experiment, with the bounding method's own lower- and upper-bound spread on one axis and the permeation step method's propagated uncertainty on the other. The two diffusivity datasets track the 1:1 line within uncertainty across the full range of the experiment. Fitting the permeation-step method's own diffusivities with the same Stage 1 procedure used for the bounding method in the main text (Fig.~\ref{fig:ch2-permstep-arrhenius-zoom}) yields an activation energy of \ChTwoPermStepEa$\pm$\ChTwoPermStepEaErr\ kJ/mol (R\textsuperscript{2}=\ChTwoPermStepRtwo, n=\ChTwoPermStepN) and a closure temperature of \ChTwoPermStepTc$\pm$\ChTwoPermStepTcErr\textdegree C, indistinguishable from the bounding method's own \ChTwoEa$\pm$\ChTwoEaErr\ kJ/mol and \ChTwoTc$\pm$\ChTwoTcErr\textdegree C (Fig.~\ref{fig:ch2-arrhenius-zoom}, main text).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{Winsor_diffusivity_permstep_vs_bounding.pdf}
+\caption{Apparent \textsuperscript{3}He diffusivities for HT-Win-06-01b from the permeation-step method ($y$-axis) against the bounding method's central value ($x$-axis, Eq.~\eqref{eq:steadystate}), with the bounding method's lower/upper-bound spread and the permeation step method's own propagated uncertainty plotted on their respective axes. The dashed line is 1:1.}
+\label{fig:ch2-diffusivity-comparison}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{winsor_goethite_Diffusivities_Arrhenius_Zoomin_permstep.pdf}
+\caption{Analogue of Fig.~\ref{fig:ch2-arrhenius-zoom} (main text) using the permeation-step method's own \textsuperscript{3}He diffusivities and its own Stage 1 linear regression, rather than the bounding method's. The resulting activation energy and closure temperature (\ChTwoPermStepEa$\pm$\ChTwoPermStepEaErr\ kJ/mol; \ChTwoPermStepTc$\pm$\ChTwoPermStepTcErr\textdegree C) agree closely with the bounding method's own (\ChTwoEa$\pm$\ChTwoEaErr\ kJ/mol; \ChTwoTc$\pm$\ChTwoTcErr\textdegree C).}
+\label{fig:ch2-permstep-arrhenius-zoom}
+\end{figure}
+% <<< end of moved content
+\section{Kinetic Mechanisms and the Limits of a Single Heating Schedule}
+\label{sec:gt_supp_mech}
+
+Solid-state rate laws separate the temperature dependence of the rate from its dependence on
+the extent of reaction \citep{vyazovkin2011}:
+\begin{equation}
+  \frac{d\alpha}{dt} = A\exp\!\left(-\frac{E_a}{RT}\right)h(\alpha),
+\end{equation}
+where $\alpha$ is the fraction of goethite converted. The reaction model $h(\alpha)$ expresses the
+mechanism: it describes how the rate changes as conversion proceeds, which depends on where
+and how the reaction advances through a grain. For any heating schedule, each rate law
+gives $\alpha$ as a function of a single variable,
+\begin{equation}
+  x = A\sum_j \Delta t_j\exp\!\left(-\frac{E_a}{RT_j}\right),
+\end{equation}
+which is the cumulative Arrhenius-weighted time. When fitting the helium release of the KAF and HDM vacuum experiments, we
+tested the mechanisms given in Table~\ref{tab:gt_mech_forms}, including spherical diffusion.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kinetic models: reaction model $h(\alpha)$ and conversion as a function of the Arrhenius-weighted time, $\alpha(x)$.}
+  \label{tab:gt_mech_forms}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lll}
+    \hline
+    Model & $h(\alpha)$ & $\alpha(x)$ \\
+    \hline
+    R2 contracting cylinder & $2(1-\alpha)^{1/2}$ & $1-(1-x)^2$ \\
+    R3 contracting sphere & $3(1-\alpha)^{2/3}$ & $1-(1-x)^3$ \\
+    F1 first order & $1-\alpha$ & $1-e^{-x}$ \\
+    A2, A3 Avrami ($n=2,3$) & $n(1-\alpha)[-\ln(1-\alpha)]^{1-1/n}$ & $1-e^{-x^n}$ \\
+    D3 sphere diffusion & --- & $1-\dfrac{6}{\pi^2}\displaystyle\sum_{m=1}^{\infty} \dfrac{e^{-m^2\pi^2 x}}{m^2}$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Fits to the vacuum data} Table~\ref{tab:gt_mech_fits} gives the fit of each model to
+the cumulative KAF $^3$He release within the fitting window. It also gives the misfit of the
+resulting out-of-sample prediction of HDM. The simple first order model F1 gives the best
+fit and the best prediction. Spherical diffusion with
+$\phi=0$ fits KAF \ChTwoKinDThreeRmsRatio{} times worse than F1 and cannot produce the $F\approx0.89$
+plateau. To compare diffusion on the same footing, we also fit D3 with $\phi$ fixed at the F1 value
+and with $\phi$ free, over the same \ChTwoKinNKAF{} KAF steps. The imposed plateau improves the KAF
+misfit to \ChTwoKinDThreePhiRmsKAF{} and \ChTwoKinDThreeFreeRmsKAF but the out-of-sample prediction of 
+HDM does not improve (rms \ChTwoKinDThreePhiRmsHDM{} and
+\ChTwoKinDThreeFreeRmsHDM, against \ChTwoKinFOneRmsHDM{} for F1). 
+
+The fitting window excludes the low-temperature steps, where release is dominated by diffusion from
+goethite, and the plateau, where it is dominated by diffusion from hematite. Repeating the fits with 
+every step included gives the same result:
+F1 remains the best model ($E_a = \ChTwoKinAllFOneEa$~kJ\,mol$^{-1}$, $\phi = \ChTwoKinAllPhi$, 
+rms \ChTwoKinAllFOneRmsKAF{} for KAF and \ChTwoKinAllFOneRmsHDM{} for the HDM prediction.
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 698-701
+The kinetic rate parameters fitted to KAF alone predict the independent HDM schedule with an rms misfit in
+$F$ of \ChTwoKinFOneRmsHDM{} over the fitting window. A single-domain spherical diffusion model fits both vacuum step 
+heats worse, even when given the same hematite-inherited fraction ($\phi = \ChTwoKinPhi$) as the first-order fit (Table~\ref{tab:gt_mech_fits}). 
+
+% <<< end of moved content
+\begin{table}[htbp]
+  \centering
+  \caption{Kinetic and Diffusive Model fits to the vacuum experiments (from \citet{monteiro2017}~and~\citet{farley2024}). 
+  D3 is fitted with $\phi$ fixed at 0, fixed at the F1 value, and free.}
+  \label{tab:gt_mech_fits}
+  \begin{tabular}{lcccccc}
+    \hline
+    Model & $E_a$ & $\ln A$ & $\phi$ & rms KAF & rms HDM \\
+    \hline
+\ChTwoKinMechFitRows
+    \hline
+    \multicolumn{6}{l}{\footnotesize $E_a$ in kJ\,mol$^{-1}$, $A$ in s$^{-1}$. $^{a}$At the lower bound of the fit.}
+  \end{tabular}
+\end{table}
+
+\section{Thermodynamics of Goethite Dehydroxylation}
+\label{sec:eqm-thermo}\label{sec:gt_thermo}
+
+Goethite breaks down to hematite by the dehydroxylation reaction
+\begin{equation}
+  2\,\alpha\text{-FeOOH} \;\rightleftharpoons\; \alpha\text{-Fe}_2\text{O}_3 + \text{H}_2\text{O}_{(\text{fluid})},
+  \label{eq:gt_rxn}
+\end{equation}
+whose Gibbs energy change, written per mole of hematite formed, is
+\begin{equation}
+  \Delta G_r(T,P) = G_{\mathrm{hem}}(T,P) + G_{\mathrm{w}}(T,P) - 2\,G_{\mathrm{goe}}(T,P) + \Delta G_{\mathrm{surf}} .
+  \label{eq:gt_dGr}
+\end{equation}
+where $\Delta G_r$ is the Gibbs energy change of the reaction and $G_{\mathrm{hem}}$, $G_{\mathrm{w}}$, and 
+$G_{\mathrm{goe}}$ are the Gibbs energies of hematite, water, and goethite respectively. 
+$\Delta G_{\mathrm{surf}}$ is the surface energy contribution, which must be considered to reproduce observed phase stability \citep{navrotsky2008}. 
+Goethite is stable where $\Delta G_r>0$. The values and equations used to evaluate each of these terms are given below.
+
+\textit{Gibbs energies of the solids.} The Gibbs energy of a phase at $(T,P)$ follows from
+integrating $dG = -S\,dT + V\,dP$ from the reference state $(T_r,P_r) = (298.15~\mathrm{K}, 1~\mathrm{bar})$,
+first in temperature at $P_r$ and then in pressure at $T$. At the reference pressure, 
+$G(T,P_r) = H(T) - T S(T)$ where $H(T) = \Delta_f H_i^{0} + \int_{T_r}^{T}C_p\,dT$ and $S(T) = S_i^{0} + \int_{T_r}^{T}(C_p/T)\,dT$. 
+Adding $\int_{P_r}^{P}V\,dP$, and treating the solids as incompressible with no thermal expansion gives
+\begin{equation}
+  G_i(T,P) = \Delta_f H_i^{0} + \int_{T_r}^{T} C_{p,i}\,dT
+  \;-\; T\left[S_i^{0} + \int_{T_r}^{T}\frac{C_{p,i}}{T}\,dT\right]
+  \;+\; V_i\,(P-P_r),
+  \label{eq:gt_Gsolid}
+\end{equation}
+This is the ``apparent'' Gibbs energy of
+formation \citep{berman1988}; the element-entropy terms that distinguish it from the true Gibbs
+energy of formation cancel in any balanced reaction. Compressibility and thermal expansion change
+$V_i$ by $\lesssim1\%$ over the conditions considered and are neglected.
+
+Goethite heat capacity uses the Berman--Brown form \citep{berman1985} refined by
+\citet{majzlan2003}, $C_p = k_0 + k_1 T^{-1/2} + k_2 T^{-2} + k_3 T^{-3}$. Hematite uses the same
+polynomial with the coefficients of \citet{berman1988}, which \citet{majzlan2003} held fixed in their
+refinement. Both heat capacities are integrated analytically.
+
+\textit{Water.} Water is evaluated with the IAPWS-95 equation of state \citep{wagner2002},
+implemented in CoolProp \citep{bell2014}, which is valid for liquid, vapor and supercritical
+water to 1~GPa. In the same apparent convention,
+\begin{equation}
+  G_{\mathrm{w}}(T,P) = \Delta_f H_{\mathrm{w}}^{0} + \left[h(T,P) - h(T_r,P_r)\right]
+  - T\left[S_{\mathrm{w}}^{0} + s(T,P) - s(T_r,P_r)\right],
+  \label{eq:gt_Gw}
+\end{equation}
+where $h$ and $s$ are the IAPWS-95 molar enthalpy and entropy and the reference state is liquid
+water at $T_r,P_r$. Table~\ref{tab:gt_thermo_data} lists all
+input data. We use the enthalpies and entropies of \citet{majzlan2003}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thermodynamic data used for Eq.~\eqref{eq:gt_dGr}.}
+  \label{tab:gt_thermo_data}
+  \begin{footnotesize}
+  \begin{tabular}{lcc}
+    \hline
+    & Goethite ($\alpha$-FeOOH) & Hematite ($\alpha$-Fe$_2$O$_3$) \\
+    \hline
+    $\Delta_f H^0$ (kJ\,mol$^{-1}$) & $-561.4$ & $-825.8$ \\
+    $S^0$ (J\,mol$^{-1}$\,K$^{-1}$) & 59.5 & 87.4 \\
+    $V^0$ (cm$^3$\,mol$^{-1}$) & 20.881 & 30.274 \\
+    $C_p$ coefficients & $k_0=133.8765$ & $k_0=146.86$ \\
+          & $k_1=-738.5577$ & $k_1=0$ \\
+          & $k_2=-2.177657\times10^{6}$ & $k_2=-5.5768\times10^{6}$ \\
+          & $k_3=2.165124\times10^{8}$ & $k_3=5.2563\times10^{8}$ \\
+    $C_p(298\ \mathrm{K})$ (J\,mol$^{-1}$\,K$^{-1}$) & 74.8 & 104.0 \\
+    $\gamma_{\mathrm{hydrated}}$ (J\,m$^{-2}$) & $0.60\pm0.10$ & $0.75\pm0.16$ \\
+    $\gamma_{\mathrm{anhydrous}}$ (J\,m$^{-2}$) & $0.91\pm0.09$ & $1.90\pm0.30$ \\
+    \hline
+  \end{tabular}
+  \end{footnotesize}
+
+  \vspace{0.5ex}
+  \begin{minipage}{0.85\linewidth}\footnotesize
+  Enthalpy, entropy, goethite volume and $C_p$: \citet{majzlan2003}; 
+  hematite volume and $C_p$: \citet{berman1988}; surface energies: \citet{navrotsky2008}.
+  Water: $\Delta_f H^0_{\mathrm{w}} = -285.83$~kJ\,mol$^{-1}$, $S^0_{\mathrm{w}} = 69.95$~J\,mol$^{-1}$\,K$^{-1}$ \citep{cox1989}.
+  \end{minipage}
+\end{table}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 545-551
+As a check, at 298.15~K and 1~bar with liquid water, Eqs.~\eqref{eq:gt_dGr}--\eqref{eq:gt_Gw}
+give $\Delta G_r = -0.26$~kJ: hematite plus liquid water is favored by only 0.13~kJ per mole of
+FeOOH. This is well inside the $\pm1.4$~kJ\,mol$^{-1}$ uncertainty that \citet{majzlan2003}
+assign to the goethite--hematite free-energy difference; the two assemblages are essentially
+balanced at ambient conditions. We carry this uncertainty ($\pm2.8$~kJ per reaction as written)
+as bounding curves on the phase diagram.
+
+% <<< end of moved content
+\textit{Surface energy.} A crystal of finite size carries an excess free energy at its
+surface in addition to the free energy of its bulk \citep{gibbs1878}. For a population of
+particles of fixed size, this excess is $\gamma A$, where $\gamma$ is the surface energy
+(J\,m$^{-2}$) and $A$ the total surface area. At fixed particle size, both the bulk and surface terms scale with the
+amount of material, so the surface contribution can be written per mole, where $A_m$ is the surface area per mole. 
+For the reaction as written (one mole of hematite from two moles of goethite),
+\begin{equation}
+  \Delta G_{\mathrm{surf}} = \gamma_{\mathrm{hem}} A_{m,\mathrm{hem}} - 2\,\gamma_{\mathrm{goe}} A_{m,\mathrm{goe}},
+  \label{eq:gt_dGsurf}
+\end{equation}
+where $A_{m,\mathrm{hem}}$ is per mole of Fe$_2$O$_3$ and $A_{m,\mathrm{goe}}$ per mole of FeOOH.
+
+A size must be chosen for each phase. Following \citet{navrotsky2008}, we assume pseudomorphic dehydroxylation, 
+in which hematite inherits the external envelope of the parent goethite, so that both phases share the same
+external surface area per mole of Fe (allowing us to collapse $A_{m,hem}$ and $A_{m,goe}$ to $A_{\mathrm{Fe}}$). 
+For spherical goethite grains of diameter $d$ this shared area is
+\begin{equation}
+  A_{\mathrm{Fe}} = \frac{6\,V_{\mathrm{goe}}}{d}\quad\text{per mole of Fe}.
+\end{equation}
+Goethite has one Fe per formula unit, so $A_{m,\mathrm{goe}} = A_{\mathrm{Fe}}$. Hematite has two,
+so $A_{m,\mathrm{hem}} = 2A_{\mathrm{Fe}}$. Substituting into Eq.~\eqref{eq:gt_dGsurf},
+\begin{equation}
+  \Delta G_{\mathrm{surf}} = \gamma_{\mathrm{hem}}\,(2A_{\mathrm{Fe}}) - 2\,\gamma_{\mathrm{goe}}\,A_{\mathrm{Fe}}
+  = 2A_{\mathrm{Fe}}\left(\gamma_{\mathrm{hem}} - \gamma_{\mathrm{goe}}\right).
+  \label{eq:gt_equalarea}
+\end{equation}
+The factor of two counts the two moles of Fe that pass through the reaction. 
+
+We use hydrated surface energies. They are referenced to liquid water, so they apply wherever the
+surfaces are in equilibrium with water at or near saturation, which includes all of the water vapor saturated experiments. Anhydrous surface energies apply only to surfaces that have lost their
+chemisorbed water, i.e., under vacuum.
+
+\textit{Phase diagram.}
+
+\subsection{Stability and driving force}
+
+The phase diagram (Fig.~\ref{fig:gt_PT}) is computed by solving
+$\Delta G_r(T,P) = 0$ (Eqs.~\eqref{eq:gt_dGr}--\eqref{eq:gt_equalarea}) numerically for
+$P = P_{\mathrm{H_2O}}$ at each temperature using Brent's method.
+It communicates several important features of the goethite--hematite--water system that are relevant to the experiments considered here:
+\begin{enumerate}
+  \item Goethite is not stable at the conditions of any of the experiments considered here, in water or in vacuum, in spite of the evidence that it did not react in the water-saturated experiment. Thus, we hypothesize that the reaction is kinetically inhibited for goethite under these conditions.
+  \item The stability of goethite is strongly dependent on the partial pressure of water below and up to water saturation. Above the saturation pressure, water is liquid and contributes far less to the reaction volume than it does as a gas, becoming a secondary control on goethite's stability.
+  \item The stability of goethite is strongly dependent on grain size, with smaller grains being more stable than larger grains. At water saturation, bulk goethite is stable below 18~$^\circ$C, 100~nm goethite below 28~$^\circ$C, and 10~nm goethite below 108~$^\circ$C. 
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{goethite_hematite_Ph2o_T_hydrated.pdf}
+  \caption{Goethite--hematite--water equilibrium in $\log P_{\mathrm{H_2O}}$--$T$ space for bulk
+  goethite and for 100 and 10~nm grains with hydrated surfaces, compared at equal surface area
+  per mole of Fe (Eq.~\eqref{eq:gt_equalarea}). Goethite is stable above and to the left of each
+  curve. The dash-dot curves illustrate the absolute uncertainty: it is the bulk stability boundary shifted by the $\pm1.4$~kJ\,mol$^{-1}$ FeOOH uncertainty of
+  \citet{majzlan2003}. The blue dotted curve shows the water vapor saturation pressure; liquid water is present at and above this curve. The thermodynamic data used to compute the phase diagram are in
+  Table~\ref{tab:gt_thermo_data}.}
+  \label{fig:gt_PT}
+\end{figure}
+
+Stability alone does not determine what happens in a step heat; the rate of conversion controls
+whether this equilibrium state is reached or if the reaction proceeds at all,
+and that depends on the chemical potential of the reaction: $\Delta\mu$. Table~\ref{tab:gt_dmu} gives the bulk driving
+forces at the experimental temperatures, evaluated with IAPWS-95 water. At saturation,
+$\Delta\mu$ is 6--11~kJ, only 1.6--2.4 times $RT$. Under the vacuum of a step-heating line the water
+pressure approaches zero, where $\Delta\mu$ is unbounded (arbitrarily large). The chemical
+potential of water is therefore the key variable separating the two experimental settings.
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 603-614
+\textit{Driving force and the role of water.} The quantity that matters for kinetics is the
+driving force for hematite formation, $\Delta\mu \equiv -\Delta G_r/N_A$ (per mole of Fe$_2$O$_3$).
+Water controls $\Delta\mu$ through its own chemical potential, because it is a product of
+reaction~\eqref{eq:gt_rxn}. $G_{\mathrm{w}}$ in Eq.~\eqref{eq:gt_dGr} is the chemical potential of
+H$_2$O at the prevailing water fugacity. It depends on the partial pressure of water, not on the
+total pressure. An inert gas, or any other mechanical load, acts only through the solid-volume
+term $\Delta V_s(P-P_r)$, which contributes $-1.15$~J\,bar$^{-1}$ and slightly favors the denser
+hematite. At 40~bar that is 46~J, three orders of magnitude smaller than the effect of 40~bar of
+water. The water-buffered step-heating technique therefore stabilizes goethite primarily by
+reducing the driving force of the reaction. Surface hydration is a second-order correction that matters
+only for nanometer grains (Eq.~\eqref{eq:gt_equalarea}).
+
+% <<< end of moved content
+\begin{table}[htbp]
+  \centering
+  \caption{Bulk driving force for hematite formation, $\Delta\mu = -\Delta G_r$ (kJ per mole Fe$_2$O$_3$), at water saturation. In vacuum ($P_{\mathrm{H_2O}}\rightarrow0$) the driving force is unbounded.}
+  \label{tab:gt_dmu}
+  \begin{tabular}{cccc}
+    \hline
+    $T$ ($^\circ$C) & $P_{\mathrm{sat}}$ (bar) & $\Delta\mu_{\mathrm{sat}}$ & $\Delta\mu_{\mathrm{sat}}/RT$ \\
+    \hline
+    150 & 4.76  & 5.68  & 1.61 \\
+    175 & 8.93  & 6.88  & 1.84 \\
+    200 & 15.55 & 8.11  & 2.06 \\
+    225 & 25.50 & 9.37  & 2.26 \\
+    250 & 39.76 & 10.66 & 2.45 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Nucleation Model of Goethite Dehydroxylation}\label{sec:gt_nuc_si}
+
+\textit{Nucleation barrier.} In classical nucleation theory \citep{gibbs1878,volmer1926,becker1935},
+reviewed by \citet{christian2002}, \citet{kashchiev2000} and, for mineral systems,
+\citet{deyoreo2003} and \citet{lasaga1998}, a spherical hematite nucleus of radius $r$ has free
+energy
+\begin{equation}
+  \Delta G(r) = -\frac{4}{3}\pi r^{3}\,\frac{\Delta\mu}{V_{\mathrm{hem}}} + 4\pi r^{2}\gamma,
+\end{equation}
+where $\Delta\mu$ is the driving force per mole of Fe$_2$O$_3$ (Table~\ref{tab:gt_dmu}),
+$V_{\mathrm{hem}}$ the molar volume and $\gamma$ the energy of the interface surrounding the
+nucleus. Nuclei larger than the critical radius $r^{*} = 2\gamma V_{\mathrm{hem}}/\Delta\mu$~~grow,
+and the energetic barrier to forming one is
+\begin{equation}
+  \Delta G^{*} = \frac{16\pi\,\gamma^{3}\,V_{\mathrm{hem}}^{2}}{3\,\Delta\mu^{2}} .
+  \label{eq:gt_barrier}
+\end{equation}
+In the first-order limit of \S\ref{sec:gt_vacuum}, the rate constant is a nucleation rate of the
+form derived by \citet{turnbull1949},
+\begin{gather}
+  k = A\exp\!\left(-\frac{E_a}{RT}\right)\exp\!\left(-\frac{\Delta G^{*}}{k_B T}\right), \notag\\
+  \frac{\Delta G^{*}}{k_B T} = \frac{C\gamma^{3}}{T\,\Delta\mu^{2}},
+  \qquad
+  C \equiv \frac{16\pi V_{\mathrm{hem}}^{2}}{3k_B} = 1.112\times10^{15}~\mathrm{m^6\,K\,J^{-1}\,mol^{-2}} ,
+  \label{eq:gt_knuc}
+\end{gather}
+where $A\exp(-E_a/RT)$ describes the atomic mobility and $\exp(-\Delta G^{*}/k_BT)$ is the
+equilibrium fraction of sites occupied by critical nuclei. Because the barrier scales as
+$\gamma^3/\Delta\mu^2$, it vanishes in vacuum where $\Delta\mu$ goes to infinity, but it 
+is significant at water saturation, where $\Delta\mu$ is only 6--11~kJ
+(Table~\ref{tab:gt_dmu}).
+
+\textit{Internal nucleation.} Goethite dehydroxylates topotactically: hematite nucleates within
+the parent crystal, inherits its oxygen framework and orientation, and the pseudomorph develops
+pores and twinned hematite domains \citep{limadefaria1963,watari1979,watari1983,cudennec2005}.
+We therefore consider only internal nucleation, in which the new interface of the burgeoning nuclei is between hematite
+and goethite.
+
+\textit{Interfacial energy.} We know of no measured or calculated energy for the goethite--hematite
+interface. It is unlikely to be lower than that of a twin boundary in hematite,
+\ChTwoKinGammaTwin~J\,m$^{-2}$ for the prismatic twins formed by dehydrating goethite
+\citep{saito2016}: a twin boundary separates crystals of the same phase and carries only a
+structural energy, whereas an interface between two phases adds a chemical term
+\citep{porter2009}. The goethite--hematite interface must also accommodate an additional 27\% difference in volume
+between the two phases, which hematite twins do not.
+
+\textit{Threshold for suppression.} Rather than assigning a value to $\gamma$, we ask how large it
+must be to effectively suppress solid state dehydroxylation in water-saturated conditions. 
+In the vacuum line, the nucleation barrier vanishes, so the observed 
+reaction rate constant is the mobility term alone: $k_{\mathrm{vac}}(T) = A\exp(-E_a/RT)$ of Eq.~\eqref{eq:gt_knuc} 
+(main text, Eq.~\eqref{eq:gt_line}). At water saturation the same mobility
+term is multiplied by $\exp(-\Delta G^{*}_{\mathrm{sat}}/k_BT)$. 
+For an interfacial energy $\gamma$, the conversion predicted over the hydrothermal schedule is
+\begin{equation}
+  \alpha(\gamma) = 1-\exp\!\left[-\sum_i k_{\mathrm{vac}}(T_i)\,\Delta t_i\,
+  \exp\!\left(-\frac{C\,\gamma^{3}}{T_i\,\Delta\mu_{\mathrm{sat}}(T_i)^{2}}\right)\right],
+  \label{eq:gt_alpha_gamma}
+\end{equation}
+summed over the steps of the experiment, with $k_{\mathrm{vac}}$ from Eq.~\eqref{eq:gt_line} and
+$\Delta\mu_{\mathrm{sat}}$ evaluated at each step temperature. Because this function is monotonic with $\gamma$,
+the condition $\alpha(\gamma_{\min}) = \ChTwoKinAlphaTarget$ has a single root, which we find numerically:
+$\gamma_{\min} = \ChTwoKinGammaMin$~J\,m$^{-2}$. 
+At this threshold the critical nucleus at 250~$^\circ$C has a radius of
+\ChTwoKinRstarMin~nm and contains about \ChTwoKinNfuMin{} Fe$_2$O$_3$ formula units, a size at which
+classical nucleation theory is only approximate. For the conservatively low interfacial energy of the twin-boundary
+of hematite reported by \citet{saito2016}, the critical nucleus has a radius of 
+\ChTwoKinRstarTwin~nm and contains about \ChTwoKinNfuTwin{} formula units (several hematite unit cells). 
+For this value, Eq.~\eqref{eq:gt_alpha_gamma} predicts $\alpha \approx 10^{\ChTwoKinLogAlphaTwin}$ 
+over the hydrothermal schedule. 
+Any interfacial energy of this order suppresses solid-state conversion far below detection at water
+saturation while leaving the vacuum rate unaffected, consistent with the simple Arrhenius behavior of
+both vacuum experiments. Our omission of the surface terms in the calculation of the reaction driving force 
+is conservative: for pseudomorphic conversion these terms stabilize goethite (\S\ref{sec:gt_thermo}), 
+lowering $\Delta\mu_{\mathrm{sat}}$ and raising the barrier.
+
+\textit{Assumptions.} This is a consistent physical explanation of the data and is non-exhaustive. It
+assumes that conversion is limited by internal nucleation of hematite, as the first-order kinetics
+of the vacuum experiments imply, and that conversion is solid-state. Conversion by
+dissolution of goethite and precipitation of hematite from the fluid is not described by this model
+(\S\ref{sec:gt_pigment}).
+
+\section{Multiple Diffusion Domain Fits and Thermal History Results}\label{sec:ch2-si-mdd}
+
+The modeling procedure is described in the main text (\S\ref{sec:gt_mdd_methods}) and follows \citet{farleyflowers2012} and \citet{shusterfarley2004}.
+
+First, the diffusion domain structure is inverted from the $^3$He release data. The $^3$He release is modeled as a sum of $N$ diffusion domains, each with its own radius $r_j$ and fractional contribution $f_j$.
+A model with $N$ domains has $2N-1$ free parameters. During the heating schedule, the
+reference domain accumulates the non-dimensional time
+$\tau_{0,i}=\sum_{m\le i}(D_0/a_0^2)\exp(-E_a/RT_m)\,\Delta t_m$ by the end of step $i$, and
+domain $j$ reaches $\tau_{0,i}(r_j/r_0)^{-2}$, where $r_0$ is the radius of the domain corresponding to
+linear regression of Fig.~\ref{fig:ch2-arrhenius-zoom}, main text. With $F(\tau)$ the cumulative fraction released
+by an initially uniform sphere \citep{crank1979}, the model cumulative and fractional
+$^3$He yields are
+\begin{equation}
+  \Sigma F_i=\sum_{j=1}^{N}f_j\,F\!\left(\tau_{0,i}\,(r_j/r_0)^{-2}\right),\qquad
+  \Delta F_i=\Sigma F_i-\Sigma F_{i-1}.
+  \label{eq:gt_mdd_mix}
+\end{equation}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 619-656
+\subsection{Forward modeling radiogenic $^4$He in nature and in the laboratory}\label{sec:4he-forward}
+Each diffusion domain produces $^4$He uniformly at rate $P$ and loses it by diffusion through a zero-concentration
+boundary from the time of crystallization, $t_\mathrm{form}$. The concentration is
+expanded in the eigenfunctions of the sphere, $C=\sum_kA_k(t)\sin(k\pi x)/x$, where $x$ is
+radial position normalized to the domain radius and $A_k$ is the amplitude of the $k$-th mode \citep{carslawjaeger1959}.
+Each mode amplitude $A_k$ evolves as
+\begin{equation}
+  \frac{\mathrm{d}A_k}{\mathrm{d}t}=-k^2\pi^2\frac{D}{a^2}A_k+c_kP,\qquad c_k=\frac{2(-1)^{k+1}}{k\pi},
+  \label{eq:ch2-si-mdd-modes}
+\end{equation}
+where the amplitude $A_k$ of each mode $k$ decays by diffusion and grows by production $P$. For the initial condition, 
+at $t=0$, all amplitudes are zero. Then, for a discrete timestep $\Delta t$ at constant temperature, each mode is updated as
+\begin{equation}
+  A_k \leftarrow A_k e^{-\lambda_k}+c_kP\,\Delta t\,\frac{1-e^{-\lambda_k}}{\lambda_k},
+  \qquad \lambda_k=k^2\pi^2\frac{D}{a^2}\Delta t .
+\end{equation}
+Because the  eigenfunctions do not depend on $D$, the present-day amplitudes $A_{k,j}$ carry each
+domain's non-uniform natural $^4$He profile into the laboratory, where each mode decays as
+$\exp(-k^2\pi^2\tau)$. The $^4$He remaining in domain $j$ when the reference domain has
+reached laboratory time $\tau$ is therefore
+\begin{equation}
+  N_j(\tau)=3\sum_k A_{k,j}\,\frac{(-1)^{k+1}}{k\pi}\exp\!\left[-k^2\pi^2\tau\left(\frac{r_j}{r_0}\right)^{-2}\right],
+  \label{eq:gt_mdd_N4}
+\end{equation}
+and the predicted step ratio is
+\begin{equation}
+  \frac{R_{\mathrm{step},i}}{R_\mathrm{bulk}}=\frac{\Delta N_{4,i}/N_{4,\mathrm{tot}}}{\Delta F_i^{\mathrm{obs}}},
+  \qquad
+  \Delta N_{4,i}=\sum_jf_j\left[N_j(\tau_{0,i-1})-N_j(\tau_{0,i})\right],
+  \label{eq:gt_mdd_ratio}
+\end{equation}
+where $N_{4,\mathrm{tot}}=\sum_jf_jN_j(0)$ includes the gas released at fusion. The
+reference times $\tau_{0,i}$ are solved from the \emph{measured} cumulative $^3$He by
+inverting Eq.~\eqref{eq:gt_mdd_mix}, so the prediction does not depend on the heating
+schedule or on step-to-step scatter in the kinetics, and no uniform $^4$He distribution is
+assumed at the start of the experiment. Taking U and Th to be distributed like the $^3$He,
+the bulk He age is $t_\mathrm{He}=\sum_jf_jN_j(0)/P$.
+
+% <<< end of moved content
+\subsection{Multiple diffusion domain fits for $N=1$--5}
+Figure~\ref{fig:ch2-si-mdd-3he-fits} shows the fitted fractional and cumulative $^3$He yields,
+and the Arrhenius and delta plots they imply, for one to five domains. The fits for all $N$
+are summarized in Table~\ref{tab:ch2-mdd-domains}.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{mdd_free/absolute/chapter/ch2_mdd_3he_fits_N1-5.pdf}
+\caption{Multiple diffusion domain fits to the $^3$He release of HT-Win-06-01b for $N=1$--5
+domains (rows). Columns: fitted fractional and cumulative yields, and the Arrhenius and
+delta plots implied by each fit. Hollow grey symbols are the six low-signal steps, which
+are not fitted and are omitted from the Arrhenius and delta plots.}
+\label{fig:ch2-si-mdd-3he-fits}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Multiple diffusion domain fits to the $^3$He release of HT-Win-06-01b ($N$ domains,
+$k=2N-1$ parameters). RMS is the yield misfit ($\times10^{-4}$, fraction of total $^3$He)
+over the 28 steps above the signal threshold. ``Fast'' is the $^3$He fraction in domains
+with $r/r_0<0.1$; $f_\mathrm{main}$ and $r_\mathrm{main}/r_0$ are the fraction and size of
+the largest-fraction domain. For $N\ge5$, the dominant domain is split among several
+domains of identical size.}
+\label{tab:ch2-mdd-domains}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & RMS & Arrh.\ $\chi^2_\nu$ & fast (\%) & $f_\mathrm{main}$ (\%) & $r_\mathrm{main}/r_0$\\
+\midrule
+\MDDDomainTableRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Thermal histories fitted to the $^4$He/$^3$He spectrum of HT-Win-06-01b with the
+four-domain structure fixed. Each row gives the best path with a predicted He age of
+130--180~Ma along with the reduced $\chi^2$ value ($\nu=22$ for steady cooling and the isothermal hold, $\nu=21$ for burial). 
+For steady cooling, $T_\mathrm{max}=T_0$ is reached at crystallization, so $t_\mathrm{peak}=t_\mathrm{form}$. For the isothermal hold,
+$T_\mathrm{max}=T_\mathrm{iso}$ throughout. Burial crystallization ages are fixed within each row. The last
+three columns give the ranges of the age-consistent paths within the joint 1$\sigma$ region
+about the best fit (main text, \S\ref{sec:gt_mdd_methods}).}
+\label{tab:ch2-mdd-thermal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrlll}
+\toprule
+Path & $t_\mathrm{form}$ (Ma) & $t_\mathrm{peak}$ (Ma) & $T_\mathrm{max}$ (\textdegree C) &
+$\chi^2_\nu$ & $t_\mathrm{He}$ (Ma) & $t_\mathrm{form}$ (1$\sigma$) & $t_\mathrm{peak}$ (1$\sigma$) &
+$T_\mathrm{max}$ (1$\sigma$)\\
+\midrule
+\MDDThermalTableRows
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2goethite_SI_body.tex, lines 672-678
+\subsection{Two-domain alternative}
+The two-domain structure (2.2\% of the $^3$He at $r/r_0=5.4\times10^{-3}$, 97.8\% at 1.05) fits
+the $^4$He/$^3$He spectrum better than the adopted four-domain structure: a burial path with
+crystallization at 195~Ma and a peak of $\sim$66\,\textdegree C at $\sim$100~Ma gives
+$\chi^2_\nu\approx1.3$. However, this structure reproduces the $^3$He Arrhenius array poorly
+($\chi^2_\nu=3.3$; Fig.~\ref{fig:ch2-si-mdd-3he-fits}), so we do not adopt it.
+
+% <<< end of moved content
+\clearpage
+\section{Fluid-Mediated Conversion of Synthetic Goethite Pigment}\label{sec:gt_pigment}
+
+\subsection{Methods}\label{sec:gt_pigment_methods}
+
+Synthetic goethite pigment, a commercial yellow iron-oxide pigment of acicular crystals
+$\sim$1~\textmu m long, was treated in the same way as the Bahia goethite
+(main text, \S\ref{sem-study-of-thermally-treated-polycrystalline-goethite}) but without vacuum or
+open-air runs. At least five larger silica glass ampoules were loaded with pigment and an excess
+of water, then were fused shut at ambient pressure. The ampoules were held at 200--250~$^\circ$C 
+for about a day in an oven whose voltage was adjusted by hand. Reaction was assessed by color 
+(yellow goethite, red hematite) before imaging with the Zeiss 1550 Scanning Electron Microscope
+(SEM) at Caltech.
+
+\subsection{Results and Interpretation}
+
+Roughly equal proportions of ampoules were completely reacted (red), completely unreacted (yellow), or contained both
+reacted and unreacted material in isolated patches. In the mixed ampoules, the red and yellow portions were entirely
+isolated from one another, separated by gas bubbles. Unreacted pigment retains its original acicular habit
+(Fig.~\ref{fig:gt_pigment}b). The reacted hematite product is instead composed of equant to platy crystals
+$\sim$0.5--1~\textmu m across (Fig.~\ref{fig:gt_pigment}a). The change of shape rules out pseudomorphic dehydroxylation
+like that observed to occur in goethite heated in vacuum (Fig.~\ref{fig:ch2-sem}), indicating dissolution of
+goethite and nucleation and growth of hematite from the fluid, a pathway outside the solid-state
+nucleation model developed in \S\ref{sec:gt_nucleation}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{goe_pig_treatedRed19.pdf}
+    \caption{Reacted (red) product}
+    \label{fig:gt_pigment_red}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{goe_pig_treatedYellow37.pdf}
+    \caption{Unreacted (yellow) pigment}
+    \label{fig:gt_pigment_yellow}
+  \end{subfigure}
+  \caption{Secondary electron images of synthetic goethite pigment after treatment at water vapor
+  saturation and 200--250~$^\circ$C for about a day (\S\ref{sec:gt_pigment_methods}). (a) Material from a
+  completely reacted (red) ampoule: the acicular goethite has been replaced by equant to platy hematite
+  crystals $\sim$0.5--1~\textmu m across. (b) Material from an
+  unreacted (yellow) ampoule, which retains the unchanged acicular habit of the starting pigment. The change
+  in crystal habit requires dissolution of goethite and precipitation of hematite from the fluid,
+  and the all-or-nothing outcome of the experiments indicates that the reaction is fast once it begins.}
+  \label{fig:gt_pigment}
+\end{figure}
+
+Conversion either went to completion within a fluid-connected volume or did not occur at all, 
+even where reacted and unreacted pigment shared the same ampoule and thermal history. We posit 
+that the fluid-mediated reaction requires some threshold of dissolved Fe(III) in the fluid to 
+nucleate hematite, but because the reaction consumes and produces dissolved Fe(III) in equal proportions, 
+it is not self-limiting and proceeds quickly to completion once that threshold is reached. 
+
+Grain size and bulk thermodynamics cannot explain why the pigment blades reacted when the natural 
+polycrystalline goethite did not. At 1~\textmu m, the surface contribution to $\Delta G_r$ is only
+$\sim$0.04~kJ, and the bulk driving force at saturation is the same 6--11~kJ for both materials
+(Table~\ref{tab:gt_dmu}). The most likely difference is the fluid itself. Commercial iron-oxide
+pigments are commonly produced by precipitation from iron-salt solutions. They can carry
+residual soluble salts such as iron and alkali sulfates or nitrates, and they are often surface-treated with 
+organometallic compounds \citep{legodi2007,almeidasilva2017,xu2021}. Such contaminants would
+change the pH and ionic strength of the water they are heated in, and with them the solubility
+of Fe(III). The dissolution--precipitation pathway is limited by how much iron the fluid
+carries, so a modest increase in Fe(III) solubility could make a nucleation-limited reaction
+viable. The natural Win-06-01b goethite, by contrast, was heated in
+distilled water, where near-neutral Fe(III) solubility is very low, potentially offering an explanation for
+the divergent outcomes.
+\clearpage
+\section{Supplementary Background and Figures}\label{sec:ch2-si-supp}
+
+\subsection{Molecular Simulations of Helium Diffusion in Goethite}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 77-91
+Molecular simulations indicate that helium diffusion in perfectly
+crystalline goethite should be highly anisotropic, essentially reducing
+to 1-dimensional diffusion along the b-axis (typically the long axis of
+the polycrystalline aggregate) that would amount to near-instantaneous
+helium escape from goethite \citep{bassal2022}, which is clearly
+contradicted by observed (U--Th)/He dates as old as \textasciitilde275 Ma
+\citep{waltenberg2012} and dates that are concordant with
+\textsuperscript{40}Ar/\textsuperscript{39}Ar ages of other phases
+\citep{vasconcelos2013}. However, the models presented by \citet{bassal2022} suggest that crystallographic defects caused by radiation
+damage could block these channels, thereby reducing He loss. While these
+simulations are informative, they alone are insufficient for drawing
+conclusions about the mineralogical and environmental conditions needed
+for accurately dating the crystallization of goethite with the
+(U--Th)/He method and require experimental verification.
+
+% <<< end of moved content
+\subsection{Additional SEM Images of Thermally Treated Bahia Goethite}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 135-146
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cc}
+\textbf{Gypsum-buffered, 300\textdegree C, 8 h} & \textbf{Water-buffered, 300\textdegree C, 4 h} \\[2pt]
+\includegraphics[width=0.46\textwidth]{bahiaGoeGypsum300C8hr_10um8.pdf} &
+\includegraphics[width=0.46\textwidth]{Goeth_Water_300C_4hr_10um6.pdf} \\
+\end{tabular}
+\caption{Secondary electron images of Bahia goethite aggregate heated at 300\textdegree C in a sealed glass tube with gypsum (8 hours) and with water (4 hours). Despite treatment at high heat, no cracks indicative of dehydration were visible on either goethite surface. In the gypsum experiment, the gypsum dehydrated first and produced enough water pressure to stop or slow dehydration of the goethite and prevent the development of microscopic cracks; at higher temperatures goethite and gypsum reacted, forming a surface layer of other minerals. For the water-buffered sample, no cracks were observed when investigating the goethite at scales similar to Fig.~\ref{fig:ch2-sem}, and most of the aggregate's surface resembled the gypsum-buffered panel; the area pictured had the roughest texture on the grain. A very small crack parallel to the long axis may indicate some amount of dehydration had occurred, or it could have been inherited from before hydrothermal treatment, since even the untreated control grain (Fig.~\ref{fig:ch2-sem}) had some rough surfaces and rare long-axis-parallel cracks.}
+\label{fig:ch2-sem-buffered}
+\end{figure}
+
+% <<< end of moved content
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 147-158
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cc}
+\textbf{Vacuum, 300\textdegree C, 11 h (SE)} & \textbf{Vacuum, cross section (BSE)} \\[2pt]
+\includegraphics[width=0.46\textwidth]{Goethite_Vacuum_300C_11hr_10u9.pdf} &
+\includegraphics[width=0.46\textwidth]{C5_goeth_Vac205.pdf} \\
+\end{tabular}
+\caption{Vacuum-heated Bahia goethite at higher magnification and in cross section. Left: secondary electron image of goethite heated at 300\textdegree C for 11 hours in vacuum, at the same scale as the buffered samples of Fig.~\ref{fig:ch2-sem-buffered}, showing rough cracks at various scales both parallel and orthogonal to the long axis of the goethite aggregate. These are the typical decomposition features that would be expected in Fig.~\ref{fig:ch2-sem-buffered} if significant decomposition had occurred there. Right: backscatter electron image of a polished cross section of epoxy-mounted, vacuum-heated Bahia goethite, from the same subsample as the vacuum-heated grain of Fig.~\ref{fig:ch2-sem}, exposing the grain's interior. This image clearly shows that the cracks visible on the exterior of dehydrated goethite are pervasive throughout the interior as well.}
+\label{fig:ch2-sem-vacuum-interior}
+\end{figure}
+
+% <<< end of moved content
+\subsection{Isothermal Retention}
+
+% >>> thesis-only content moved verbatim from Chapter2/Writing/chapter2_body.tex, lines 1190-1196
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{PRP_goethite_winsor.pdf}
+\caption{Isothermal retention plot \citep{wolf1998} for helium in goethite corresponding to the ``Stage 1'' reference line regression on the hydrothermal experiment. Helium hosted in a diffusion domain with these diffusion parameters would be nearly perfectly retentive at billion-year timescales at 25\textdegree C. At 40\textdegree C, the equilibrium age for this domain (the helium age at which radiogenic helium production and diffusive loss are equal) is 33.2 billion years, attained after 50.4 billion years.}
+\label{fig:ch2-isothermal-retention}
+\end{figure}
+
+% <<< end of moved content

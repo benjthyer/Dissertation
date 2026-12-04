@@ -11,7 +11,7 @@
 #    smaller run is a subset of the larger ones.
 # 3. Times nGibbs/scripts/run_hefesto_parallel.py --jobs j on that directory
 #    (GNU parallel, one HeFESTo process per adiabat), and appends a row to
-#    Chapter4/Figures/generated/benchmark_results_hefesto.csv.
+#    Chapter4/Figures/source/laptop_performance/benchmark_results_hefesto.csv.
 #
 # Output is not read back: every adiabat is assumed to succeed and to yield
 # ASSEMBLAGES_PER_ADIABAT assemblages. OPENBLAS_NUM_THREADS=1 keeps each HeFESTo
@@ -29,7 +29,7 @@ ADIABATS_PER_JOB=${ADIABATS_PER_JOB:-3}
 ASSEMBLAGES_PER_ADIABAT=${ASSEMBLAGES_PER_ADIABAT:-141}
 GEOROC=${GEOROC:-$NGIBBS/data/MELTStables/GEOROC/GEOROC_PETDB_UNFILTERED_WHOLEROCK_TRAIN.csv}
 CONTROL=${CONTROL:-$NGIBBS/src/builder/HeFESTo/batch/shallowHeFESTo}
-CSV=${CSV:-"$(cd "$(dirname "$0")" && pwd)/generated/benchmark_results_hefesto.csv"}
+CSV=${CSV:-"$(cd "$(dirname "$0")" && pwd)/source/laptop_performance/benchmark_results_hefesto.csv"}
 
 export OPENBLAS_NUM_THREADS=1
 

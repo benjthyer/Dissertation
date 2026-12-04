@@ -14,12 +14,9 @@ test subset that ships with the installed nGibbs package:
 It also writes <out>_metrics.json and <out>_metrics.tex; the latter defines the
 Temp* macros used in the chapter text so quoted statistics follow the model.
 
-Only the installed ``ngibbs`` package is used: the model, its temperature
-checkpoint and its test bundle are all read from the model directory shipped
-inside the package (``ngibbs/engine/TrainedModels/<model-dir>``), loaded with
-``HeFESToAPI`` exactly as ``ngibbs.engine.models`` does, and the prediction
-mirrors ``EmulatorAPI.get_T``. (The model is constructed directly rather than
-imported from ``ngibbs.engine.models`` so that only this one model is loaded.)
+Only the installed ``ngibbs`` package is used: the model is loaded with
+``ngibbs.make_ngibbs(<model>)``, which also locates its temperature checkpoint
+and test bundle, and the prediction mirrors ``EmulatorAPI.get_T``.
 
 Usage:
     python plot_temperature_model_parity.py                       # HeFESTo Mars, S > 1.75 -> generated/
@@ -38,8 +35,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-import ngibbs.engine
-from ngibbs.engine.API import HeFESToAPI, _eval_adiabat_poly
+from ngibbs import make_ngibbs
+from ngibbs.engine.API import _eval_adiabat_poly
 from ngibbs.utils.file_utils import load_ml_bundle
 
 ORANGE, BLUE = "#E8730C", "#1F6FB4"
@@ -144,9 +141,9 @@ def plot_parity(T, T_reg, T_full, out_stem: Path, model_label: str) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--model-dir", default="HeFESToMars",
-                   help="HeFESTo model directory under ngibbs/engine/TrainedModels "
-                        "(default: HeFESToMars).")
+    p.add_argument("--model", default="HeFESToMars",
+                   help="HeFESTo model name for make_ngibbs, optionally with a version, "
+                        "e.g. HeFESToMarsv1.0 (default: HeFESToMars).")
     p.add_argument("--label", default="HeFESTo",
                    help="Name of the reference thermodynamic model, used in axis labels.")
     p.add_argument("--s-min", type=float, default=1.75,
@@ -159,10 +156,10 @@ def main() -> None:
                         "(default: generated/temperature_model_parity next to this script).")
     args = p.parse_args()
 
-    model_dir = Path(ngibbs.engine.__file__).parent / "TrainedModels" / args.model_dir
     if args.device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("--device cuda requested but CUDA is not available")
-    api = HeFESToAPI(model_dir=str(model_dir), device=args.device)
+    api = make_ngibbs(args.model, device=args.device)
+    model_dir = Path(api._isen_path).parent if api._isen_path else Path(args.model)
     if getattr(api, "temperature_model", None) is None or api.isentropic_emulator is None:
         raise SystemExit(f"{model_dir} has no isentropic emulator + temperature model.")
     bundle_path = api._test_bundles.get("isentropic")

@@ -31,29 +31,12 @@ Several such problems, described below, motivate this chapter.
 %Start here%
 
 \paragraph{Compositional inversion of seismic and geophysical data.} Gibbs energy minimization inside a stochastic sampler allows
-geophysical observations to be inverted directly for mantle composition and thermal state, rather than for seismic velocity alone
-\citep{khan2008}. \citet{khan2008} applied this approach to the Love number, tidal dissipation, mean density and moment of inertia
-of Mars in the system CaO--FeO--MgO--Al$_2$O$_3$--SiO$_2$. \citet{khan2021} later inverted InSight body-wave travel times for the
-upper mantle structure of Mars, but assumed a single homogeneous bulk composition derived from the martian meteorites, so that the
-sampled parameters were primarily thermal. Each forward model in such an inversion is a column of equilibria, and a sampler must
-evaluate many such columns, so the cost of minimization limits how many compositional dimensions can be explored. On Earth, the
-seismic character of the mantle transition zone is sensitive to composition at a level that such inversions could exploit. The
-post-spinel transition in the Mg--Fe binary spans only $\sim$0.01\,GPa, or about 250\,m, at mantle compositions and temperatures,
-which accounts for the observed sharpness of the 660-km discontinuity without requiring chemically distinct upper and lower mantles
-\citep{ishii2019}. The dissolution of aluminous garnet into bridgmanite, in contrast, is expected to produce steep but gradual
-gradients in velocity and density between about 660 and 750\,km \citep{wood1996}. Surrogate-based sensitivity analysis suggests that
-the wadsleyite--ringwoodite transition and the akimotoite-out reaction near 660\,km both shift with mantle fertility
-\citep{hartmeier2026}. Whether lateral variations in discontinuity depth and sharpness reflect temperature, composition, or both is
-therefore a question that a fast, composition-aware forward model could address directly.
+geophysical observations to be inverted directly for mantle composition and thermal state. This is a natural, powerful extention of the work of \citet{khan2008}, who used the Love number, tidal dissipation, mean density and moment of inertia of Mars to constrain the chemistry and thermal structure of the Martian mantle in the system CaO--FeO--MgO--Al$_2$O$_3$--SiO$_2$. \citet{khan2021} later inverted InSight body-wave travel times for the
+upper mantle structure of Mars, but assumed a single homogeneous bulk composition derived from the martian meteorites, so that the sampled parameters were primarily thermal. Each forward model in such an inversion is a column of hundreds of equilibrium assemblages, so the computational cost of minimization limits how many compositional dimensions can be explored. Furthermore, this renders serious exploration of compositional heterogeniety prohibitive. 
 
-%%%%% moved from discussion. Keep?
-For example, the depth, sharpness and velocity contrast of the transition-zone discontinuities depend on both temperature and composition. 
-The binary post-spinel transition is narrow enough to explain the sharpness of the 660-km discontinuity \citep{ishii2019}, garnet dissolution into bridgmanite broadens the velocity and
-density gradients beneath it \citep{wood1996}, and the wadsleyite--ringwoodite and akimotoite--bridgmanite transitions shift with
-mantle fertility \citep{hartmeier2026}. \citet{ishii2019} also proposed that latent heat can thicken the post-spinel transition by up
-to $\sim$7\,km where vertical flow is faster than thermal diffusion, so that maps of discontinuity sharpness could locate upwellings
-and downwellings.
-%%%%%
+On Earth, the seismic character of the mantle is sensitive to composition at a level that such inversions could exploit. Experimental work in the Mg--Fe binary shows that the post-spinel transition (where ringwoodite reacts to bridgmanite) is quite sharp, and its depth is strongly dependent on mantle composition and temperature \citep{ishii2019}. The dissolution of aluminous garnet into bridgmanite, in contrast, is expected to produce steep but gradual gradients in velocity and density between about 660 and 750\,km \citep{wood1996}. Sensitivity analysis suggests that
+the wadsleyite--ringwoodite transition and the akimotoite-out reaction near 660\,km both shift with mantle fertility
+\citep{hartmeier2026}. Whether lateral variations in discontinuity depth and sharpness reflect temperature, composition, or both, and to what extent vertical variation in composition is permitted or required, is a question that a fast, composition-aware forward model could address directly through inversion.
 
 \paragraph{Composition of the lowermost mantle.} The large low-velocity provinces (LLVPs) and ultralow-velocity zones (ULVZs) at the
 base of the mantle are commonly interpreted as compositionally distinct material. Proposed origins vary wildly, including a crystallizing basal
@@ -185,10 +168,10 @@ Here a table is provided to name the key variables used in the equations below t
 These equations rely additionally on general letter codes to describe the dimensionality of the data that are used internally within 
 the nGibbs codebase and are borrowed here for clarity: P phases, VP compositionally variable phases, C components (endmembers of all phases),
 VC components of the compositionally variable phases, E elements and O oxides. Two further sizes are
-used here: F, the number of physical non-compositional input features (e.g.\ pressure and temperature, with or without \emph{f}O\textsubscript{2}),
+used here: F, the number of physical non-compositional input features (e.g., pressure and temperature, with or without \emph{f}O\textsubscript{2}),
 and B, the number of rows in a mini-batch (the number of assemblages processed in a single pass during training). 
 Every quantity in Table~\ref{tab:key} is per row; a batch stacks B rows. For emulator outputs, the hatted symbol is the prediction and
-the plain symbol is the ground truth taken directly from the thermodynamic model (e.g. MELTS or HeFESTo).
+the plain symbol is the ground truth taken directly from the thermodynamic model (e.g., MELTS or HeFESTo).
 
 \begin{table}[!tbp]
 \centering
@@ -248,7 +231,7 @@ Entropy is offered as a useful alternative to temperature because isentropic pat
 natural coordinate for the convecting mantle \citep{davies1977,brown1981,asimow1997,asimow2001,ganguly2005,tirone2016}. Supplying $S$ directly removes an inner iteration for $T$ at every pressure step, which is the dominant cost of constructing
 an adiabat by conventional means.
 
-The full non-compositional feature vector (i.e. pressure, temperature, entropy, \emph{f}O\textsubscript{2}) is min--max normalized to $[0,1]$. The minima and maxima used for these normalizations are fit on the
+The full non-compositional feature vector (i.e., pressure, temperature, entropy, \emph{f}O\textsubscript{2}) is min--max normalized to $[0,1]$. The minima and maxima used for these normalizations are fit on the
 training data, and are carried by the emulator and automatically applied during inference.
 This avoids presenting the network with inputs on a
 different scale than the one it was trained on, leading to errors that would be difficult to diagnose.
@@ -321,7 +304,7 @@ multiplied by its fraction in that phase. Conservation of mass (adjusting $\hat 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{cpx_schematic.pdf}
-  \caption{Schematic of a forward pass through the neural network geometry, drawn for a single phase (e.g. clinopyroxene). Every phase has its own
+  \caption{Schematic of a forward pass through the neural network geometry, drawn for a single phase (e.g., clinopyroxene). Every phase has its own
   mole head, which outputs the signed abundance/affinity $g$, and every phase with variable chemistry also has a
   chem head, which outputs the softmax-activated endmember fractions $\hat x$. The encoder, in contrast, is not
   specific to any phase but encodes a single system-wide shared state from $[u, b]$ that is passed to all of the heads. 
@@ -363,7 +346,7 @@ Imposing the constraint that the sum of the chemical end members is 1 ($\sum_{i\
 
 \begin{equation}
   x_i \;=\; \frac{x_i}{\sum_{j\in\phi} x_j} \;=\; \frac{e^{z_i}}{\sum_{j\in\phi} e^{z_j}}
-  \;=\; \text{softmax} (\bm{z})_i .
+  \;=\; \text{softmax} (\bm{z})_i ,
   \label{eq:ideal_softmax}
 \end{equation}
 
@@ -379,7 +362,7 @@ pyroxene and spinel components of the \textsc{MELTS} models}
 \label{sec:pxsp}
 
 The softmax function always produces outputs that are strictly positive and sum to one, so the network
-cannot emit a non-physical composition (e.g. negative atoms) for phases composed of components that are themselves 
+cannot emit a non-physical composition (e.g., negative atoms) for phases composed of components that are themselves 
 legal compositions, regardless of its unconstrained raw output. For spinels and pyroxenes, however,
 \textsc{MELTS} predicts legal compositions that are outside the simplex defined by the end members 
 (i.e., some components can be negative). A softmax activation therefore cannot be applied to these components directly, 
@@ -601,7 +584,7 @@ softmax output in this space is capable of producing illegal negative atoms. }
 
 A single negative oxide can be safely corrected with trivial arithmetic. 
 
-The first step in correcting a single negative oxide is to separate the positive and negative oxide contributions from each component ($S_+$ and $S_-$ respectively). 
+The first step in correcting a single negative oxide is to separate the positive and negative oxide contributions from each component ($S_+$ and $S_-$, respectively). 
 For oxide $i$, let $q_i$ be the column of oxide stoichiometry for the transformed components as given in Table~\ref{tab:Kcomp}. 
 \begin{equation}
   S^+ = \sum_{q_i > 0} q_i\,\hat x_i, \qquad
@@ -681,7 +664,7 @@ $C = \hat x_2$                    & $u_2$ & $-$ & $+$ & $c$ \\
 \end{center}
 In all cases, the closure constraint is enforced:
 \begin{equation}
-  aA + bB + cC = 1, \label{eq:spclose}
+  aA + bB + cC = 1. \label{eq:spclose}
 \end{equation}
 If only one oxide is negative, then only the violated oxide is set to zero, 
 and the pool it does not involve held fixed.
@@ -707,19 +690,19 @@ Al$_2$O$_3$ $= 0$,
   \begin{pmatrix} 1\\ 0\\ 0 \end{pmatrix}.
 \end{equation}
 
-Figure~\ref{fig:ch4-spinel-legality} compares spinel compositions predicted by the \textsc{MELTS} 1.0.2 isothermal emulator
+Figure~\ref{fig:ch4-opx-legality} compares orthopyroxene compositions predicted by the \textsc{MELTS} 1.2.0 isothermal emulator
 with those computed by \textsc{MELTS}, before and after this correction.
 
 % Generated by Chapter4/Figures/px_sp_legality_figure.py
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{px_sp_legality_spinel.pdf}
-  \caption{Spinel compositions predicted by the closed-system \textsc{MELTS} 1.0.2
+  \includegraphics[width=\textwidth]{px_sp_legality_orthopyroxene.pdf}
+  \caption{Orthopyroxene compositions predicted by the closed-system \textsc{MELTS} 1.2.0
   isothermal emulator (Cr variant) against \textsc{MELTS} for the 15{,}000 test assemblage subset.
-  The top row (a--c) is the raw prediction of the emulator, and the bottom row (d--f) is the same data with the legality correction of \S\ref{sec:polish}. 
-  Orange points had at least one negative oxide in spinel before correction and are colored the same in both rows. Dashed lines are 1:1; each panel
-  gives the mean absolute error (MAE) and the number of predicted spinels with that oxide below zero.}
-  \label{fig:ch4-spinel-legality}
+  The top row (a--c) is the raw prediction of the emulator, and the bottom row (d--f) is the same data with the legality correction of \S\ref{sec:polish}.
+  Orange points had at least one negative oxide in orthopyroxene before correction (only CaO goes negative) and are colored the same in both rows. Dashed lines are 1:1; each panel
+  gives the mean absolute error (MAE) and the number of predicted orthopyroxenes with that oxide below zero.}
+  \label{fig:ch4-opx-legality}
 \end{figure}
 
 %=====================================================================================
@@ -751,7 +734,7 @@ $\delta b$ & E & Bulk residual in element moles, $\delta b = \Gamma\, b - \hat m
 $\delta \hat m$ & C & Correction to the component moles \\
 $\zeta$ & C & Relative correction, $\zeta_c = \delta\hat m_c / \hat m_c$ \\
 $D$ & C$\times$E & Abundance-weighted stoichiometry, $D = \operatorname{diag}(\hat m)\, A$,
-  i.e.\ $D_{ce} = \hat m_c A_{ce}$ \\
+  i.e., $D_{ce} = \hat m_c A_{ce}$ \\
 $\nu$ & E & Lagrange multipliers, one per element \\
 $\kappa$ & 1 & Regularization added to the diagonal of $G$ ($10^{-12}$) \\
 \bottomrule
@@ -773,7 +756,7 @@ its residual is given by
 Conservation of mass seeks a correction $\delta\hat m$ to the component moles such that
 \begin{equation}
   \delta\hat m\, A = \delta b,
-  \qquad\text{i.e.}\qquad
+  \qquad\text{i.e.,}\qquad
   \sum_c \delta\hat m_c\, A_{ce} = \delta b_e \quad \text{for each element } e .
   \label{eq:mbcond}
 \end{equation}
@@ -784,7 +767,7 @@ most reasonable to choose the solution that changes it least. We define this as 
 squared relative changes to the component moles. For convenience, we define the relative change $\zeta_c$ for each component $c$ as
 
 \begin{equation}
-  \zeta_c = \frac{\delta\hat m_c}{\hat m_c},
+  \zeta_c = \frac{\delta\hat m_c}{\hat m_c}.
   \label{eq:zeta}
 \end{equation}
 We minimize the sum of squared relative changes,
@@ -798,7 +781,7 @@ a new variable: $D$, the component abundance-weighted stoichiometry matrix, to r
 \begin{equation}
   \zeta\, D = \delta b,
   \qquad
-  D = \operatorname{diag}(\hat m)\, A \quad (\text{C}\times\text{E}),
+  D = \operatorname{diag}(\hat m)\, A \quad (\text{C}\times\text{E}).
   \label{eq:agweighted}
 \end{equation}
 
@@ -853,7 +836,7 @@ The absolute correction $\delta\hat m$ is then obtained by multiplying the relat
 
 \begin{equation}
   \delta\hat m = \zeta \operatorname{diag}(\hat m) = \nu A^{\!\top} \operatorname{diag}(\hat m)^2
-  \quad [1\times\text{E}][\text{E}\times\text{C}][\text{C}\times\text{C}] \to [1\times\text{C}],
+  \quad [1\times\text{E}][\text{E}\times\text{C}][\text{C}\times\text{C}] \to [1\times\text{C}].
   \label{eq:share}
 \end{equation}
 
@@ -906,7 +889,7 @@ therefore poses no additional complication.
 The conservation of mass correction can only move an element through components
 that contain it and are present ($\hat m_c > 0$). If the predicted assemblage contains no
 carrier of an element that is in the bulk, that element's residual cannot be
-removed: the regularized solve leaves it in place (Section~\ref{sec:mb-reg}).
+removed: the regularized solve leaves it in place (Section~\sssref{sec:mb-reg}).
 
 Before the mass conservation correction is applied, \emph{nGibbs} first identifies unexplained elements. 
 Element $e$ is unexplained if $b_e > 0$ and no component with $\hat m_c > 0$ contains it. For each
@@ -916,13 +899,13 @@ is set to the amount that exactly supplies the unexplained element. We first cal
 in one mole of a given phase $p$. This is 
         \begin{equation}
           a_e = M_{pc}\,diag(\hat x V + f)_{cc}\, A_{ce} 
-          \quad [\text{P}\times\text{C}][\text{C}\times\text{C}][\text{C}\times\text{E}] \to [\text{P}\times\text{E}]
+          \quad [\text{P}\times\text{C}][\text{C}\times\text{C}][\text{C}\times\text{E}] \to [\text{P}\times\text{E}].
           \label{eq:seedcomp}
         \end{equation}
 The phase is added with the abundance $\hat n_p$ that supplies the missing element in its proportion. 
 For unexplained element $\mathcal{U}$, 
         \begin{equation}
-          \hat n_p = a_e\,  b_e \quad \text{for}\, e\, \in \mathcal{U} 
+          \hat n_p = a_e\,  b_e \quad \text{for}\, e\, \in \mathcal{U}.
           \label{eq:seed}
         \end{equation}
         
@@ -935,11 +918,11 @@ $\sum_c \hat m_c = 1$. Rows that need no seeding are unaffected.
 \subsubsection{The iterative correction}
 \label{sec:mb-iter}
 
-The mass conservation correction of Section~\ref{sec:mb-lagrange} 
+The mass conservation correction of Section~\sssref{sec:mb-lagrange} 
 places no bound on $\delta\hat m_c$, so $\delta\hat m_c$ is able to force $\hat m$ to become negative. 
 A negative $\hat m_c$ is impossible; it means that a phase would have negative atoms, which is non-physical. 
 Generally, this is a rare occurrence because the high magnitude relative change $d \hat m_c /\hat m_c < -1$ is highly disfavored 
-by the objective function of \S\ref{sec:mb-lagrange} and therefore is indicative of a poor prediction. This is the ``overstepping'' failure \citet{asimow1998} note. 
+by the objective function of \S\sssref{sec:mb-lagrange} and therefore is indicative of a poor prediction. This is the ``overstepping'' failure \citet{asimow1998} note. 
 Setting such a component to zero restores a physically sensible assemblage but
 breaks the conservation of mass again, because the moles it would have supplied are now missing.
 The step is therefore repeated (three times by default) in order to spread the remaining residual over the
@@ -961,7 +944,7 @@ mass-conserving assemblage with the requested bulk composition for the \textsc{H
   \includegraphics[width=\textwidth]{HeFESToEarthAdiabat_isentropic_bulk_parity.pdf}
   \caption{Reconstructed ($\hat b = \hat m A$) against requested ($b$) bulk composition in element mole fraction for
   15{,}000 assemblages of the isentropic HeFESTo Earth validation dataset. Orange points are the raw network output without the mass conservation correction and the blue
-  points are the results after correction (\S\ref{sec:mb-iter}). Dashed lines are 1:1.
+  points are the results after correction (\S\sssref{sec:mb-iter}). Dashed lines are 1:1.
   Fe$^{2+}$ and Fe$^{3+}$ are conserved as separate elements by the closed-system models.}
   \label{fig:ch4-bulk-parity}
 \end{figure}
@@ -1140,7 +1123,7 @@ space for all models in Figs.~\ref{fig:ch4-coverage-harker-hefesto}--\ref{fig:ch
 Four operations are applied to prepare \textsc{MELTS} and \textsc{HeFESTo} outputs for training.
 
 \subsubsection{Consistency filtering} Rows are removed where the reference code's output
-is internally inconsistent, e.g. where the composition reconstructed from the
+is internally inconsistent, e.g., where the composition reconstructed from the
 reported assemblage disagrees with the stated bulk composition beyond tolerance. 
 %% TODO? Add table with filter loss? "The fractions actually removed are reported in Table~\ref{tab:filters}."
 
@@ -1155,7 +1138,7 @@ These filters include:
     and 6~wt\% $\mathrm{CaO}$.
   \item Silicate melt: at least 30~wt\% $\mathrm{SiO_2}$, at most 13~wt\% $\mathrm{TiO_2}$,
     and at most 10~wt\% $\mathrm{P_2O_5}$.
-  \item Plagioclase: the sanidine component may not exceed 0.2 (mole fraction).
+  \item Plagioclase: the sanidine component fraction may not exceed 0.2. Note that this applies to plagioclase, which by definition contains less than 0.2 mole fraction sanidine.   
 \end{enumerate}
 
 \subsubsection{Rare phase removal} Phases occurring in less than 1 assemblage per thousand are considered to be too rare in the training set
@@ -1204,7 +1187,7 @@ For each batch the trainer minimizes
 \label{eq:total}
 \end{equation}
 covering phase presence ($L_s$), chemistry ($L_x$), phase abundance ($L_n$) and bulk
-($L_b$). There is no phase presence term in the affinity-aware model (\S\ref{sec:affinity}). 
+($L_b$). There is no phase presence term in the affinity-aware model (\S\sssref{sec:affinity}). 
 The weighting factors $\lambda$ are tuned to balance the contributions of each term to the total loss, 
 preferentially weighting the chemistry and abundance terms. When training some models, the loss from present 
 examples of important rare phases was additionally up-weighted by a per-phase factor to encourage the model
@@ -1217,7 +1200,7 @@ Chemistry and bulk losses use the symmetric relative squared error:
 \end{equation}
 with the denominator floored at $10^{-6}$. 
 The abundance loss uses the same function in the affinity-naive model, 
-but plain mean squared error (MSE: $\rho(\hat y, y) = (\hat y - y)^2$) is used in the affinity-aware model (\S\ref{sec:affinity}).
+but plain mean squared error (MSE: $\rho(\hat y, y) = (\hat y - y)^2$) is used in the affinity-aware model (\S\sssref{sec:affinity}).
 The symmetric relative squared error proved effective in training the model to predict both small and large values accurately, 
 for positive targets that span orders of magnitude. MSE is used for the affinity-aware model abundance heads because the network maps
 to negative labels (affinities) as well as positive labels which behave continuously across zero: a property that 
@@ -1232,7 +1215,7 @@ the loss as a function of the number of present phases, the loss is normalized b
 \paragraph{Bulk loss.}
 The reconstructed bulk (Eq.~\ref{eq:bhat}) is compared with the input bulk over the elements present in it:
 \begin{equation}
-  L_b = \sum_{e:\, b_e > 0} \rho(\hat b_e, b_e),
+  L_b = \sum_{e:\, b_e > 0} \rho(\hat b_e, b_e).
 \end{equation}
 This measures how far the raw predictions are from satisfying conservation of mass, which reduces
 the correction that has to be applied at inference (\S\ref{sec:massbalance}). The backpropagation graph for this loss is complex
@@ -1335,7 +1318,7 @@ Indeed, the affinity is locally linear near zero, as is the molar abundance. The
 extrapolation of the abundance into negative values. 
 Figure~\ref{fig:ch4-affinity-extrapolation} compares labels built both ways along a \textsc{HeFESTo} transect.
 
-% Generated by Chapter4/Figures/fig_affinity_vs_extrapolation.py (data: generated/affinity_transect.csv)
+% Generated by Chapter4/Figures/fig_affinity_vs_extrapolation.py (data: source/affinity_transect.csv)
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{fig_affinity_vs_extrapolation.pdf}
@@ -1368,12 +1351,12 @@ each phase as:
 The MELTS training data were generated as isobaric cooling runs, either as batch crystallization (constant bulk composition) or
 fractional crystallization (solids are removed from the system at every step). Each run is split into
 temperature transects, and the slope $dn/dT$ is estimated at n=0 with differentials of $n$ and $T$. Let $n_i$ refer to a phase's molar
-abundance just after saturation, i.e. the first nonzero value of $n$ going either up or down in $T$. Then, $n_{i-1} = 0$, and 
+abundance just after saturation, i.e., the first nonzero value of $n$ going either up or down in $T$. Then, $n_{i-1} = 0$, and 
 
 
 \begin{align}
   \text{batch:}\quad & \left(lim_{n \to 0^+} (dn/dT)_P\right) \approx \frac{n_{i+1}-n_i}{T_{i+1} - T_i}, \label{eq:rbatch}\\
-  \text{FxTal:}\quad & \left(lim_{n \to 0^+} (dn/dT)_P\right) \approx \frac{n_i}{T_{i} - T_{i-1}}, \label{eq:rfx} .
+  \text{FxTal:}\quad & \left(lim_{n \to 0^+} (dn/dT)_P\right) \approx \frac{n_i}{T_{i} - T_{i-1}}. \label{eq:rfx}
 \end{align}
 
 It is incorrect to use this approach to estimate the affinities for fractional crystallization \emph{sensu stricto}, because the composition (and therefore $(dn/dT)_P$) is not constant as $T$ decreases. 
@@ -1382,7 +1365,7 @@ accept this rough approximation so that we are able to weight the training datas
 
 Far from the saturation boundary, the first-order approximation of $g$ is less accurate, and accurate predictions of $g$ for absent phases do little to improve the quality of
 the predicted assemblage. Therefore, we activate the raw affinity $g$ with a hyperbolic tangent function to compress the negative range of $g$ to limit the influence of strongly undersaturated phases 
-on the abundance loss. Because phases have very different abundances in common rocks (e.g. $n_{\text{clinopyroxene}} \gg n_{\text{apatite}}$), we need to define
+on the abundance loss. Because phases have very different abundances in common rocks (e.g., $n_{\text{clinopyroxene}} \gg n_{\text{apatite}}$), we need to define
 a scale factor $c$ for each phase which corresponds to some characteristic abundance for a phase. We choose to define $c$ as the typical (median) abundance that a
 phase accumulates over a temperature interval $\Delta = 25~\text{K}$ after saturation:
 
@@ -1430,7 +1413,7 @@ the affinity-aware objective wraps terms for both regression error and binary ph
 \begin{equation}
   \ell = \begin{cases}
     \frac{(\hat y - y)}{c}^2 + s*[w_p * \operatorname{ReLU}\!\big(\min(y/c,\ h_p) - \hat y/c\big)^2], & y \in \mathbb{R} ,\\[2pt]
-    w_n\max(0,\ \hat y/c - h_n)^2 + w_\eta \,(\hat y/c + 1)^2, & y \notin \mathbb{R} .,
+    w_n\max(0,\ \hat y/c - h_n)^2 + w_\eta \,(\hat y/c + 1)^2, & y \notin \mathbb{R} .
   \end{cases}
   \label{eq:affloss}
 \end{equation}
@@ -1609,7 +1592,7 @@ instead of the $16.4025$ J\,bar$^{-1}$ given in the MAGMA C library so that the 
 Given a phase assemblage, its phase compositions, and a pressure and temperature, \emph{nGibbs} returns density, $G$, $S$, $V$, $C_p$, for both \textsc{MELTS} and 
 \textsc{HeFESTo} assemblages, $H$, $\partial V/\partial T$,  $\partial V/\partial P$, $\partial C_p/\partial T$ for \textsc{MELTS} only, and $V_s$, $V_p$, $K_S$, 
 $K_T$, $\alpha$ (referring to the shear wave velocity, compressional wave velocity, isentropic 
-and isothermal bulk moduli, and the thermal expansivity respectively) for \textsc{HeFESTo} only. These properties are computed for each phase and are aggregated 
+and isothermal bulk moduli, and the thermal expansivity, respectively) for \textsc{HeFESTo} only. These properties are computed for each phase and are aggregated 
 to bulk properties. The equations differ from the source codes only in how they are organized and the algorithms used to execute them.
 
 For the \textsc{HeFESTo} properties, the emulator is able to vectorize the isomorphic terms most effectively, whereas the metamorphic terms are more computationally expensive,
@@ -1658,7 +1641,7 @@ $\mathcal{N}(1, 0.1)$ noise and renormalized). Every worker count was run with 1
 start-up and \textsc{alphaMELTS} library initialization for every path. Equilibria that \textsc{PetThermoTools} failed to return are not counted toward $N$. Beyond about $10^3$ assemblages the wall time is roughly linear in
 $N$, so the per-assemblage rate measured for the largest call at each worker count is used to extrapolate to larger $N$. 
 
-\textsc{HeFESTo} was timed on whole-mantle adiabats prepared with the same structure as the training data (\S\ref{state-var-sampling}): 141 states each from 0 to 140 GPa. 
+\textsc{HeFESTo} was timed on whole-mantle adiabats prepared with the same structure as the training data (\S\sssref{state-var-sampling}): 141 states each from 0 to 140 GPa. 
 A total of 3 adiabats per worker are measured, run through GNU parallel \citep{tange2021}. Preparing the simulation directories 
 was not timed. Both reference codes are timed along paths, where each state is seeded from the last. This is their most efficient mode of use, so the comparison 
 does not favor the emulators. The relative speedup of \emph{nGibbs} is particularly impressive when applied to independent states.
@@ -1748,7 +1731,7 @@ shergottite between about 15 and 18\,GPa.
   \label{fig:ch4-sections-phase-hefesto-mars}
 \end{figure}
 
-Figures~\ref{fig:ch4-sections-phase-melts102} and~\ref{fig:ch4-sections-phase-melts120} show isobaric cooling of the Bishop Tuff,
+Figure~\ref{fig:ch4-sections-phase-melts102} shows isobaric cooling of the Bishop Tuff,
 a lherzolite and a MORB with the closed-system isothermal \textsc{MELTS} emulators. Both emulators reproduce the liquidus and the
 order and temperatures of phase appearance for all three compositions. The lherzolite paths, which span 700--1800\,\textdegree C in
 \textsc{MELTS} 1.0.2 and 1330--1800\,\textdegree C in \textsc{MELTS} 1.2.0, are matched closely throughout, including the
@@ -1767,13 +1750,13 @@ alkali-feldspar abundance near 780\,\textdegree C in the \textsc{MELTS} 1.0.2 Bi
   \label{fig:ch4-sections-phase-melts102}
 \end{figure}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{sections_phase_MELTS120_isothermal.pdf}
-  \caption{As Fig.~\ref{fig:ch4-sections-phase-melts102}, for the \textsc{MELTS} 1.2.0 reference compositions and the
-  closed-system \textsc{MELTS} 1.2.0 isothermal emulator (Cr variant).}
-  \label{fig:ch4-sections-phase-melts120}
-\end{figure}
+%\begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=\textwidth]{sections_phase_MELTS120_isothermal.pdf}
+%  \caption{As Fig.~\ref{fig:ch4-sections-phase-melts102}, for the \textsc{MELTS} 1.2.0 reference compositions and the
+%  closed-system \textsc{MELTS} 1.2.0 isothermal emulator (Cr variant).}
+%  \label{fig:ch4-sections-phase-melts120}
+%\end{figure}
 
 \subsection{Liquid lines of descent}\label{ch4-results-lld}
 
@@ -1913,7 +1896,7 @@ emulator alone, including mass balance and temperature, takes \EosEmuLo--\EosEmu
 order--disorder terms; with only the isomorphic terms, the GPU totals are \EosGpuIsoDesktop\,s (desktop) and \EosGpuIsoLaptop\,s (laptop).
 
 
-% Generated by Chapter4/Figures/plot_benchmark_combined.py (laptop: generated/, desktop: source/desktop_performance/)
+% Generated by Chapter4/Figures/plot_benchmark_combined.py (laptop: source/laptop_performance/, desktop: source/desktop_performance/)
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{benchmark_combined_time_machines.pdf}
@@ -1992,7 +1975,7 @@ allows users to interact with different thermodynamic models through a single, c
 \code{Model} keyword argument. Its outputs are \textsc{pandas} DataFrames keyed by phase in the
 \textsc{alphaMELTS} naming convention, and it runs independent calculations in separate child processes so that a failed
 \textsc{MELTS} calculation does not halt a batch \citep{gleeson2025}. The \textsc{MELTS} emulators of \emph{nGibbs} are now also integrated within
-\textsc{PetThermoTools}, accessible with the \code{Model} keyword of a \textsc{MELTS} model preceded by the letter \texttt{n} (e.g.\ \code{"nMELTSv1.0.2"}), and their predicted
+\textsc{PetThermoTools}, accessible with the \code{Model} keyword of a \textsc{MELTS} model preceded by the letter \texttt{n} (e.g., \code{"nMELTSv1.0.2"}), and their predicted
 assemblages are returned in the same structure as an \textsc{alphaMELTS} result. This serves two purposes. First, it makes
 \emph{nGibbs} accessible to users who already work in \textsc{PetThermoTools} and who need not learn a separate interface. Second,
 it makes the emulators straightforward to benchmark, because the same function call can be run with the emulator and with the
@@ -2002,7 +1985,7 @@ emulator with its parent.
 
 By default, the emulator output is passed to the \textsc{PetThermoTools} property calculator, which calls the \textsc{alphaMELTS} 
 supplemental calculator for each predicted phase without performing a minimization, returning material properties for each phase and for the bulk assemblage. 
-For applications where these properties are not required, this step can be bypassed by appending \texttt{NoProp} to the \code{Model} keyword (e.g.\ \code{"nMELTSv1.0.2NoProp"}),
+For applications where these properties are not required, this step can be bypassed by appending \texttt{NoProp} to the \code{Model} keyword (e.g., \code{"nMELTSv1.0.2NoProp"}),
 resulting in significantly faster performance. At this time, \emph{nGibbs} through \textsc{PetThermoTools} is only supported on the CPU. Users interested in running nGibbs on their 
 CUDA-enabled GPU may do so through the \emph{nGibbs} interface directly.
 
@@ -2064,7 +2047,7 @@ reproduces, includes ferric iron, the high-spin to low-spin transition in ferrop
 \citep{stixrude2024}. Those additions make the emulator a candidate forward model for the iron-rich compositions proposed for ULVZs
 and LLVPs \citep{dobson2005,jackson2021,yuan2023}. Some of these candidates, however, such as banded iron formation with up to 85\,wt\% iron
 oxide \citep{dobson2005}, lie far outside the composition range of the current training data and would require targeted
-training data before the emulator can be applied to them.
+training before the emulator can be applied to them.
 
 % ---------------------------------------------------------------------------
 % Whole-mantle profiles with the HeFESTo Earth emulators. Code below is
@@ -2251,5 +2234,4 @@ state of the mantle beneath spreading centers, and spatially resolved models of 
 The \emph{nGibbs} source code is available at \url{https://github.com/benjthyer/nGibbs} and can be installed
 with \code{pip install ngibbs} (\S\ref{ch4-availability}).
 The release used in this chapter (v0.1.0b4) is archived on Zenodo at \url{https://doi.org/10.5281/zenodo.21345830} \citep{thyer2026ngibbs}.
-Subsets (n = 15,000) of the validation datasets are shipped with every PyPI installation of nGibbs. 
-Subsets of the training datasets are available \todo{on zenodo} and the full training datasets are available on request from the author. 
+Subsets (n = 15,000) of the validation and training datasets are shipped with every PyPI installation of nGibbs. 

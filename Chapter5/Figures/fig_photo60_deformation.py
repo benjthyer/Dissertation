@@ -9,7 +9,7 @@ Sketch photos: Figures/source/photo60_sketches/photo60_sketch_event{1_lens,2_sig
 
 Order of events (left to right):
   1. Mafic pegmatitic melt accumulates in lenses in migmatized sediment
-  2. Synmagmatic plastic deformation produces sigmoid geometry
+  2. Synmagmatic viscous deformation produces sigmoid geometry
   3. Post-magmatic brittle failure along annealed fault
 
 Output: Chapter5/Figures/generated/photo60_deformation_schematic.pdf
@@ -156,7 +156,7 @@ def event3(ax):
 
 LABELS = [
     'Mafic pegmatitic melt\naccumulates in lenses in\nmigmatized sediment',
-    'Synmagmatic plastic\ndeformation produces\nsigmoid geometry',
+    'Synmagmatic viscous\ndeformation produces\nsigmoid geometry',
     'Post-magmatic brittle\nfailure along\nannealed fault',
 ]
 

@@ -216,6 +216,7 @@ ax.set_xlim(0, 1)
 make_grid()
 fig.tight_layout()
 fig.savefig(os.path.join(OUTDIR, 'DeltasWinsorGTzoomin.pdf'), dpi=300)
+fig.savefig(os.path.join(OUTDIR, 'DeltasWinsorGTzoomin.png'), dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------

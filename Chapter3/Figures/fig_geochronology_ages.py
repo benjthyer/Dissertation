@@ -3,7 +3,7 @@ Geochronology results plots: individual-aliquot U-Th/He ages (with error
 bars) for the three sample suites reduced in Chapter3/Tables/
 geochronology_compilation_BJT.xlsx -- Durango apatite (a known-age
 standard, used here to show the effect of atmospheric He contamination),
-Kidd Creek VMS pyrite, and Gympie pyrite/arsenopyrite.
+Kidd Creek VMS pyrite/arsenopyrite, and Gympie arsenopyrite.
 
 All ages are the "Age (Ma Atm=1Ra Corr.)" column -- the second age column
 in each *Distilled sheet, atmospheric-He-corrected assuming the tube
@@ -28,6 +28,9 @@ Outputs, all -> generated/:
         Age vs. Sm content, with Sturrock et al. (2024)'s independent
         392 +/- 32 Ma regional apatite cooling-age estimate as a shaded
         horizontal reference band.
+    KiddCreek_Age_vs_eU.pdf
+        Age vs. eU (one panel; replaces KiddCreek_Age_vs_Th_and_He.pdf in
+        the chapter), with the same Sturrock et al. (2024) band.
     Gympie_Age_vs_eU.pdf
         Age vs. eU, split by sample preparation (HCl-leached vs. not --
         identified by 'HCl' in the sample name), with the 235 Ma K/Ar
@@ -90,6 +93,8 @@ def _load_distilled_sheet(sheet_name):
     age_err_col = age_col + 1
     sm_col = col('Sm ppm')
     sm_err_col = sm_col + 1
+    U_col = col('U ppm')
+    U_err_col = U_col + 1
     Th_col = col('Th ppm')
     Th_err_col = Th_col + 1
     As_col = col('As (ppm)')
@@ -120,6 +125,8 @@ def _load_distilled_sheet(sheet_name):
             age_corr_err=num(ws.cell(row=r, column=age_err_col).value),
             Sm=num(ws.cell(row=r, column=sm_col).value),
             Sm_err=num(ws.cell(row=r, column=sm_err_col).value),
+            U=num(ws.cell(row=r, column=U_col).value),
+            U_err=num(ws.cell(row=r, column=U_err_col).value),
             Th=num(ws.cell(row=r, column=Th_col).value),
             Th_err=num(ws.cell(row=r, column=Th_err_col).value),
             As=num_as(ws.cell(row=r, column=As_col).value),
@@ -169,7 +176,7 @@ def plot_kidd_creek():
     rows = [r for r in rows if r['Th'] is not None and r['age_corr'] is not None]
 
     fig, ax = plt.subplots()
-    _errorbar(ax, rows, 'Th', 'Th_err', 'steelblue', 'o', 'Kidd Creek VMS Pyrite')
+    _errorbar(ax, rows, 'Th', 'Th_err', 'steelblue', 'o', 'Kidd Creek VMS Pyrite/Arsenopyrite')
 
     ax.axhspan(392 - 32, 392 + 32, color='black', alpha=0.12, zorder=0)
     ax.axhline(392, color='black', linestyle='--', linewidth=1.5,
@@ -178,7 +185,7 @@ def plot_kidd_creek():
     ax.set_xscale('log')
     ax.set_xlabel('Th (ppm)')
     ax.set_ylabel('Age (Ma, atm. corrected)')
-    ax.set_title('Kidd Creek Pyrite: Age vs. Th Content')
+    ax.set_title('Kidd Creek Pyrite/Arsenopyrite: Age vs. Th Content')
     ax.grid(alpha=0.3)
     ax.legend(fontsize=9)
     fig.tight_layout()
@@ -235,6 +242,48 @@ def plot_kidd_creek_th_he():
     print(f"Kidd Creek Th+He: plotted {len(rows)} aliquots")
 
 
+# eU convention of geochronology_compilation_BJT.xlsx ('eU (ppm) meas.'
+# column = U + 0.24*Th, checked against every KiddCreekDistilled row).
+# The sheet has no eU uncertainty column, so the 2-sigma error is
+# propagated here from the U and Th 2-sigma columns.
+EU_TH_COEFF = 0.24
+
+
+def plot_kidd_creek_eu():
+    """Replaces plot_kidd_creek_th_he() in the chapter (per Ken): one panel,
+    age vs. eU, with the same 12 aliquots, the same Sturrock et al. (2024)
+    reference band labeled directly, and the default 6.4 x 4.8 in figure
+    size used by plot_gympie(), so text prints at the same size as the
+    Gympie age-vs-eU figure when both are placed at 0.7 textwidth."""
+    rows = _load_distilled_sheet('KiddCreekDistilled')
+    rows = [r for r in rows if r['eU'] is not None and r['age_corr'] is not None]
+    for r in rows:
+        r['eU_err'] = (r['U_err'] ** 2 + (EU_TH_COEFF * r['Th_err']) ** 2) ** 0.5
+
+    fig, ax = plt.subplots()
+    _errorbar(ax, rows, 'eU', 'eU_err', 'steelblue', 'o', 'Kidd Creek Pyrite/Arsenopyrite')
+
+    ax.axhspan(392 - 32, 392 + 32, color='black', alpha=0.12, zorder=0)
+    ax.axhline(392, color='black', linestyle='--', linewidth=1.5)
+    trans = ax.get_yaxis_transform()
+    # Left-aligned: the eU-rich (right-hand) aliquots reach down to 465 Ma,
+    # just above the band, and a right-aligned label box would hide them.
+    ax.text(0.02, 392 + 32, '392 $\\pm$ 32 Ma (Sturrock et al., 2024)',
+            transform=trans, ha='left', va='bottom', fontsize=10,
+            bbox=dict(facecolor='white', edgecolor='none', alpha=0.85, pad=1.5))
+
+    ax.set_xlim(left=0)
+    ax.set_xlabel('eU (ppm)')
+    ax.set_ylabel('Age (Ma, atm. corrected)')
+    ax.set_title('Kidd Creek Pyrite/Arsenopyrite: Age vs. eU')
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    outpath = os.path.join(OUTDIR, 'KiddCreek_Age_vs_eU.pdf')
+    fig.savefig(outpath, dpi=300, bbox_inches='tight')
+    plt.close(fig)
+    print(f"Kidd Creek eU: plotted {len(rows)} aliquots")
+
+
 # First 4 aliquots (differently-prepared/earlier batch) and one outlier,
 # excluded per the chapter's own treatment of this dataset.
 GYMPIE_EXCLUDE = {'013023PVGyPy-1', '013023PVGyPy-2', '013023PVGyPy-3', '013023PVGyPy-4',
@@ -266,14 +315,14 @@ def plot_gympie():
     # directly behind it.
     trans = ax.get_yaxis_transform()
     label_box = dict(facecolor='white', edgecolor='none', alpha=0.85, pad=1.5)
-    ax.text(0.02, 235, 'syntectonic quartz veins:\n235 Ma(Cuneen, 1994)',
+    ax.text(0.02, 235, 'syntectonic quartz veins:\n235 Ma (Cuneen, 1994)',
             transform=trans, ha='left', va='center', fontsize=10, color='black')
     ax.text(0.98, 307, 'Ar/Ar, regional plutonism: 307 Ma\n(Little et al., 1995)',
             transform=trans, ha='right', va='center', fontsize=10, color='black')
 
     ax.set_xlabel('eU (ppm)')
     ax.set_ylabel('Age (Ma, atm. corrected)')
-    ax.set_title('Gympie Pyrite/Arsenopyrite: Age vs. eU')
+    ax.set_title('Gympie Arsenopyrite: Age vs. eU')
     ax.grid(alpha=0.3)
     ax.legend(fontsize=9, loc='lower left')
     fig.tight_layout()
@@ -319,9 +368,9 @@ def plot_gympie_supplement():
     else:
         print(f'  WARNING: GYMPIE_OUTLIER not found in GympieDistilled -- can't annotate it')
     """
-    ax.set_xlabel(r'$^4$He (nccSTP/g)')
+    ax.set_xlabel(r'$^4$He (nccSTP/mg)')  # plotted values are the sheet's '4He ncc/mg meas.' column
     ax.set_ylabel('Age (Ma, atm. corrected)')
-    ax.set_title('Gympie Pyrite/Arsenopyrite: Helium Implantation')
+    ax.set_title('Gympie Arsenopyrite: Helium Implantation')
     ax.grid(alpha=0.3)
     ax.legend(fontsize=9)
     fig.tight_layout()
@@ -335,6 +384,7 @@ if __name__ == '__main__':
     plot_durango()
     plot_kidd_creek()
     plot_kidd_creek_th_he()
+    plot_kidd_creek_eu()
     plot_gympie()
     plot_gympie_supplement()
     print(f"Wrote figures to {OUTDIR}")

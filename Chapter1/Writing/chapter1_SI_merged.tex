@@ -21,7 +21,7 @@
 
 \begin{table}[t]
 \centering
-\caption{Silica Glass tubes that were the subject of helium step heat experiments in this work. The ampoule labeled ``Quad'' had evolved 4He quantified by isotope dilution using a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer, whereas ampoules labeled ``MC'' had both evolved 3He and 4He quantified using a Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer. Where 3He was measured, the ampoule was soaked in tank helium with an isotope ratio of \textasciitilde0.15 Ra.}
+\caption{Silica Glass tubes that were the subject of helium step heat experiments in this work. The ampoule labeled ``Quad'' had evolved \textsuperscript{4}He quantified by isotope dilution using a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer, whereas ampoules labeled ``MC'' had both evolved \textsuperscript{3}He and \textsuperscript{4}He quantified using a Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer. Where \textsuperscript{3}He was measured, the ampoule was soaked in tank helium with an isotope ratio of \textasciitilde0.15 Ra.}
 \label{tab:ampoule-dimensions}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{p{1.8cm}p{1.4cm}p{1.8cm}p{1.8cm}p{1.8cm}p{1.2cm}p{1.8cm}p{2.2cm}}
@@ -41,9 +41,9 @@ Heating steps and isotopic measurements for all samples were automated using cus
 
 Helium isotope measurements of evolved gases from step heats of the ampoules equilibrated with 2-20 torr of high purity tank helium (R $\approx$ 0.15 R\textsubscript{a}) were acquired at Caltech on a Thermo Fisher Helix-MC-Plus\textsuperscript{10K} mass spectrometer in peak hopping mode. Helium was purified by exposing evolved gases to a charcoal trap held in liquid nitrogen, a titanium sponge getter, then a SAES NP10 getter before freely expanding into the Helix-MC-Plus\textsuperscript{10K}. 
 
-Helium-4 evolved during the step heat of the silica glass-encapsulated Durango apatite was quantified using isotope dilution with a high purity 3He spike on a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer. Evolved gas from the ampoule in the lamp heating cell was allowed to mix with the 3He spike and the mixture was frozen on charcoal held at 14~K within a cryostat, then helium was selectively released to the mass spectrometer by raising the temperature to 36~K.
+\textsuperscript{4}He evolved during the step heat of the silica glass-encapsulated Durango apatite was quantified using isotope dilution with a high purity \textsuperscript{3}He spike on a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer. Evolved gas from the ampoule in the lamp heating cell was allowed to mix with the \textsuperscript{3}He spike and the mixture was frozen on charcoal held at 14~K within a cryostat, then helium was selectively released to the mass spectrometer by raising the temperature to 36~K.
 
-Standard gasses were routinely measured to monitor drift in the sensitivities of 3He and 4He. Blanks are approximately 5 pccSTP \textsuperscript{4}He, which is very small compared to all interpreted \textsuperscript{4}He measurements. 
+Standard gasses were routinely measured to monitor drift in the sensitivities of \textsuperscript{3}He and \textsuperscript{4}He. Blanks are approximately 5 pccSTP \textsuperscript{4}He, which is very small compared to all interpreted \textsuperscript{4}He measurements. 
 
 \section{Simulated and Measured Effects of Permeation Lag}\label{sec:s-permlag-examples}
 
@@ -190,7 +190,7 @@ To establish a steady state concentration profile, the diffusive timescale must 
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{SteadyStateProfileDeviation.pdf}
-\caption{Ideal diffusive steady state concentration profiles (demarcated by the `+' symbols) are contrasted with the numerically calculated ``effective'' steady state concentration profile, represented by the solid lines. These effective concentration profiles are not strictly in steady state, but they are effectively in equilibrium with a rapidly decreasing internal helium reservoir. These profiles are retrieved by numerically simulating a model ampoule permeating helium for at least one diffusive timescale. At low glass/gas volume ratios, the idealized and true concentration profiles are indistinguishable. Ideal steady state concentration profiles for cylindrical membranes are strongly curved at high glass/gas volume ratios and become linear as the glass/gas volume ratio approaches 0. For closed ampoules where internal pressure is not constant, but instead decreases due to permeation, the internal pressure decreases faster than the glass concentration profile can respond to the new internal helium pressure, so the concentrations are higher (and less curved) than the ideal profile, because of memory of higher internal helium pressures. 4He diffusivities and solubilities are taken from \citet{swets1961}.}
+\caption{Ideal diffusive steady state concentration profiles (demarcated by the `+' symbols) are contrasted with the numerically calculated ``effective'' steady state concentration profile, represented by the solid lines. These effective concentration profiles are not strictly in steady state, but they are effectively in equilibrium with a rapidly decreasing internal helium reservoir. These profiles are retrieved by numerically simulating a model ampoule permeating helium for at least one diffusive timescale. At low glass/gas volume ratios, the idealized and true concentration profiles are indistinguishable. Ideal steady state concentration profiles for cylindrical membranes are strongly curved at high glass/gas volume ratios and become linear as the glass/gas volume ratio approaches 0. For closed ampoules where internal pressure is not constant, but instead decreases due to permeation, the internal pressure decreases faster than the glass concentration profile can respond to the new internal helium pressure, so the concentrations are higher (and less curved) than the ideal profile, because of memory of higher internal helium pressures. \textsuperscript{4}He diffusivities and solubilities are taken from \citet{swets1961}.}
 \label{fig:steady-state-profile-deviation}
 \end{figure}
 
@@ -310,7 +310,7 @@ vanished completely when the true steady state profile was used.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{VRvsRtau.pdf}
-\caption{The accuracy of Eq.~\eqref{eq:decay} and equations derived from it is dependent on a steady state concentration profile in equilibrium with the helium gas concentration inside the ampoule. If the timescale of permeation is comparable to or lower than the timescale of diffusion for the ampoule, then the gas concentration inside the ampoule will change faster than the response of the concentration profile within the glass, and these equations will become inaccurate. In other words, these equations are only accurate when \(\tau_{D}/\tau_{P} \ll 1\). For helium permeation in silica glass ampoules, the ratio of the diffusive and permeation timescales is a strong function of the ratio of glass and gas volume, and a weak function of temperature. \(\tau_{D}/\tau_{P}\) is nearly linear with \(V_{glass}/V_{gas}\) in log-log space, forming subtly-offset parallel arrays at different temperatures. 4He solubilities are taken from \citet{swets1961}.}
+\caption{The accuracy of Eq.~\eqref{eq:decay} and equations derived from it is dependent on a steady state concentration profile in equilibrium with the helium gas concentration inside the ampoule. If the timescale of permeation is comparable to or lower than the timescale of diffusion for the ampoule, then the gas concentration inside the ampoule will change faster than the response of the concentration profile within the glass, and these equations will become inaccurate. In other words, these equations are only accurate when \(\tau_{D}/\tau_{P} \ll 1\). For helium permeation in silica glass ampoules, the ratio of the diffusive and permeation timescales is a strong function of the ratio of glass and gas volume, and a weak function of temperature. \(\tau_{D}/\tau_{P}\) is nearly linear with \(V_{glass}/V_{gas}\) in log-log space, forming subtly-offset parallel arrays at different temperatures. \textsuperscript{4}He solubilities are taken from \citet{swets1961}.}
 \label{fig:diffusive-permeation-timescale-ratio}
 \end{figure}
 
@@ -331,21 +331,21 @@ helium contents of an ampoule.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{NumericalEqn3.3ErrVrVarySettledProfile.pdf}
-\caption{Numerical simulations confirm that Eq.~\eqref{eq:s1-7} is accurate for ampoules with low glass/gas volume ratios. For ampoules with higher glass/gas volume ratios, the relative error is not constant but depends on the duration of the step. The relative error reaches a maximum at a step shorter than the permeation timescale (\(\tau_{P}\)) for ampoules with glass/gas volume ratios higher than 1, then decreases as steps continue and most of the original gas within the ampoule has been permeated. 4He diffusivities, solubilities, and permeabilities are taken from \citet{swets1961}.}
+\caption{Numerical simulations confirm that Eq.~\eqref{eq:s1-7} is accurate for ampoules with low glass/gas volume ratios. For ampoules with higher glass/gas volume ratios, the relative error is not constant but depends on the duration of the step. The relative error reaches a maximum at a step shorter than the permeation timescale (\(\tau_{P}\)) for ampoules with glass/gas volume ratios higher than 1, then decreases as steps continue and most of the original gas within the ampoule has been permeated. \textsuperscript{4}He diffusivities, solubilities, and permeabilities are taken from \citet{swets1961}.}
 \label{fig:numerical-error-vs-step-duration}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{NumericalEqn3.3ErrWavesSettledProfile.pdf}
-\caption{Numerical experiments of this work show that these equations will be accurate to within 1\% for ampoule glass/gas volume ratios less than 2 for temperatures less than 500\textdegree{}C, which corresponds to \(\tau_{D}/\tau_{P} < 0.056\). Experimental ampoules at Caltech have glass/gas volume ratios generally between 1.25 and 1.5, and thus Eq.~\eqref{eq:s1-7} is accurate to within 1\% for ampoules with concentration profiles in steady state. 4He diffusivities, solubilities, and permeabilities are taken from \citet{swets1961}.}
+\caption{Numerical experiments of this work show that these equations will be accurate to within 1\% for ampoule glass/gas volume ratios less than 2 for temperatures less than 500\textdegree{}C, which corresponds to \(\tau_{D}/\tau_{P} < 0.056\). Experimental ampoules at Caltech have glass/gas volume ratios generally between 1.25 and 1.5, and thus Eq.~\eqref{eq:s1-7} is accurate to within 1\% for ampoules with concentration profiles in steady state. \textsuperscript{4}He diffusivities, solubilities, and permeabilities are taken from \citet{swets1961}.}
 \label{fig:numerical-error-accuracy-bounds}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{NumericalEqn3.3ErrConstLandG.pdf}
-\caption{Numerical simulations of two suites of model ampoules with varying glass/gas volume ratios and a constant thickness (\emph{L}) or permeation geometric factor (\emph{G}) show that the only factors that determine the applicability of Eq.~\eqref{eq:s1-7} for helium permeation of closed ampoules are glass/gas volume ratio (primarily) and temperature (secondarily). These two suites have different geometries and permeation rates, yet the deviation of the numerical model from Eq.~\eqref{eq:s1-7} is the same for different ampoules with the same glass/gas volume ratio at the same temperature. This is clear evidence that the ratio of diffusive and permeation timescales is the primary control on the accuracy of Eq.~\eqref{eq:s1-7}. 4He diffusivities, solubilities, and permeabilities are taken from \citet{swets1961}.}
+\caption{Numerical simulations of two suites of model ampoules with varying glass/gas volume ratios and a constant thickness (\emph{L}) or permeation geometric factor (\emph{G}) show that the only factors that determine the applicability of Eq.~\eqref{eq:s1-7} for helium permeation of closed ampoules are glass/gas volume ratio (primarily) and temperature (secondarily). These two suites have different geometries and permeation rates, yet the deviation of the numerical model from Eq.~\eqref{eq:s1-7} is the same for different ampoules with the same glass/gas volume ratio at the same temperature. This is clear evidence that the ratio of diffusive and permeation timescales is the primary control on the accuracy of Eq.~\eqref{eq:s1-7}. \textsuperscript{4}He diffusivities, solubilities, and permeabilities are taken from \citet{swets1961}.}
 \label{fig:numerical-error-volume-ratio-control}
 \end{figure}
 
@@ -710,7 +710,7 @@ because the temperature does not change with time: therefore the helium concentr
 and is assumed to be in equilibrium with the helium inventory of the gas phase. For each timestep, 
 the helium content of the ampoule is updated according to the differential equation \(dn/dt = \Omega - \lambda n\).
 where \(\Omega\) is the helium production rate of the encapsulated titanite, which is evaluated following the forward
-equations of \citet{fechtig1966}, and \(\lambda\) is the permeation rate constant for the ampoule at the given temperature, 
+equations of \citet{fechtigkalbitzer1966}, and \(\lambda\) is the permeation rate constant for the ampoule at the given temperature, 
 which is evaluated as $\lambda = KGRT$ where \emph{G} is the geometric factor of a model ampoule with inner diameter of 0.8 mm and 
 outer diameter of 1.0 mm and \emph{K} is the permeability of helium in fused silica at 300$^{\circ}$C from \citet{swets1961}.
 
@@ -725,7 +725,7 @@ order permeation model developed in this work, the numerical model
 developed above was used. The model predicts the relative helium
 permeation for the three experiments on the
 Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer for
-both 4He and 3He by simulating helium permeation of a model ampoule with
+both \textsuperscript{4}He and \textsuperscript{3}He by simulating helium permeation of a model ampoule with
 the same dimensions and thermal history of the real experiment. For
 ampoules with multiple measurements of the geometric dimensions, the
 smaller set of measurements is used for the numerical model.
@@ -807,7 +807,7 @@ shifting temperatures from 70°C to 25°C: Figs.~\ref{fig:glass-gas-helium-distr
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{Helium_Partitioning.pdf}
-\caption{Helium preferentially partitions into the gas phase over silica glass. Eq.~\eqref{eq:s5-2} is plotted here: \(\frac{C_{He}^{glass}}{C_{He}^{gas}} = S \cdot RT\). It is the ratio of concentrations (in units of atoms/mL) for helium in silica glass over gas at equilibrium using solubility values of 4He from \citet{swets1961}. This partitioning is only a weak function of temperature, so the concentration ratio is between 2.5\% and 2.9\% for temperatures between 0 and 300°C.}
+\caption{Helium preferentially partitions into the gas phase over silica glass. Eq.~\eqref{eq:s5-2} is plotted here: \(\frac{C_{He}^{glass}}{C_{He}^{gas}} = S \cdot RT\). It is the ratio of concentrations (in units of atoms/mL) for helium in silica glass over gas at equilibrium using solubility values of \textsuperscript{4}He from \citet{swets1961}. This partitioning is only a weak function of temperature, so the concentration ratio is between 2.5\% and 2.9\% for temperatures between 0 and 300°C.}
 \label{fig:helium-glass-gas-partitioning}
 \end{figure}
 
@@ -873,7 +873,7 @@ after thermal perturbation.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{PercentHeInGlass.pdf}
-\caption{Most helium trapped within the ampoules of this work resides in the gas phase. Permeation from ampoules with more glass relative to gas will deviate more strongly from the expected permeation at diffusive steady state (Eq.~\eqref{eq:decay}) after thermal perturbation. At diffusive equilibrium, the concentration of helium at the ampoule's inner wall is defined by the equilibrium concentration ratio with the gas phase plotted in Fig.~\ref{fig:helium-glass-gas-partitioning}. The concentration at the outer wall is effectively 0. The concentration profile at any point along a transect through the tube is defined by Eq.~\eqref{eq:4}. Eq.~\eqref{eq:s4-6} integrates this concentration profile along the radius to calculate the total amount of helium within the glass, and this value is divided by the total amount of helium within the gas to show the relative distribution of helium between glass and gas for ampoules as a function of inner and outer radii and temperature. It is solved here using solubilities of 4He from \citet{swets1961} for several tubes with varying glass/gas volume ratios that share the same geometric constant of permeation \emph{G}. Red, black, green, and blue lines correspond to inner radii \emph{a} of 270, 300, 400, and 500 microns and outer radii of 507, 500, 533, and 601 microns respectively. The black line follows the ``standard ampoule'' of this work.}
+\caption{Most helium trapped within the ampoules of this work resides in the gas phase. Permeation from ampoules with more glass relative to gas will deviate more strongly from the expected permeation at diffusive steady state (Eq.~\eqref{eq:decay}) after thermal perturbation. At diffusive equilibrium, the concentration of helium at the ampoule's inner wall is defined by the equilibrium concentration ratio with the gas phase plotted in Fig.~\ref{fig:helium-glass-gas-partitioning}. The concentration at the outer wall is effectively 0. The concentration profile at any point along a transect through the tube is defined by Eq.~\eqref{eq:4}. Eq.~\eqref{eq:s4-6} integrates this concentration profile along the radius to calculate the total amount of helium within the glass, and this value is divided by the total amount of helium within the gas to show the relative distribution of helium between glass and gas for ampoules as a function of inner and outer radii and temperature. It is solved here using solubilities of \textsuperscript{4}He from \citet{swets1961} for several tubes with varying glass/gas volume ratios that share the same geometric constant of permeation \emph{G}. Red, black, green, and blue lines correspond to inner radii \emph{a} of 270, 300, 400, and 500 microns and outer radii of 507, 500, 533, and 601 microns respectively. The black line follows the ``standard ampoule'' of this work.}
 \label{fig:glass-gas-helium-distribution}
 \end{figure}
 
@@ -932,7 +932,7 @@ assumption of Eq.~\eqref{eq:s1-7} is small.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{Thermal_Perturbation_Error.pdf}
-\caption{When changing temperatures, the inner boundary condition and diffusive steady state concentration profile of helium within a silica glass ampoule change, so the amount permeated will be different from the expected permeate amount of Eq.~\eqref{eq:decay} that assumes a diffusive steady state profile has already been established at the new temperature. This difference is calculated here as the difference of helium dissolved within the tube at the starting and final temperature (neglecting the change in helium abundance in the gas phase) and is normalized to the expected permeation amount at the final temperature as a function of time for several temperature jumps, using Eq.~\eqref{eq:s4-6} and solubilities of 4He from \citet{swets1961} for a standard ampoule (with inner and outer radii of \emph{a} = 300 microns and \emph{b} = 500 microns respectively). Generally, larger temperature jumps produce larger relative errors. For a standard ampoule, the error of Eq.~\eqref{eq:decay} will be less than 2\% for any permeation step 3 hours or longer following a 300°C experimental step.}
+\caption{When changing temperatures, the inner boundary condition and diffusive steady state concentration profile of helium within a silica glass ampoule change, so the amount permeated will be different from the expected permeate amount of Eq.~\eqref{eq:decay} that assumes a diffusive steady state profile has already been established at the new temperature. This difference is calculated here as the difference of helium dissolved within the tube at the starting and final temperature (neglecting the change in helium abundance in the gas phase) and is normalized to the expected permeation amount at the final temperature as a function of time for several temperature jumps, using Eq.~\eqref{eq:s4-6} and solubilities of \textsuperscript{4}He from \citet{swets1961} for a standard ampoule (with inner and outer radii of \emph{a} = 300 microns and \emph{b} = 500 microns respectively). Generally, larger temperature jumps produce larger relative errors. For a standard ampoule, the error of Eq.~\eqref{eq:decay} will be less than 2\% for any permeation step 3 hours or longer following a 300°C experimental step.}
 \label{fig:thermal-perturbation-error}
 \end{figure}
 
@@ -1015,7 +1015,7 @@ this study.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{diffusive_EQM_fused_silica.pdf}
-\caption{Timescales as a function of temperature to reestablish a steady state diffusive concentration profile for different glass thicknesses. These curves correspond to the timescales at which the Fourier number equals 1. 4He diffusivities are taken from \citet{swets1961}.}
+\caption{Timescales as a function of temperature to reestablish a steady state diffusive concentration profile for different glass thicknesses. These curves correspond to the timescales at which the Fourier number equals 1. \textsuperscript{4}He diffusivities are taken from \citet{swets1961}.}
 \label{fig:diffusive-profile-reequilibration-time}
 \end{figure}
 
@@ -1024,7 +1024,7 @@ this study.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{FDM_diff_prof_300C_IC.pdf}
-\caption{A numerical simulation of the evolution of 4He concentration profiles in silica glass ampoules from steady state at 300°C to steady state at 100°C. The steady state concentration profile is only subtly different for different temperatures. The diffusive timescale \(\tau = L^{2}/D\) corresponding to a Fourier number of 1 is effectively sufficient to reestablish a steady state concentration profile at the new temperature. The concentration is arbitrary and is normalized to the concentration of helium in the gas phase of the ampoule, which is held constant for this simulation (therefore the ideal steady state of Eq.~\eqref{eq:4} applies regardless of the glass/gas volume ratio). The inner boundary condition is determined as a function of temperature using the values of Eq.~\eqref{eq:s5-2}, plotted in Fig.~\ref{fig:helium-glass-gas-partitioning}. The ampoule simulated here is a standard ampoule with an outer radius of 500 microns and inner radius of 300 microns.}
+\caption{A numerical simulation of the evolution of \textsuperscript{4}He concentration profiles in silica glass ampoules from steady state at 300°C to steady state at 100°C. The steady state concentration profile is only subtly different for different temperatures. The diffusive timescale \(\tau = L^{2}/D\) corresponding to a Fourier number of 1 is effectively sufficient to reestablish a steady state concentration profile at the new temperature. The concentration is arbitrary and is normalized to the concentration of helium in the gas phase of the ampoule, which is held constant for this simulation (therefore the ideal steady state of Eq.~\eqref{eq:4} applies regardless of the glass/gas volume ratio). The inner boundary condition is determined as a function of temperature using the values of Eq.~\eqref{eq:s5-2}, plotted in Fig.~\ref{fig:helium-glass-gas-partitioning}. The ampoule simulated here is a standard ampoule with an outer radius of 500 microns and inner radius of 300 microns.}
 \label{fig:fdm-profile-evolution-300-to-100c}
 \end{figure}
 
@@ -1160,7 +1160,7 @@ n_{t}^{UB} = \frac{m}{\lambda t - 1}
 \end{equation}
 
 % >>> thesis-only content moved verbatim from Chapter1/Writing/chapter1_SI_body.tex, lines 1203-1215
-The upper bound amount of helium-4 within the ampoule normalized to the
+The upper bound amount of \textsuperscript{4}He within the ampoule normalized to the
 measured value in percent at steady state permeation is plotted in
 main text Fig.~\ref{fig:long-step-relative-uncertainty} using Eq.~\eqref{eq:6}
 \(\left( \frac{n_{t}^{UB}}{m} = \frac{1}{\lambda t - 1} \right)\),
@@ -1178,7 +1178,7 @@ beneath 5\%.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{UncertEstLongStep.pdf}
-\caption{For long steps and high temperatures, the abundance of helium within the ampoule will reach a steady state and will be constant as the measurable helium outside the ampoule in the lamp cell increases. As the step gets longer, this amount becomes small relative to the amount of measurable helium, and the measurable helium can be used to approximate the total amount of degassed helium with only minor inaccuracy. Eq.~\eqref{eq:steadystate} is plotted here to show the upper bound relative amount of helium trapped within the ampoule normalized to the measurable amount. The geometric factor for these calculations is 4350 $cm^{-2}$, corresponding to an ampoule with an inner and outer diameter of 0.6 and 1 mm respectively. Permeability values ($K$) are for 4He in silica glass and are taken from \citet{swets1961}.}
+\caption{For long steps and high temperatures, the abundance of helium within the ampoule will reach a steady state and will be constant as the measurable helium outside the ampoule in the lamp cell increases. As the step gets longer, this amount becomes small relative to the amount of measurable helium, and the measurable helium can be used to approximate the total amount of degassed helium with only minor inaccuracy. Eq.~\eqref{eq:steadystate} is plotted here to show the upper bound relative amount of helium trapped within the ampoule normalized to the measurable amount. The geometric factor for these calculations is 4350 $cm^{-2}$, corresponding to an ampoule with an inner and outer diameter of 0.6 and 1 mm respectively. Permeability values ($K$) are for \textsuperscript{4}He in silica glass and are taken from \citet{swets1961}.}
 \label{fig:long-step-relative-uncertainty}
 \end{figure}
 
@@ -1195,7 +1195,7 @@ Permeabilities were calculated for the empty ampoule experiments by solving Eq.~
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{PermeabilityMeasurements.pdf}
-\caption{Helium permeabilities measured in silica glass ampoules at Caltech on a quadrupole mass spectrometer (4He only) and on a Helix-MC-Plus\textsuperscript{10K} (both 3He and 4He) multi-collector mass spectrometer are compared to literature values. Permeabilities of 3He and 4He are very similar, but 3He permeates slightly faster. The final measurement on the Helix-MC-Plus\textsuperscript{10K} mass spectrometer is an outlier and is excluded from the plot, as it is most sensitive to the value of the total yield remaining in the ampoule. These experiments on empty tubes at Caltech show excellent agreement with the literature values with allowance for some scatter. This result shows that existing understanding of helium permeability in glass can be reasonably leveraged for use in helium step heats of silica glass encapsulated geological samples. Literature 4He permeabilities are taken from \citet{swets1961}; whereas 3He permeabilities from the literature are calculated by multiplying the 3He/4He permeability ratios of \citet{jones1953} with the 4He permeabilities of \citet{swets1961}.}
+\caption{Helium permeabilities measured in silica glass ampoules at Caltech on a quadrupole mass spectrometer (\textsuperscript{4}He only) and on a Helix-MC-Plus\textsuperscript{10K} (both \textsuperscript{3}He and \textsuperscript{4}He) multi-collector mass spectrometer are compared to literature values. Permeabilities of \textsuperscript{3}He and \textsuperscript{4}He are very similar, but \textsuperscript{3}He permeates slightly faster. The final measurement on the Helix-MC-Plus\textsuperscript{10K} mass spectrometer is an outlier and is excluded from the plot, as it is most sensitive to the value of the total yield remaining in the ampoule. These experiments on empty tubes at Caltech show excellent agreement with the literature values with allowance for some scatter. This result shows that existing understanding of helium permeability in glass can be reasonably leveraged for use in helium step heats of silica glass encapsulated geological samples. Literature \textsuperscript{4}He permeabilities are taken from \citet{swets1961}; whereas \textsuperscript{3}He permeabilities from the literature are calculated by multiplying the \textsuperscript{3}He/\textsuperscript{4}He permeability ratios of \citet{jones1953} with the \textsuperscript{4}He permeabilities of \citet{swets1961}.}
 \label{fig:permeability-literature-comparison}
 \end{figure}
 
@@ -1203,14 +1203,14 @@ Permeabilities were calculated for the empty ampoule experiments by solving Eq.~
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=8.3cm]{Histograms4He_MC.pdf}
-\caption{Histograms showing the relative residuals of 4He $n_0$ predictions using measured geometry and the helium permeabilities of fused silica glass from \citet{swets1961}. 
+\caption{Histograms showing the relative residuals of \textsuperscript{4}He $n_0$ predictions using measured geometry and the helium permeabilities of fused silica glass from \citet{swets1961}. 
 These predictions were evaluated analytically from main-text Eq.~\eqref{eq:permsol} or numerically with the numerical diffusion 
 model described above. The shaded regions behind the histograms correspond to the 1 and 2 sigma ($\sigma$) standard deviations 
 of the distributions. The measured $n_0$ values of the empty and sulfur-filled ampoules are within 1$\sigma$ of the 
-predicted values for the empty and sulfur-filled tubes. On the other hand, measured and predicted 4He $n_0$ for 
+predicted values for the empty and sulfur-filled tubes. On the other hand, measured and predicted \textsuperscript{4}He $n_0$ for 
 water-filled ampoules are well resolved from a 0 residual beyond 2$\sigma$: they are not predicted by the same framework 
 that explains the other ampoules. Internal reproducibilities (1$\sigma$) of a gas standard repeatedly analyzed during 
-these experiments were better than 1\% for 4He, requiring that most of the scatter in these data be related 
+these experiments were better than 1\% for \textsuperscript{4}He, requiring that most of the scatter in these data be related 
 to factors outside of analytical precision, such as long/inconsistent ramp times during heating or uncertainties 
 or rounding of heating times.}
 \label{fig:he4-error-histogram}
@@ -1219,17 +1219,17 @@ or rounding of heating times.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=8.3cm]{Histograms3He.pdf}
-\caption{Similar to Fig.~\ref{fig:he4-error-histogram}, but with 3He permeabilities taken from \citet{jones1953} and \citet{swets1961}.}
+\caption{Similar to Fig.~\ref{fig:he4-error-histogram}, but with \textsuperscript{3}He permeabilities taken from \citet{jones1953} and \citet{swets1961}.}
 \label{fig:he3-error-histogram}
 \end{figure}
 
 % >>> thesis-only content moved verbatim from Chapter1/Writing/chapter1_SI_body.tex, lines 1234-1242
-Permeation ratios for 3He and 4He measured in the empty tube experiment on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer are plotted in Fig.~\ref{fig:relative-permeability-3he-4he}. These data present significant scatter, but generally agree with the reported results of \citet{jones1953}, except for measurements at room temperature, which cluster tightly at a permeation ratio of 1:1 for the two isotopes. Additionally, fields corresponding to the ratios of apparent permeabilities for the water-filled and sulfur-filled experiments are plotted for the temperature ranges of those experiments. Results for those experiments are plotted as fields because each step integrated permeation behavior over a complex (non-isothermal) cooling history. These experiments also agree with the results of \citet{jones1953} and the empty ampoule experiment. The qualitative result of \citet{jones1953} that silica glass is only slightly more permeable for 3He than 4He is supported by these data, which are in marked contrast to the reported extreme differences in 3He and 4He diffusivity in silica glass of \citet{mcmurtry2019}, who report instantaneous isotopic fractionations up to a factor of 1000.
+Permeation ratios for \textsuperscript{3}He and \textsuperscript{4}He measured in the empty tube experiment on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer are plotted in Fig.~\ref{fig:relative-permeability-3he-4he}. These data present significant scatter, but generally agree with the reported results of \citet{jones1953}, except for measurements at room temperature, which cluster tightly at a permeation ratio of 1:1 for the two isotopes. Additionally, fields corresponding to the ratios of apparent permeabilities for the water-filled and sulfur-filled experiments are plotted for the temperature ranges of those experiments. Results for those experiments are plotted as fields because each step integrated permeation behavior over a complex (non-isothermal) cooling history. These experiments also agree with the results of \citet{jones1953} and the empty ampoule experiment. The qualitative result of \citet{jones1953} that silica glass is only slightly more permeable for \textsuperscript{3}He than \textsuperscript{4}He is supported by these data, which are in marked contrast to the reported extreme differences in \textsuperscript{3}He and \textsuperscript{4}He diffusivity in silica glass of \citet{mcmurtry2019}, who report instantaneous isotopic fractionations up to a factor of 1000.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{Relative_Permeabilities.pdf}
-\caption{Ratios of calculated permeabilities from step heat experiments on silica glass ampoules on the Helix-MC-Plus\textsuperscript{10K} mass spectrometer at Caltech. The last measurement on the empty tube experiment is an outlier and was excluded from the plot. Experiments on encapsulated water and encapsulated sulfur were allowed to cool before isotopic measurements. Because of slow cooling rates, simple corrections could not be applied to these two experiments, which effectively queried permeabilities at a range of temperatures within a single step. Therefore, the ratios of their apparent permeabilities are plotted as a field with 2$\sigma$ standard deviation across the experimental temperature range. These three experiments show general, albeit imprecise, agreement with the results of \citet{jones1953}, except for the measurements at room temperature. \citet{jones1953} was likely able to measure the relative permeabilities of 4He and 3He with much higher precision because his experimental vessel was charged with 3He at a partial pressure of around 0.5 atmospheres, over one billion times higher than the 3He partial pressure within the fused silica ampoule used in this work. Interestingly, three room-temperature measurements of helium permeation of an empty tube at Caltech yielded essentially identical permeability of 3He and 4He.}
+\caption{Ratios of calculated permeabilities from step heat experiments on silica glass ampoules on the Helix-MC-Plus\textsuperscript{10K} mass spectrometer at Caltech. The last measurement on the empty tube experiment is an outlier and was excluded from the plot. Experiments on encapsulated water and encapsulated sulfur were allowed to cool before isotopic measurements. Because of slow cooling rates, simple corrections could not be applied to these two experiments, which effectively queried permeabilities at a range of temperatures within a single step. Therefore, the ratios of their apparent permeabilities are plotted as a field with 2$\sigma$ standard deviation across the experimental temperature range. These three experiments show general, albeit imprecise, agreement with the results of \citet{jones1953}, except for the measurements at room temperature. \citet{jones1953} was likely able to measure the relative permeabilities of \textsuperscript{4}He and \textsuperscript{3}He with much higher precision because his experimental vessel was charged with \textsuperscript{3}He at a partial pressure of around 0.5 atmospheres, over one billion times higher than the \textsuperscript{3}He partial pressure within the fused silica ampoule used in this work. Interestingly, three room-temperature measurements of helium permeation of an empty tube at Caltech yielded essentially identical permeability of \textsuperscript{3}He and \textsuperscript{4}He.}
 \label{fig:relative-permeability-3he-4he}
 \end{figure}
 
@@ -1248,11 +1248,11 @@ For that experiment only, a correction was also applied to the high temperature 
 
 The last high temperature step of the empty ampoule experiment on the Helix-MC-Plus\textsuperscript{10K} 
 multi-collector mass spectrometer had an unusual and non-linear signal evolution at the beginning of the 
-measurement for both 3He and 4He. For this measurement, 4He was recalculated using a linear regression on the 
-last three of six measurement cycles with an R\textsuperscript{2} of 0.985 to regress to the 4He content at time 0. 
+measurement for both \textsuperscript{3}He and \textsuperscript{4}He. For this measurement, \textsuperscript{4}He was recalculated using a linear regression on the 
+last three of six measurement cycles with an R\textsuperscript{2} of 0.985 to regress to the \textsuperscript{4}He content at time 0. 
 Typically, the signal evolution for a measurement like this would have a negative slope because the helium in the mass 
-spectrometer is consumed as it is ionized and measured, but the slope for this measurement was positive. 3He from this 
-measurement was calculated based on the recalculated 4He and an assumed isotope ratio for the measurement of 0.07 Ra. 
+spectrometer is consumed as it is ionized and measured, but the slope for this measurement was positive. \textsuperscript{3}He from this 
+measurement was calculated based on the recalculated \textsuperscript{4}He and an assumed isotope ratio for the measurement of 0.07 Ra. 
 Three more measurements were taken over the next few days to ensure complete degassing of the ampoule. Two of these 
 measurements yielded helium above blank, but were small compared to the final high temperature step. The yields of 
 these steps were all considered in the calculation of the experiment's total yield. This final step does not affect the in-situ 
@@ -1290,7 +1290,7 @@ and the resulting \(\chi^2\)/dof).}
 % >>> thesis-only content moved verbatim from Chapter1/Writing/chapter1_SI_body.tex, lines 1275-1678
 \section{Supplementary Data Tables}\label{supplementary-data-tables}
 
-The following tables present the reduced step-by-step helium permeation data underlying the empty-tube, encapsulated-water, and encapsulated-sulfur calibration experiments summarized in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions} and the permeability/isotope-ratio comparison figures above. \emph{m} is the measured helium abundance of the step; \(n_{0}\) and \(n_{t}\) are the helium contents of the ampoule at the beginning and end of the step (Eq.~\eqref{eq:decay}); \(n_t/n_0\) predicted and measured are the fractional yields expected from the permeability of \citet{swets1961} (and, for 3He, the isotope ratios of \citet{jones1953}) and as measured, respectively.
+The following tables present the reduced step-by-step helium permeation data underlying the empty-tube, encapsulated-water, and encapsulated-sulfur calibration experiments summarized in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions} and the permeability/isotope-ratio comparison figures above. \emph{m} is the measured helium abundance of the step; \(n_{0}\) and \(n_{t}\) are the helium contents of the ampoule at the beginning and end of the step (Eq.~\eqref{eq:decay}); \(n_t/n_0\) predicted and measured are the fractional yields expected from the permeability of \citet{swets1961} (and, for \textsuperscript{3}He, the isotope ratios of \citet{jones1953}) and as measured, respectively.
 
 % [t] (not [H]): an earlier version of this used [H] (float package) to
 % keep this figure from floating past the following table's \tablecaption
@@ -1310,7 +1310,7 @@ The following tables present the reduced step-by-step helium permeation data und
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.3cm]{PredictingPermeation_error_vs_fraction.pdf}
-\caption{Helium measurements (\emph{m}) of a permeating ampoule are related to the initial helium contents of the ampoule (\(n_{0}\)) by Eq.~\eqref{eq:s1-7}, using permeability values taken from \citet{swets1961} and \citet{jones1953} (for 3He only). The \(n_{0}^{P}\) variable is the predicted value of \(n_{0}\), the true value. For the empty ampoules, except for 3 measurements on the Helix-MC-Plus\textsuperscript{10K}, predicted values (\(n_{0}^{P}\)) are calculated using Eq.~\eqref{eq:decay} (with some corrections applied to the quadrupole experiment: see main text for details). For the encapsulated sulfur and water ampoules, as well as 3 measurements of the blank ampoule on the Helix-MC-Plus\textsuperscript{10K}, predicted values (\(n_{0}^{P}\)) were determined by forward modeling diffusion and permeation on ampoules as they were held at high temperature and subsequently allowed to cool (see main text for details). This plot shows that the predicted values are correct to within \textasciitilde10\% for empty and sulfur-filled ampoules regardless of temperature or extent of permeation, whereas \(n_{0}^{P}\) values for water-filled ampoules are systematically high. The final Helix-MC-Plus\textsuperscript{10K} measurement on the empty ampoule yields an outlier \(n_{0}^{P}\) that was \textasciitilde80\% high --- this measurement is not plotted here.}
+\caption{Helium measurements (\emph{m}) of a permeating ampoule are related to the initial helium contents of the ampoule (\(n_{0}\)) by Eq.~\eqref{eq:s1-7}, using permeability values taken from \citet{swets1961} and \citet{jones1953} (for \textsuperscript{3}He only). The \(n_{0}^{P}\) variable is the predicted value of \(n_{0}\), the true value. For the empty ampoules, except for 3 measurements on the Helix-MC-Plus\textsuperscript{10K}, predicted values (\(n_{0}^{P}\)) are calculated using Eq.~\eqref{eq:decay} (with some corrections applied to the quadrupole experiment: see main text for details). For the encapsulated sulfur and water ampoules, as well as 3 measurements of the blank ampoule on the Helix-MC-Plus\textsuperscript{10K}, predicted values (\(n_{0}^{P}\)) were determined by forward modeling diffusion and permeation on ampoules as they were held at high temperature and subsequently allowed to cool (see main text for details). This plot shows that the predicted values are correct to within \textasciitilde10\% for empty and sulfur-filled ampoules regardless of temperature or extent of permeation, whereas \(n_{0}^{P}\) values for water-filled ampoules are systematically high. The final Helix-MC-Plus\textsuperscript{10K} measurement on the empty ampoule yields an outlier \(n_{0}^{P}\) that was \textasciitilde80\% high --- this measurement is not plotted here.}
 \label{fig:predicted-vs-measured-permeation}
 \end{figure}
 \FloatBarrier
@@ -1330,7 +1330,7 @@ The following tables present the reduced step-by-step helium permeation data und
 \tablecaption{Distilled helium permeation data for the empty silica glass ampoule equilibrated with atmosphere, measured by isotope dilution on the Pfeiffer Prisma QMS 200 quadrupole mass spectrometer (``Empty Tube, Pfeiffer Quad'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}). $n_0$ and $n_t$ are the initial and final helium contents of the ampoule for each step (Eq.~\eqref{eq:decay}); $n_t$ ``before cooling'' is only populated for high-temperature experimental steps, for which the room-temperature pump-out/cool-down correction discussed in the main text is applied to obtain the ``after cooling'' value used to calculate permeability. ln($K$) values are the natural log of the permeability coefficient in $\frac{atoms}{s \times cm \times atm}$.}
 \label{tab:s-emptytube-quad}
 \tablefirsthead{\tophline
-Temp & Time & \emph{m} 4He & $n_{0}$ 4He & $n_{t}$ 4He\newline (before cooling) & $n_{t}$ 4He\newline (after cooling) & $n_t/n_0$\newline measured & 10000/\emph{T} & ln(\emph{K})\newline measured \\
+Temp & Time & \emph{m} \textsuperscript{4}He & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He\newline (before cooling) & $n_{t}$ \textsuperscript{4}He\newline (after cooling) & $n_t/n_0$\newline measured & 10000/\emph{T} & ln(\emph{K})\newline measured \\
 (\textdegree{}C) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  & (K$^{-1}$) &  \\
 \middlehline}
 % This table previously had no \tablehead of its own -- \tablehead is a
@@ -1342,7 +1342,7 @@ Temp & Time & \emph{m} 4He & $n_{0}$ 4He & $n_{t}$ 4He\newline (before cooling) 
 % this table's own column headers. This is a real correctness bug fixed
 % here, not just the width/overflow issue the surrounding edits address.
 \tablehead{\tophline
-Temp & Time & \emph{m} 4He & $n_{0}$ 4He & $n_{t}$ 4He\newline (before cooling) & $n_{t}$ 4He\newline (after cooling) & $n_t/n_0$\newline measured & 10000/\emph{T} & ln(\emph{K})\newline measured \\
+Temp & Time & \emph{m} \textsuperscript{4}He & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He\newline (before cooling) & $n_{t}$ \textsuperscript{4}He\newline (after cooling) & $n_t/n_0$\newline measured & 10000/\emph{T} & ln(\emph{K})\newline measured \\
 (\textdegree{}C) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  & (K$^{-1}$) &  \\
 \middlehline}
 \tabletail{\bottomhline}
@@ -1379,14 +1379,14 @@ Temp & Time & \emph{m} 4He & $n_{0}$ 4He & $n_{t}$ 4He\newline (before cooling) 
 
 \begin{small}
 \setlength{\tabcolsep}{2pt}
-\tablecaption{Distilled 3He permeation data for the empty silica glass ampoule equilibrated with high-purity tank helium, measured on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer (``Empty Tube, Helix MC'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}). Rows marked `--' in the predicted and measured $n_t/n_0$ and permeability columns are cooling-only intervals for which no isothermal permeability was calculated (see main text).}
+\tablecaption{Distilled \textsuperscript{3}He permeation data for the empty silica glass ampoule equilibrated with high-purity tank helium, measured on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer (``Empty Tube, Helix MC'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}). Rows marked `--' in the predicted and measured $n_t/n_0$ and permeability columns are cooling-only intervals for which no isothermal permeability was calculated (see main text).}
 \label{tab:s-mc-emptytube-3he}
 \tablefirsthead{\tophline
-Temp & Time & \emph{m} 3He & $\pm2\sigma$ & $n_{0}$ 3He & $n_{t}$ 3He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 3He \emph{K} \newline measured \\
+Temp & Time & \emph{m} \textsuperscript{3}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{3}He & $n_{t}$ \textsuperscript{3}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{3}He \emph{K} \newline measured \\
 (\textdegree{}C) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & (pccSTP) &  &  & ($\frac{atoms}{s\,cm\,atm}$) \\
 \middlehline}
 \tablehead{\tophline
-Temp & Time & \emph{m} 3He & $\pm2\sigma$ & $n_{0}$ 3He & $n_{t}$ 3He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 3He \emph{K} \newline measured \\
+Temp & Time & \emph{m} \textsuperscript{3}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{3}He & $n_{t}$ \textsuperscript{3}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{3}He \emph{K} \newline measured \\
 (\textdegree{}C) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & (pccSTP) &  &  & ($\frac{atoms}{s\,cm\,atm}$) \\
 \middlehline}
 \tabletail{\bottomhline}
@@ -1450,16 +1450,16 @@ High T & 52.2 & 0.00225 &  & 0.002250 & 0 &  &  &  \\
 \begin{small}
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{p{1.1cm}p{1.1cm}p{1.3cm}p{1.5cm}p{1.3cm}p{1.3cm}p{1.3cm}p{1.3cm}p{1.5cm}p{1.0cm}p{1.3cm}}
-\caption{Distilled 4He permeation data for the same empty silica glass ampoule experiment as Table~\ref{tab:s-mc-emptytube-3he}. \emph{K}$_{3}$/\emph{K}$_{4}$ is the ratio of the measured 3He to 4He permeability coefficients for each step; 3He/4He measured (Ra) is the measured 3He/4He ratio of the step, normalized to the atmospheric ratio.}
+\caption{Distilled \textsuperscript{4}He permeation data for the same empty silica glass ampoule experiment as Table~\ref{tab:s-mc-emptytube-3he}. \emph{K}$_{3}$/\emph{K}$_{4}$ is the ratio of the measured \textsuperscript{3}He to \textsuperscript{4}He permeability coefficients for each step; \textsuperscript{3}He/\textsuperscript{4}He measured (Ra) is the measured \textsuperscript{3}He/\textsuperscript{4}He ratio of the step, normalized to the atmospheric ratio.}
 \label{tab:s-mc-emptytube-4he}\\
 \tophline
-Temp & Time & \emph{m} 4He & $\pm2\sigma$ & $n_{0}$ 4He & $n_{t}$ 4He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 4He \emph{K} \newline measured & \emph{K}$_{3}/$\emph{K}$_{4}$ & 3He/4He \newline measured (Ra) \\
+Temp & Time & \emph{m} \textsuperscript{4}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{4}He \emph{K} \newline measured & \emph{K}$_{3}/$\emph{K}$_{4}$ & \textsuperscript{3}He/\textsuperscript{4}He \newline measured (Ra) \\
 (\textdegree{}C) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  &  & ($\frac{atoms}{s\,cm\,atm}$) &  &  \\
 \middlehline
 \endfirsthead
 \multicolumn{11}{l}{\textit{(continued)}} \\
 \tophline
-Temp & Time & \emph{m} 4He & $\pm2\sigma$ & $n_{0}$ 4He & $n_{t}$ 4He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 4He \emph{K} \newline measured & \emph{K}$_{3}/$\emph{K}$_{4}$ & 3He/4He \newline measured (Ra) \\
+Temp & Time & \emph{m} \textsuperscript{4}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{4}He \emph{K} \newline measured & \emph{K}$_{3}/$\emph{K}$_{4}$ & \textsuperscript{3}He/\textsuperscript{4}He \newline measured (Ra) \\
 (\textdegree{}C) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  &  & ($\frac{atoms}{s\,cm\,atm}$) &  &  \\
 \middlehline
 \endhead
@@ -1506,14 +1506,14 @@ High T & 52.2 & 23.12 &  & 23.12 & 0 &  &  &  &  & 0.0700 \\
 
 \begin{small}
 \setlength{\tabcolsep}{2pt}
-\tablecaption{Distilled 3He isothermal permeation data for the silica glass ampoule containing distilled water, equilibrated with high-purity tank helium, measured on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer (``Encapsulated Water, Helix MC'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}). Predicted $n_t/n_0$ values marked `--' correspond to steps for which the ampoule had not yet reached a diffusive steady state concentration profile (see main text).}
+\tablecaption{Distilled \textsuperscript{3}He isothermal permeation data for the silica glass ampoule containing distilled water, equilibrated with high-purity tank helium, measured on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer (``Encapsulated Water, Helix MC'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}). Predicted $n_t/n_0$ values marked `--' correspond to steps for which the ampoule had not yet reached a diffusive steady state concentration profile (see main text).}
 \label{tab:s-h2o-3he}
 \tablefirsthead{\tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 3He & $\pm2\sigma$ & $n_{0}$ 3He & $n_{t}$ 3He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{3}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{3}He & $n_{t}$ \textsuperscript{3}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
 (\textdegree{}C) & (min) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & (pccSTP) &  &  \\
 \middlehline}
 \tablehead{\tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 3He & $\pm2\sigma$ & $n_{0}$ 3He & $n_{t}$ 3He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{3}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{3}He & $n_{t}$ \textsuperscript{3}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
 (\textdegree{}C) & (min) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & (pccSTP) &  &  \\
 \middlehline}
 \tabletail{\bottomhline}
@@ -1553,16 +1553,16 @@ REST &  &  & 0.02089 & 0.00014 & 0.02089 & 0 &  &  \\
 \begin{small}
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{p{1.5cm}p{1.1cm}p{1.1cm}p{1.3cm}p{1.5cm}p{1.3cm}p{1.3cm}p{1.5cm}p{1.5cm}p{1.3cm}}
-\caption{Distilled 4He isothermal permeation data for the same encapsulated-water ampoule experiment as Table~\ref{tab:s-h2o-3he}.}
+\caption{Distilled \textsuperscript{4}He isothermal permeation data for the same encapsulated-water ampoule experiment as Table~\ref{tab:s-h2o-3he}.}
 \label{tab:s-h2o-4he}\\
 \tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 4He & $\pm2\sigma$ & $n_{0}$ 4He & $n_{t}$ 4He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 3He/4He \newline measured (Ra) \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{4}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{3}He/\textsuperscript{4}He \newline measured (Ra) \\
 (\textdegree{}C) & (min) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  &  &  \\
 \middlehline
 \endfirsthead
 \multicolumn{10}{l}{\textit{(continued)}} \\
 \tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 4He & $\pm2\sigma$ & $n_{0}$ 4He & $n_{t}$ 4He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 3He/4He \newline measured (Ra) \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{4}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{3}He/\textsuperscript{4}He \newline measured (Ra) \\
 (\textdegree{}C) & (min) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  &  &  \\
 \middlehline
 \endhead
@@ -1598,14 +1598,14 @@ REST &  &  & 158.98 & 0.26 & 159.0 & 0 &  &  & 0.0945 \\
 
 \begin{small}
 \setlength{\tabcolsep}{2pt}
-\tablecaption{Distilled 3He isothermal permeation data for the silica glass ampoule containing fused sulfur, equilibrated with high-purity tank helium, measured on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer (``Encapsulated Sulfur, Helix MC'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}).}
+\tablecaption{Distilled \textsuperscript{3}He isothermal permeation data for the silica glass ampoule containing fused sulfur, equilibrated with high-purity tank helium, measured on the Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer (``Encapsulated Sulfur, Helix MC'' in the ampoule dimensions table of the main text, Table~\ref{tab:ampoule-dimensions}).}
 \label{tab:s-sulfur-3he}
 \tablefirsthead{\tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 3He & $\pm2\sigma$ & $n_{0}$ 3He & $n_{t}$ 3He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{3}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{3}He & $n_{t}$ \textsuperscript{3}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
 (\textdegree{}C) & (min) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & (pccSTP) &  &  \\
 \middlehline}
 \tablehead{\tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 3He & $\pm2\sigma$ & $n_{0}$ 3He & $n_{t}$ 3He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{3}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{3}He & $n_{t}$ \textsuperscript{3}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured \\
 (\textdegree{}C) & (min) & (min) & (pccSTP) & (pccSTP) & (pccSTP) & (pccSTP) &  &  \\
 \middlehline}
 \tabletail{\bottomhline}
@@ -1648,16 +1648,16 @@ remainder &  &  & 0.3080 & 0.0085 &  &  &  &  \\
 \begin{small}
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{p{1.5cm}p{1.1cm}p{1.1cm}p{1.3cm}p{1.5cm}p{1.3cm}p{1.3cm}p{1.5cm}p{1.5cm}p{1.3cm}}
-\caption{Distilled 4He isothermal permeation data for the same encapsulated-sulfur ampoule experiment as Table~\ref{tab:s-sulfur-3he}.}
+\caption{Distilled \textsuperscript{4}He isothermal permeation data for the same encapsulated-sulfur ampoule experiment as Table~\ref{tab:s-sulfur-3he}.}
 \label{tab:s-sulfur-4he}\\
 \tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 4He & $\pm2\sigma$ & $n_{0}$ 4He & $n_{t}$ 4He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 3He/4He \newline measured (Ra) \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{4}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{3}He/\textsuperscript{4}He \newline measured (Ra) \\
 (\textdegree{}C) & (min) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  &  &  \\
 \middlehline
 \endfirsthead
 \multicolumn{10}{l}{\textit{(continued)}} \\
 \tophline
-Temp & Hot\newline Time & Cold\newline Time & \emph{m} 4He & $\pm2\sigma$ & $n_{0}$ 4He & $n_{t}$ 4He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & 3He/4He \newline measured (Ra) \\
+Temp & Hot\newline Time & Cold\newline Time & \emph{m} \textsuperscript{4}He & $\pm2\sigma$ & $n_{0}$ \textsuperscript{4}He & $n_{t}$ \textsuperscript{4}He & $n_t/n_0$\newline predicted & $n_t/n_0$\newline measured & \textsuperscript{3}He/\textsuperscript{4}He \newline measured (Ra) \\
 (\textdegree{}C) & (min) & (min) & (nccSTP) & (nccSTP) & (nccSTP) & (nccSTP) &  &  &  \\
 \middlehline
 \endhead

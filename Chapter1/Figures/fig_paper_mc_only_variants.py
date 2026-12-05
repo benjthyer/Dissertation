@@ -91,7 +91,7 @@ for i, (table_name, table) in enumerate(predDat.items()):
     axes[i].yaxis.set_major_locator(mpl.ticker.MaxNLocator(nbins=5, integer=True))
 plt.xlabel(r'% Difference in Predicted and Measured $n_0$ $\left(\frac{n_0^P - n_0}{n_0} \times 100\right)$')
 fig.supylabel('Measurement Count', fontsize=LABEL_SIZE * wide_scale)
-fig.suptitle('Predicting 4He $n_0$ with Literature Permeability Values')
+fig.suptitle('Predicting $^4$He $n_0$ with Literature Permeability Values')
 fig.tight_layout()
 fig.savefig(os.path.join(OUTDIR, 'Histograms4He_MC.pdf'), dpi=300, bbox_inches='tight')
 plt.close(fig)
@@ -107,14 +107,14 @@ fig = plt.figure()
 ax1 = fig.add_subplot(111)
 ax2 = ax1.twiny()
 ax1.scatter(MCDat['10000/T'][isreal][:-1], MCDat['4He ln(K)'][isreal][:-1],
-            marker='*', color='blue', label='Measured 4He Permeabilities, MC', zorder=4, alpha=0.7)
+            marker='*', color='blue', label='Measured $^4$He Permeabilities, MC', zorder=4, alpha=0.7)
 ax1.scatter(MCDat['10000/T'][isreal][:-1], MCDat['3He ln(K)'][isreal][:-1],
-            marker='*', color='red', label='Measured 3He Permeabilities, MC', zorder=3, alpha=0.7)
+            marker='*', color='red', label='Measured $^3$He Permeabilities, MC', zorder=3, alpha=0.7)
 swetsK = (0.000304 * 199000000000000000) * np.exp(-(5580 - 680) / (1.987 * (np.flip(xliminp) + 273)))
-ax1.plot(xlim, np.log(swetsK), label='Swets et al., 1961 4He Permeabilities',
+ax1.plot(xlim, np.log(swetsK), label='Swets et al., 1961 $^4$He Permeabilities',
          color='blue', zorder=0, alpha=0.7)
 ax1.plot(xlim, np.log(Jones(np.flip(xliminp) + 273) * swetsK),
-         label='Swets et al., 1961 and Jones, 1953\n3He Permeabilities', color='red', zorder=1, alpha=0.7)
+         label='Swets et al., 1961 and Jones, 1953\n$^3$He Permeabilities', color='red', zorder=1, alpha=0.7)
 ax1.set_xlim(xlim)
 ax2.set_xticks(1e4 / (Ctemps + 273))
 ax2.set_xlim(ax1.get_xlim())

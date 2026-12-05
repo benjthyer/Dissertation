@@ -110,7 +110,7 @@ def main():
     ax1.set_ylabel(r'$\ln(D/a^2)$ (s$^{-1}$)')
     ax1.grid(alpha=0.3)
     ax1.legend(fontsize=10, loc='lower left')
-    ax1.set_title('Irradiated Encapsulated Leadville Pyrite\n3He Apparent Diffusivity Compilation')
+    ax1.set_title('Irradiated Encapsulated Leadville Pyrite\n$^3$He Apparent Diffusivity Compilation')
     fig.tight_layout()
     outpath = os.path.join(OUTDIR, 'Sulfide_compilation_Arr.pdf')
     fig.savefig(outpath, dpi=300, bbox_inches='tight')

@@ -107,7 +107,7 @@ def plot_full(outname, use_asymmetric):
             ax1.plot(Winsor_Data[f"He{n}{l}"]['10^4/T'], Winsor_Data[f"He{n}{l}"]['ln(D/a^2)'],
                       alpha=0.5, color=['orange', 'red'][i], linestyle=':')
             ax1.scatter(Winsor_Data[f"He{n}{l}"]['10^4/T'], Winsor_Data[f"He{n}{l}"]['ln(D/a^2)'],
-                        label=f"Vacuum He{n}: {['Monteiro, 2017', 'Farley et al., 2024'][i]}",
+                        label=f"Vacuum $^{n}$He: {['Monteiro, 2017', 'Farley et al., 2024'][i]}",
                         marker=['s', 'x'][j], color=['orange', 'red'][i], alpha=0.5)
 
     # Hydrothermal points: plotted at half the usual marker size and with no
@@ -117,7 +117,7 @@ def plot_full(outname, use_asymmetric):
         ax1.plot(DiffdatBJT[n]['10000/TK'], DiffdatBJT[n]['ln(d/a^2)'], linestyle='--', color='blue', alpha=0.5)
         ax1.plot(DiffdatBJT[n]['10000/TK'], DiffdatBJT[n]['ln(d/a^2)'],
                  marker=['s', 'x'][j], color='blue', alpha=0.5, linestyle='', markersize=3,
-                 label=f'Water vapor saturated He{n}: This Study')
+                 label=f'Water vapor saturated $^{n}$He: This Study')
 
     handles, labels = ax1.get_legend_handles_labels()
     order = [0, 6, 5, 2, 1, 4, 3]  # Reference line first, then vacuum/hydrothermal pairs
@@ -156,7 +156,7 @@ def plot_zoom(outname, use_asymmetric, fit):
             ax1.plot(Winsor_Data[f"He{n}{l}"]['10^4/T'], Winsor_Data[f"He{n}{l}"]['ln(D/a^2)'],
                       alpha=0.5, color=['orange', 'red'][i], linestyle=':')
             ax1.scatter(Winsor_Data[f"He{n}{l}"]['10^4/T'], Winsor_Data[f"He{n}{l}"]['ln(D/a^2)'],
-                        label=f"Vacuum He{n}: {['Monteiro, 2017', 'Farley et al., 2024'][i]}",
+                        label=f"Vacuum $^{n}$He: {['Monteiro, 2017', 'Farley et al., 2024'][i]}",
                         marker=['s', 'x'][j], color=['orange', 'red'][i], alpha=0.5)
 
     for j, n in enumerate(['4', '3']):
@@ -164,7 +164,7 @@ def plot_zoom(outname, use_asymmetric, fit):
         ax1.plot(DiffdatBJT[n]['10000/TK'], DiffdatBJT[n]['ln(d/a^2)'], linestyle='--', color='blue', alpha=0.5)
         ax1.errorbar(DiffdatBJT[n]['10000/TK'], DiffdatBJT[n]['ln(d/a^2)'],
                     yerr=yerr, markeredgecolor=['pink', 'green'][j], ecolor=['pink', 'green'][j], capsize=5,
-                    marker=['s', 'o'][j], color='blue', alpha=0.5, label=f'Water vapor saturated He{n}: This Study', linestyle='')
+                    marker=['s', 'o'][j], color='blue', alpha=0.5, label=f'Water vapor saturated $^{n}$He: This Study', linestyle='')
 
     handles, labels = ax1.get_legend_handles_labels()
     order = [0, 6, 5, 2, 1, 4, 3]  # Reference line first, then vacuum/hydrothermal pairs

@@ -30,7 +30,7 @@ those same main-text aliquots move to a new, narrow SI table
 (\\ChThreeGeochronMainTraceSITable) rather than being lost.
 
 Output: Chapter3/Writing/chapter3_geochron_tables.tex
-    \\ChThreeGeochronMainTable : Kidd Creek pyrite, Gympie pyrite, Durango
+    \\ChThreeGeochronMainTable : Kidd Creek pyrite/arsenopyrite, Gympie arsenopyrite, Durango
         apatite standard, and Gogebic (MI-43) hematite standard -- the four
         suites referenced directly in the Results text. U, Th, Sm, Zr, eU,
         4He, age; Cu/As/Ag/Sb moved to \\ChThreeGeochronMainTraceSITable.
@@ -297,7 +297,7 @@ TRACE_COLS = [('Sample', '', False), ('Cu', '(ppm)', True), ('As', '(ppm)', True
 MAIN_N, FULL_N, TRACE_N = _ncols(MAIN_COLS), _ncols(FULL_COLS), _ncols(TRACE_COLS)
 
 FOOTNOTE_OLD = (SYM_OLD + r'Excluded: analyzed under the early (old) protocol '
-                r'(\S\ref{ch3-geochron-helium-methods}, \S\ref{ch3-results-gympie-ages}).')
+                r'(\S\sssref{ch3-geochron-helium-methods}, \S\ref{ch3-results-gympie-ages}).')
 FOOTNOTE_OUTLIER = (SYM_OUTLIER + r'Excluded: outlier '
                     r'(\S\ref{ch3-results-gympie-ages}, Fig.~\ref{fig:ch3-gogebic-he-vs-eu}).')
 
@@ -353,15 +353,15 @@ EXPECTED_NAMES = {33: '2211DApA', 36: '2022StDApA', 49: '013023PVGyPy-1',
                   52: '013023PVGyPy-4', 56: '0413PyGy-4', 92: '041323MG16b'}
 
 MAIN_GROUPS = [
-    ('Kidd Creek Pyrite (Archean VMS, $\\sim$2716 Ma host)', KIDD_CREEK_MAIN, {}, DEFAULT_PREC),
-    ('Gympie Pyrite (Permo-Triassic orogenic Au)', GYMPIE, GYMPIE_FLAGS, DEFAULT_PREC),
+    ('Kidd Creek Pyrite/Arsenopyrite (Archean VMS, $\\sim$2716 Ma host)', KIDD_CREEK_MAIN, {}, DEFAULT_PREC),
+    ('Gympie Arsenopyrite (Permo-Triassic orogenic Au)', GYMPIE, GYMPIE_FLAGS, DEFAULT_PREC),
     ('Durango Apatite Standard (accepted age 32.1 Ma; Farley 2000)',
      DURANGO + [DURANGO_AVG], DURANGO_FLAGS, DURANGO_PREC),
     ('Gogebic Iron Range BIF Hematite Standard (MI-43; 571 Ma)', GOGEBIC, GOGEBIC_FLAGS, GOGEBIC_PREC),
 ]
 
 SI_GROUPS = [
-    ('Kidd Creek Pyrite (replicate / mass-only aliquots)', list(range(16, 23))),
+    ('Kidd Creek Pyrite/Arsenopyrite (replicate / mass-only aliquots)', list(range(16, 23))),
     ('Franklin, NJ Pyrite (marble/volcanics, $\\sim$1.3--1.0 Ga)', list(range(24, 29))),
     ("Franklin, NJ Fluorite", list(range(30, 32))),
     ('Rustenburg/Pilanesberg(?) Pyrite', list(range(68, 76))),
@@ -402,7 +402,7 @@ def build_main_table(rows):
     rows_tex = _body_rows(rows, MAIN_GROUPS, MAIN_N, data_row_main)
     caption = (
         r"U-Th/He geochronology results for the four sample suites discussed in the main "
-        r"text: Kidd Creek pyrite, Gympie pyrite, and the Durango apatite and Gogebic (MI-43) "
+        r"text: Kidd Creek pyrite/arsenopyrite, Gympie arsenopyrite, and the Durango apatite and Gogebic (MI-43) "
         r"hematite standards run alongside them, including U, Th, and Sm (the radiogenic-budget "
         r"elements quantified by ICPMS, \S\ref{sec:ch3-experimental-methods-geochronology}) "
         r"plus Zr, also measured as a ratio to spike vanadium; `--' denotes below detection or "
@@ -412,7 +412,7 @@ def build_main_table(rows):
         r"the page width. Ages are the atmospheric-He-corrected `Age (Ma Atm=1Ra Corr.)' value."
         + _measured_age_caption() +
         r" %s marks aliquots analyzed under the early (``old method'') protocol that predated "
-        r"the warm atmosphere-degassing step (\S\ref{ch3-geochron-helium-methods}, "
+        r"the warm atmosphere-degassing step (\S\sssref{ch3-geochron-helium-methods}, "
         r"Fig.~\ref{fig:ch3-durango-age-vs-ra}), and, for the first four Gympie aliquots, also "
         r"the Parr-vessel HCl digestion (\S\ref{ch3-results-gympie-ages}); %s marks outliers "
         r"excluded from interpretation (\S\ref{ch3-results-gympie-ages}; "

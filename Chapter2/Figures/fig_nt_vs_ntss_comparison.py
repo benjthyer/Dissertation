@@ -5,16 +5,17 @@ method's nt (SI Table, tab:ch2-distilled-naive-3he) against the steady-state
 bounding method's ntSS = ntUB (main-text Table, tab:ch2-distilled-3he).
 
 nt is read directly from the master workbook's 'Raw Data and Corrections'
-sheet, not from the derived DistilledNaiveMethod sheet: for every row typed
-'Experimental' (a high-temperature step), nt is the '3He n0 (pccSTP)' value
+sheet, not from the derived DistilledPermeationMethod sheet (formerly
+named 'DistilledNaiveMethod'): for every row typed
+'Experimental Step' (a high-temperature step), nt is the '3He n0 (pccSTP)' value
 -- and its 2 sigma -- of the very next row, i.e. n0 of the permeation step
 measured immediately after that step (n0 is NOT the same quantity as nt;
 nt of step i is n0 of step i+1). This independently reproduces the nt
 column already reported in the SI's permeation-step table (cross-checked
 below), rather than trusting that derived sheet outright.
 
-ntSS is read from the DistilledUncertaintyTreatment sheet's 'ntUB 3He
-(pccSTP)' column, the literal source of the main-text bounding table.
+ntSS is read from the DistilledBoundingMethod sheet's (formerly named
+'DistilledUncertaintyTreatment') 'ntUB 3He (pccSTP)' column, the literal source of the main-text bounding table.
 
 Points are colored by "Permeation Time": the Nominal (Heated) Time
 (minutes) of the permeation step used to read off nt above -- log-scaled
@@ -44,7 +45,7 @@ dominated by measurement noise rather than genuine permeation behavior.
 
 Reads:
   Win0601bHT_data_and_reduction.xlsx, sheets 'Raw Data and Corrections',
-  'DistilledUncertaintyTreatment', and 'DistilledNaiveMethod'
+  'DistilledBoundingMethod', and 'DistilledPermeationMethod'
 
 Outputs:
   generated/Winsor_nt_vs_ntSS.pdf
@@ -74,11 +75,27 @@ DATA_OUTDIR = os.path.join(OUTDIR, 'data')
 os.makedirs(DATA_OUTDIR, exist_ok=True)
 
 # --- nt (permeation-step method) and Permeation Time: raw data sheet, the
-# row right after each high-temperature ('Experimental') step. Column
-# positions match the sheet's row-2 header labels (row 1 is a
-# section-title band, row 3 holds a stray timestamp, real data starts row
-# 4 -- hence skiprows=3 below).
-TEMP_COL, MIN_COL, TYPE_COL, N0_COL, N0_2S_COL = 3, 4, 5, 65, 66
+# row right after each high-temperature ('Experimental Step') step. Columns are
+# located by the sheet's row-2 header labels (row 1 is a section-title
+# band, row 3 holds a stray timestamp, real data starts row 4 -- hence
+# skiprows=3 below), not by fixed position: the workbook's 2026-08-26
+# restructure of this sheet (102 -> 71 columns) moved every one of them.
+_hdr = pd.read_excel(MASTER_XLSX, sheet_name='Raw Data and Corrections',
+                     header=None, nrows=2).iloc[1].tolist()
+
+
+def _col(name):
+    hits = [i for i, h in enumerate(_hdr) if h == name]
+    assert len(hits) == 1, f"expected exactly one {name!r} column in 'Raw Data and Corrections', found {hits}"
+    return hits[0]
+
+
+TEMP_COL = _col('Temperature (C)')
+MIN_COL = _col('Nominal (Heated) Time (Minutes)')
+TYPE_COL = _col('Type')
+N0_COL = _col('3He n0 (pccSTP)')
+N0_2S_COL = N0_COL + 1  # its unlabelled-by-isotope '2σ' neighbour
+assert _hdr[N0_2S_COL] == '2σ', f"column after '3He n0 (pccSTP)' is {_hdr[N0_2S_COL]!r}, not '2σ'"
 ROOM_TEMP_C = 50.0  # separates the two genuine room-temp (~26C) cooldown
                      # rows from ordinary 85-120C permeation-bracket steps
 
@@ -86,7 +103,7 @@ raw = pd.read_excel(MASTER_XLSX, sheet_name='Raw Data and Corrections',
                      header=None, skiprows=3)
 raw.columns = range(raw.shape[1])
 
-exp_idx = raw.index[raw[TYPE_COL] == 'Experimental'].tolist()
+exp_idx = raw.index[raw[TYPE_COL] == 'Experimental Step'].tolist()
 temps, minutes, nt, nt_2s, perm_time, is_degas, is_room_temp_next = ([] for _ in range(7))
 for i in exp_idx:
     nxt = raw.iloc[i + 1]
@@ -111,25 +128,27 @@ perm_time = np.array(perm_time, dtype=float)
 is_degas = np.array(is_degas, dtype=bool)
 is_room_temp_next = np.array(is_room_temp_next, dtype=bool)
 
-# --- ntSS (bounding method): DistilledUncertaintyTreatment sheet, its
-# literal ntUB column -- same row order as the raw-data 'Experimental' steps
+# --- ntSS (bounding method): DistilledBoundingMethod sheet, its
+# literal ntUB column -- same row order as the raw-data 'Experimental Step' steps
 # (verified below), one row per high-temperature step plus a trailing
 # 'Total' row that pd.to_numeric/notna() drops.
-bound = pd.read_excel(MASTER_XLSX, sheet_name='DistilledUncertaintyTreatment', header=0)
+bound = pd.read_excel(MASTER_XLSX, sheet_name='DistilledBoundingMethod', header=0)
 bound = bound[pd.to_numeric(bound.iloc[:, 0], errors='coerce').notna()].reset_index(drop=True)
 ntSS = pd.to_numeric(bound.iloc[:, 5], errors='coerce').to_numpy()
 
 assert len(nt) == len(ntSS), (
-    f"step count mismatch: {len(nt)} 'Experimental' rows in Raw Data and "
-    f"Corrections vs {len(ntSS)} rows in DistilledUncertaintyTreatment")
+    f"step count mismatch: {len(nt)} 'Experimental Step' rows in Raw Data and "
+    f"Corrections vs {len(ntSS)} rows in DistilledBoundingMethod")
 assert np.allclose(temps, pd.to_numeric(bound.iloc[:, 0], errors='coerce').to_numpy(), atol=0.2), \
     "row order mismatch between the two sheets (Temp columns don't line up)"
 
 # Cross-check against the SI's already-published permeation-step 'nt 3He'
-# column (DistilledNaiveMethod sheet, the source of tab:ch2-distilled-naive-3he).
-naive = pd.read_excel(MASTER_XLSX, sheet_name='DistilledNaiveMethod', header=0)
+# column (DistilledPermeationMethod sheet, the source of tab:ch2-distilled-naive-3he).
+# Read by header name, not position: the renamed sheet dropped the old
+# 'Cumulative 3He' column, which shifted 'nt 3He' from index 7 to 6.
+naive = pd.read_excel(MASTER_XLSX, sheet_name='DistilledPermeationMethod', header=0)
 naive = naive[pd.to_numeric(naive.iloc[:, 0], errors='coerce').notna()].reset_index(drop=True)
-nt_si_table = pd.to_numeric(naive.iloc[:, 7], errors='coerce').to_numpy()
+nt_si_table = pd.to_numeric(naive['nt 3He (pccSTP)'], errors='coerce').to_numpy()
 max_rel_diff = np.nanmax(np.abs(nt - nt_si_table) / nt)
 print(f"nt (independently read from raw data) vs. SI table's published nt column: "
       f"max relative difference = {max_rel_diff:.2%} "
@@ -152,6 +171,16 @@ keep = ~low_signal
 print(f"Excluding {(~keep).sum()} low-signal step(s) from the plot "
       f"(retained, flagged, in the CSV): "
       f"{list(zip(temps[~keep].round(1), minutes[~keep].round(0)))}")
+
+# The bounding method leaves ntUB undefined ('--' in the workbook) for steps
+# it cannot bound (currently the first two, 170C/300min and 180C/463min);
+# those have no ntSS to compare against, so they are also left off the plot
+# (they stay in the CSV, with ntSS = NaN).
+no_ntSS = ~np.isfinite(ntSS)
+if no_ntSS.any():
+    print(f"Excluding {no_ntSS.sum()} step(s) with no bounding-method ntSS from the plot: "
+          f"{list(zip(temps[no_ntSS].round(1), minutes[no_ntSS].round(0)))}")
+keep &= ~no_ntSS
 
 ntSS_p, nt_p, nt_2s_p, perm_time_p, is_degas_p = (
     a[keep] for a in (ntSS, nt, nt_2s, perm_time, is_degas))

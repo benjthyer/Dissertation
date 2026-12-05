@@ -1,7 +1,7 @@
 """
 Goethite tube cooling-rate fit: dT/dt vs. T, discrete values calculated from
 the Watlow temperature record cooling curves for the Winsor Goethite
-experiment (Cooling_Rate sheet of the master workbook) vs. the quadratic
+experiment ('Cooling Rate' sheet of the master workbook) vs. the quadratic
 dT/dt(T) curve used by goethite_cooling() in diffusion_utils.py (that
 quadratic was originally fit to these same points in Microsoft Excel; it is
 not re-fit here, only evaluated against the data for comparison and R^2).
@@ -23,7 +23,7 @@ MASTER_XLSX = os.path.join(FIG_DIR, '..', 'Tables', 'Win0601bHT_data_and_reducti
 OUTDIR = os.path.join(FIG_DIR, 'generated')
 os.makedirs(OUTDIR, exist_ok=True)
 
-data = pd.read_excel(MASTER_XLSX, sheet_name='Cooling_Rate').dropna(subset=['T'])
+data = pd.read_excel(MASTER_XLSX, sheet_name='Cooling Rate').dropna(subset=['T'])
 T_data = data['T'].to_numpy(dtype=float)
 dTdt_data = data['dTdt'].to_numpy(dtype=float)
 

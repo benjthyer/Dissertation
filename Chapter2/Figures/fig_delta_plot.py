@@ -109,7 +109,7 @@ def make_plot(outname, use_asymmetric):
                                  alpha=0.8, zorder=2)
             handles.append(Line2D([], [], color=VAC_COLORS[l], linestyle=VAC_STYLES[n],
                                   linewidth=2.2, alpha=0.8,
-                                  label=f"Vacuum He{n}: {VAC_LABELS[l]}"))
+                                  label=f"Vacuum $^{n}$He: {VAC_LABELS[l]}"))
     for n in ['4', '3']:
         refs = np.asarray(np.log(D_a2reg(DiffdatBJT[n]['Temp (C)'] + 273)))
         Deltas = DiffdatBJT[n]['ln(d/a^2)'].to_numpy() - refs
@@ -126,7 +126,7 @@ def make_plot(outname, use_asymmetric):
         ax.hlines(hd, hs, he, color=HT_COLORS[n], linewidth=1.5, zorder=4)
         draw_step_connectors(ax, hs, he, hd, color=HT_COLORS[n], zorder=4)
         handles.append(Patch(facecolor=HT_COLORS[n], edgecolor=HT_COLORS[n], alpha=0.45,
-                             label=f'Water vapor saturated He{n}: This Study'))
+                             label=f'Water vapor saturated $^{n}$He: This Study'))
 
     # Stage 2 reference domain, for context (not currently plotted)
     Dt_a2refs = np.linspace(0, 1, 1000)
@@ -134,7 +134,7 @@ def make_plot(outname, use_asymmetric):
 
     ax.set_title('Delta Plot Winsor Goethite, Stage 1 Reference')
     ax.set_ylabel(r'$\Delta$ $\left(ln\left(\frac{D}{a^2}\right)_{measured} - ln\left(\frac{D}{a^2}\right)_{reference}\right)$')
-    ax.set_xlabel(r'$\Sigma F^3He$ Cumulative Helium Fractional Yield')
+    ax.set_xlabel(r'$\Sigma F_{^3\mathrm{He}}$ Cumulative Helium Fractional Yield')
     ax.set_xlim((0, 0.2))
     make_grid()
     # Smaller legend tucked against the right edge in the empty band between

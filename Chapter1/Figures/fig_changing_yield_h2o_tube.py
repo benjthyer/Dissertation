@@ -32,7 +32,7 @@ fig, ax = plt.subplots()
 ax.scatter(
     WaterData['cumulative hot time (s)'][identicals] / 3600,
     1 - WaterData['4He measured'][identicals],
-    label='4He Measurements, Encapsulated Water, MC',
+    label='$^4$He Measurements, Encapsulated Water, MC',
 )
 ax.plot(
     [
@@ -49,7 +49,7 @@ ax.legend(loc='center left', fontsize=11)
 ax.set_xlabel('Cumulative Hours at 100°C')
 ax.set_ylabel(r'Fractional Yield $\left(\frac{m}{n_0}\right)$')
 ax.set_title(
-    'Identical Steps Show Decreasing Helium-4\nPermeability in Encapsulated Water Experiment'
+    'Identical Steps Show Decreasing $^4$He\nPermeability in Encapsulated Water Experiment'
 )
 fig.tight_layout()
 fig.savefig(os.path.join(OUTDIR, 'ChangingYieldH2Otube.pdf'), dpi=300)

@@ -602,7 +602,8 @@ def load_diffusivities_HTWin0601b_bounds(xlsx_path):
 
 def load_diffusivities_HTWin0601b_naive(xlsx_path, exclude_steps=(11, 12)):
     """Read the 3He step-heat diffusivity reduction for HT-Win-06-01b from
-    the master workbook's 'diffusivitiesHTWin0601bNaive' sheet: D/a^2 (and
+    the master workbook's 'Perm Method 3He Diffusivities' sheet (formerly
+    named 'diffusivitiesHTWin0601bNaive'): D/a^2 (and
     its own directly-propagated 2-sigma uncertainty) computed from the
     na\"ive/informed bracketing (permeation-step) method's n_t/n_0 values,
     as opposed to the UB/LB/M "treatment as uncertainty" bounds read by
@@ -633,7 +634,7 @@ def load_diffusivities_HTWin0601b_naive(xlsx_path, exclude_steps=(11, 12)):
     fit_reference_line() and the existing Arrhenius-plot helpers. 'He
     Corrected' here is the na\"ive/informed-bracketing-derived n_t, not the
     raw measured value used by the bounding-method sheets."""
-    sheet = pd.read_excel(xlsx_path, sheet_name='diffusivitiesHTWin0601bNaive', header=None)
+    sheet = pd.read_excel(xlsx_path, sheet_name='Perm Method 3He Diffusivities', header=None)
     data = sheet.iloc[3: 3 + 34]
 
     step = data[0].astype(float).to_numpy()

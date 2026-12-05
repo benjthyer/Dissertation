@@ -16,7 +16,7 @@ counterpart (see load_diffusivities_HTWin0601b_naive).
 Reads:
   generated/data/He3_HDMwinsor_diffusion.csv, generated/data/He3_KAFwinsor_diffusion.csv
       (vacuum reductions, written by fig_winsor_goethite_analysis.py)
-  Win0601bHT_data_and_reduction.xlsx, sheet 'diffusivitiesHTWin0601bNaive'
+  Win0601bHT_data_and_reduction.xlsx, sheet 'Perm Method 3He Diffusivities'
       (via load_diffusivities_HTWin0601b_naive)
   Figures/generated/data/stage1_regression_cache.json, 'naive' key
       (written by prepare_regression_cache.py -- run that first if this
@@ -74,14 +74,14 @@ for i, l in enumerate(['HDM', 'KAF']):
     sub = Winsor_Data[f'He3{l}']
     ax1.plot(sub['10^4/T'], sub['ln(D/a^2)'], alpha=0.5, color=['orange', 'red'][i], linestyle=':')
     ax1.scatter(sub['10^4/T'], sub['ln(D/a^2)'],
-                label=f"Vacuum He3: {['Monteiro, 2017', 'Farley et al., 2024'][i]}",
+                label=f"Vacuum $^3$He: {['Monteiro, 2017', 'Farley et al., 2024'][i]}",
                 marker='x', color=['orange', 'red'][i], alpha=0.5)
 
 ax1.plot(naive['10000/TK'], naive['ln(d/a^2)'], linestyle='--', color='blue', alpha=0.5)
 ax1.errorbar(naive['10000/TK'], naive['ln(d/a^2)'], yerr=naive['ln(d/a^2) 2 sigma'],
              markeredgecolor='green', ecolor='green', capsize=5,
              marker='o', color='blue', alpha=0.5,
-             label='Hydrothermal He3: Permeation-Step Method', linestyle='')
+             label='Hydrothermal $^3$He: Permeation-Step Method', linestyle='')
 
 ax1.set_xlim(xlim)
 ax1.set_ylim([-32, -17])

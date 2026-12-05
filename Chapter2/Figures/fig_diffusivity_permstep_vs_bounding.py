@@ -25,7 +25,7 @@ Steps excluded from the plot:
 
 Reads:
   Win0601bHT_data_and_reduction.xlsx, sheets 'diffusivitiesHTWin0601b{M,UB,LB}'
-      and 'diffusivitiesHTWin0601bNaive'
+      and 'Perm Method 3He Diffusivities'
 
 Outputs:
   generated/Winsor_diffusivity_permstep_vs_bounding.pdf

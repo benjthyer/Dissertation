@@ -41,17 +41,17 @@ ax2 = ax1.twiny()
 ax1.scatter(
     TubeDat['10000/T(K)'][3:], TubeDat['ln(K)'][3:],
     marker='o', color='blue',
-    label='Measured 4He Permeabilities, Quad', zorder=2, alpha=0.7,
+    label='Measured $^4$He Permeabilities, Quad', zorder=2, alpha=0.7,
 )
 ax1.scatter(
     MCDat['10000/T'][isreal][:-1], MCDat['4He ln(K)'][isreal][:-1],
     marker='*', color='blue',
-    label='Measured 4He Permeabilities, MC', zorder=4, alpha=0.7,
+    label='Measured $^4$He Permeabilities, MC', zorder=4, alpha=0.7,
 )
 ax1.scatter(
     MCDat['10000/T'][isreal][:-1], MCDat['3He ln(K)'][isreal][:-1],
     marker='*', color='red',
-    label='Measured 3He Permeabilities, MC', zorder=3, alpha=0.7,
+    label='Measured $^3$He Permeabilities, MC', zorder=3, alpha=0.7,
 )
 ax1.plot(
     xlim,
@@ -59,7 +59,7 @@ ax1.plot(
         (0.000304 * 199000000000000000)
         * np.exp(-(5580 - 680) / (1.987 * (np.flip(xliminp) + 273)))
     ),
-    label='Swets et al., 1961 4He Permeabilities',
+    label='Swets et al., 1961 $^4$He Permeabilities',
     color='blue', zorder=0, alpha=0.7,
 )
 ax1.plot(
@@ -69,7 +69,7 @@ ax1.plot(
         * (0.000304 * 199000000000000000)
         * np.exp(-(5580 - 680) / (1.987 * (np.flip(xliminp) + 273)))
     ),
-    label='Swets et al., 1961 and Jones, 1953\n3He Permeabilities',
+    label='Swets et al., 1961 and Jones, 1953\n$^3$He Permeabilities',
     color='red', zorder=1, alpha=0.7,
 )
 

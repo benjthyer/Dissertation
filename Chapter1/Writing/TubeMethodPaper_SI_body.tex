@@ -11,7 +11,7 @@
 
 \begin{table}[t]
 \centering
-\caption{Silica Glass tubes that were the subject of helium step heat experiments in this work. The ampoule labeled ``Quad'' had evolved 4He quantified by isotope dilution using a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer, whereas ampoules labeled ``MC'' had both evolved 3He and 4He quantified using a Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer. Where 3He was measured, the ampoule was soaked in tank helium with an isotope ratio of \textasciitilde0.15 Ra.}
+\caption{Silica Glass tubes that were the subject of helium step heat experiments in this work. The ampoule labeled ``Quad'' had evolved \textsuperscript{4}He quantified by isotope dilution using a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer, whereas ampoules labeled ``MC'' had both evolved \textsuperscript{3}He and \textsuperscript{4}He quantified using a Helix-MC-Plus\textsuperscript{10K} multi-collector mass spectrometer. Where \textsuperscript{3}He was measured, the ampoule was soaked in tank helium with an isotope ratio of \textasciitilde0.15 Ra.}
 \label{tab:ampoule-dimensions}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{p{1.8cm}p{1.4cm}p{1.8cm}p{1.8cm}p{1.8cm}p{1.2cm}p{1.8cm}p{2.2cm}}
@@ -31,9 +31,9 @@ Heating steps and isotopic measurements for all samples were automated using cus
 
 Helium isotope measurements of evolved gases from step heats of the ampoules equilibrated with 2-20 torr of high purity tank helium (R $\approx$ 0.15 R\textsubscript{a}) were acquired at Caltech on a Thermo Fisher Helix-MC-Plus\textsuperscript{10K} mass spectrometer in peak hopping mode. Helium was purified by exposing evolved gases to a charcoal trap held in liquid nitrogen, a titanium sponge getter, then a SAES NP10 getter before freely expanding into the Helix-MC-Plus\textsuperscript{10K}. 
 
-Helium-4 evolved during the step heat of the silica glass-encapsulated Durango apatite was quantified using isotope dilution with a high purity 3He spike on a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer. Evolved gas from the ampoule in the lamp heating cell was allowed to mix with the 3He spike and the mixture was frozen on charcoal held at 14~K within a cryostat, then helium was selectively released to the mass spectrometer by raising the temperature to 36~K.
+\textsuperscript{4}He evolved during the step heat of the silica glass-encapsulated Durango apatite was quantified using isotope dilution with a high purity \textsuperscript{3}He spike on a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer. Evolved gas from the ampoule in the lamp heating cell was allowed to mix with the \textsuperscript{3}He spike and the mixture was frozen on charcoal held at 14~K within a cryostat, then helium was selectively released to the mass spectrometer by raising the temperature to 36~K.
 
-Standard gasses were routinely measured to monitor drift in the sensitivities of 3He and 4He. Blanks are approximately 5 pccSTP \textsuperscript{4}He, which is very small compared to all interpreted \textsuperscript{4}He measurements. 
+Standard gasses were routinely measured to monitor drift in the sensitivities of \textsuperscript{3}He and \textsuperscript{4}He. Blanks are approximately 5 pccSTP \textsuperscript{4}He, which is very small compared to all interpreted \textsuperscript{4}He measurements. 
 
 \section{Relating the Rate Constant to Glass Permeability and Ampoule Geometry}\label{sec:s-lambda-K}
 
@@ -187,7 +187,7 @@ because the temperature does not change with time: therefore the helium concentr
 and is assumed to be in equilibrium with the helium inventory of the gas phase. For each timestep, 
 the helium content of the ampoule is updated according to the differential equation \(dn/dt = \Omega - \lambda n\).
 where \(\Omega\) is the helium production rate of the encapsulated titanite, which is evaluated following the forward
-equations of \citet{fechtig1966}, and \(\lambda\) is the permeation rate constant for the ampoule at the given temperature, 
+equations of \citet{fechtigkalbitzer1966}, and \(\lambda\) is the permeation rate constant for the ampoule at the given temperature, 
 which is evaluated as $\lambda = KGRT$ where \emph{G} is the geometric factor of a model ampoule with inner diameter of 0.8 mm and 
 outer diameter of 1.0 mm and \emph{K} is the permeability of helium in fused silica at 300$^{\circ}$C from \citet{swets1961}.
 
@@ -312,14 +312,14 @@ Predicted and measured fractional yields for all permeation steps in ampoules be
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=8.3cm]{Histograms4He_MC.pdf}
-\caption{Histograms showing the relative residuals of 4He $n_0$ predictions using measured geometry and the helium permeabilities of fused silica glass from \citet{swets1961}. 
+\caption{Histograms showing the relative residuals of \textsuperscript{4}He $n_0$ predictions using measured geometry and the helium permeabilities of fused silica glass from \citet{swets1961}. 
 These predictions were evaluated analytically from main-text Eq.~\eqref{eq:permsol} or numerically with the numerical diffusion 
 model described above. The shaded regions behind the histograms correspond to the 1 and 2 sigma ($\sigma$) standard deviations 
 of the distributions. The measured $n_0$ values of the empty and sulfur-filled ampoules are within 1$\sigma$ of the 
-predicted values for the empty and sulfur-filled tubes. On the other hand, measured and predicted 4He $n_0$ for 
+predicted values for the empty and sulfur-filled tubes. On the other hand, measured and predicted \textsuperscript{4}He $n_0$ for 
 water-filled ampoules are well resolved from a 0 residual beyond 2$\sigma$: they are not predicted by the same framework 
 that explains the other ampoules. Internal reproducibilities (1$\sigma$) of a gas standard repeatedly analyzed during 
-these experiments were better than 1\% for 4He, requiring that most of the scatter in these data be related 
+these experiments were better than 1\% for \textsuperscript{4}He, requiring that most of the scatter in these data be related 
 to factors outside of analytical precision, such as long/inconsistent ramp times during heating or uncertainties 
 or rounding of heating times.}
 \label{fig:he4-error-histogram}
@@ -328,7 +328,7 @@ or rounding of heating times.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=8.3cm]{Histograms3He.pdf}
-\caption{Similar to Fig.~\ref{fig:he4-error-histogram}, but with 3He permeabilities taken from \citet{jones1953} and \citet{swets1961}.}
+\caption{Similar to Fig.~\ref{fig:he4-error-histogram}, but with \textsuperscript{3}He permeabilities taken from \citet{jones1953} and \citet{swets1961}.}
 \label{fig:he3-error-histogram}
 \end{figure}
 
@@ -338,11 +338,11 @@ or rounding of heating times.}
 
 The last high temperature step of the empty ampoule experiment on the Helix-MC-Plus\textsuperscript{10K} 
 multi-collector mass spectrometer had an unusual and non-linear signal evolution at the beginning of the 
-measurement for both 3He and 4He. For this measurement, 4He was recalculated using a linear regression on the 
-last three of six measurement cycles with an R\textsuperscript{2} of 0.985 to regress to the 4He content at time 0. 
+measurement for both \textsuperscript{3}He and \textsuperscript{4}He. For this measurement, \textsuperscript{4}He was recalculated using a linear regression on the 
+last three of six measurement cycles with an R\textsuperscript{2} of 0.985 to regress to the \textsuperscript{4}He content at time 0. 
 Typically, the signal evolution for a measurement like this would have a negative slope because the helium in the mass 
-spectrometer is consumed as it is ionized and measured, but the slope for this measurement was positive. 3He from this 
-measurement was calculated based on the recalculated 4He and an assumed isotope ratio for the measurement of 0.07 Ra. 
+spectrometer is consumed as it is ionized and measured, but the slope for this measurement was positive. \textsuperscript{3}He from this 
+measurement was calculated based on the recalculated \textsuperscript{4}He and an assumed isotope ratio for the measurement of 0.07 Ra. 
 Three more measurements were taken over the next few days to ensure complete degassing of the ampoule. Two of these 
 measurements yielded helium above blank, but were small compared to the final high temperature step. The yields of 
 these steps were all considered in the calculation of the experiment's total yield. This final step does not affect the in-situ 

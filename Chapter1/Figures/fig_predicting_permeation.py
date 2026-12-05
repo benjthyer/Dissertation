@@ -53,7 +53,7 @@ for i, (table_name, table) in enumerate(predDat.items()):
             table[f'{He}He P nt/n0'], table[f'{He}He M nt/n0'],
             c=table['T'], cmap='viridis', vmin=vmin, vmax=vmax,
             marker=marker, edgecolors='black', linewidths=1, s=100,
-            label=f'{He}He, {labels[i]}')
+            label=f'$^{He}$He, {labels[i]}')
 cbar = plt.colorbar(sc, ax=ax)
 cbar.set_label('T (°C)')
 ax.set_xlim([0, 1])
@@ -93,7 +93,7 @@ for i, (table_name, table) in enumerate(predDat.items()):
             [0], [0], marker=m, color='none',
             markerfacecolor=cmap(norm((vmin + vmax) / 2)),
             markeredgecolor='black',
-            markersize=7, label=f'{He}He, {labels[i]}'))
+            markersize=7, label=f'$^{He}$He, {labels[i]}'))
 
 cbar = plt.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap='viridis'), ax=ax)
 cbar.set_ticks([25, 50, 75, 100, 125, 150, 200, 250, 300])
@@ -136,7 +136,7 @@ for i, (table_name, table) in enumerate(predDat.items()):
     axes[i].yaxis.set_major_locator(mpl.ticker.MaxNLocator(nbins=5, integer=True))
 plt.xlabel(r'% Difference in Predicted and Measured $n_0$ $\left(\frac{n_0^P - n_0}{n_0} \times 100\right)$')
 fig.supylabel('Measurement Count', fontsize=LABEL_SIZE * wide_scale)
-fig.suptitle('Predicting 4He $n_0$ with Literature Permeability Values')
+fig.suptitle('Predicting $^4$He $n_0$ with Literature Permeability Values')
 fig.tight_layout()
 fig.savefig(os.path.join(OUTDIR, 'Histograms4He.pdf'), dpi=300, bbox_inches='tight')
 plt.close(fig)
@@ -167,7 +167,7 @@ for i, (table_name, table) in enumerate(predDat.items()):
     k += 1
 plt.xlabel(r'% Difference in Predicted and Measured $n_0$ $\left(\frac{n_0^P - n_0}{n_0} \times 100\right)$')
 fig.supylabel('Measurement Count', fontsize=LABEL_SIZE * wide_scale)
-fig.suptitle('Predicting 3He $n_0$ with Literature Permeability Values')
+fig.suptitle('Predicting $^3$He $n_0$ with Literature Permeability Values')
 fig.tight_layout()
 fig.savefig(os.path.join(OUTDIR, 'Histograms3He.pdf'), dpi=300, bbox_inches='tight')
 plt.close(fig)

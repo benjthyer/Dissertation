@@ -10,96 +10,61 @@
 %  (dissertation_preamble.tex), same as Chapters 1 and 2.
 % =============================================================
 
+\todo{
+Shorten caption and report helium concentration (ncc/mg)
+
+Table 3.6 is `tab:ch3-main-geochron`, written by `build_main_table()` in `Figures/write_chapter3_geochron_tables.py`. Its caption is ~230 words.
+
+Replace the caption string with:
+```
+U-Th/He results for Kidd Creek pyrite/arsenopyrite, Gympie arsenopyrite, and the reference Durango apatite and
+Gogebic hematite analyzed with them. Uncertainties are 2$\sigma$. Ages are corrected for
+atmospheric helium assuming and isotope ratio of 1~Ra (\S\ref{ch3-geochron-helium-methods}). `--': below detection or
+not measured. Cu, As, Ag and Sb are in Table~\ref{tab:ch3-main-geochron-trace}; other localities in
+Table~\ref{tab:ch3-si-geochron}.
+```
+The footnotes already define * and †. Drop `ROUNDING_CAPTION`.
+
+**Helium per mg.** Report atmosphere-corrected ⁴He per milligram, computed from column 17 ('1Ra atm-corrected 4He (ncc)') divided by mass (column 1), in ncc/mg. Code: add `he4corr=17` to `COLS`; in `data_row_main` and `data_row_full` replace `fmt(g(row,'he4'), …)` with the per-milligram value; change `('$^4$He', '(ncc)')` to `('$^4$He', '(ncc/mg)')` in `MAIN_COLS` and `FULL_COLS`; regenerate. Use the weighed mass, as for eU.
+}
+
 \section{Introduction}\label{sec:ch3-introduction}
 
-Sulfide minerals are nearly ubiquitous in the formation histories of economic ore deposits, 
-and indeed are themselves the primary repositories for many base and precious
-metals in the crust. The question of when and how they formed is
-central to understanding ore-forming processes, crustal fluid
-circulation, and the tectonic contexts in which economic deposits
-develop. Despite decades of study, the timing of sulfide mineralization
-remains contested or poorly resolved across a wide range of deposit
-types, from shallow epithermal systems to deep, high temperature
-magmatic deposits in mafic intrusions. This uncertainty reflects both
-the genuine complexity of ore-forming systems (which are frequently
-multistage, hydrothermal, and overprinted) and the limitations of the
-geochronological tools available for dating sulfide phases directly.
+Sulfide minerals host many of the crust's base and precious metals, and the timing of their
+formation is central to understanding ore-forming processes. Yet the age of sulfide mineralization
+remains poorly resolved in many diverse orebodies, from epithermal systems to magmatic sulfide deposits in
+mafic intrusions, because ore-forming processes are often multistage and overprinted and because few
+methods date sulfides directly.
 
 \subsection{An Alternative and Complement to Re-Os Dates in Sulfide
 Geochronology}
 
-The rhenium-osmium isotope system is the most widely applied method for
-direct radiometric dating of sulfide minerals, exploiting the relatively
-high Re concentrations that pyrite, molybdenite, arsenopyrite, and
-pyrrhotite can accommodate. Re-Os geochronology has produced
-geologically meaningful ages across a wide range of sulfide-bearing
-deposit types, and remains indispensable for directly dating ore-forming
-events \citep{chen2015,hnatyshin2026,schoenberg1999,ostendorf2019,selby2002}. Nevertheless, the
-Re-Os system is vulnerable to a set of well-documented failure modes,
-and a growing number of published ages exhibit scatter, implausible
-geologic interpretations, or internal inconsistencies that motivate the
-development of independent dating methods \citep{stein2003,suzuki2001,li2025,lyu2020}.
+Re-Os is the most widely applied method for dating sulfides directly, exploiting the rare rhenium concentrated in molybdenite and other sulfides \citep{chen2015,hnatyshin2026,schoenberg1999,ostendorf2019,selby2002}. However, many published
+Re-Os ages show scatter or internal inconsistencies \citep{stein2003,suzuki2001,li2025,lyu2020},
+n-TIMS analysis is performed only within a few laboratories \citep{ackerman2025}, and sulfides other than
+molybdenite require gram quantities of sample \citep{qi2010}, which limits the method's ability to resolve
+distinct episodes in multistage systems.
 
-More practically, the highly specialized and costly n-TIMS method for
-Re-Os dating restricts its application to a select few labs, limiting
-the scale of its application \citep{ackerman2025}. Furthermore, Re-Os dating
-of sulfides (other than the rare mineral molybdenite) requires
-gram-quantities \citep{qi2010} and is therefore poorly suited to
-resolve distinct mineralization episodes in multistage systems.
+Independent chronometers applied together can resolve the timing of hydrothermal alteration from cooling,
+exhumation and magmatic processes. \citet{selby2002}, for example, showed that Re-Os
+molybdenite ages record sulfide mineralization in the Tintina Gold Belt, Alaska, whereas Ar-Ar mica ages were affected by later regional cooling. Sulfide U-Th/He chronometers similarly have potential to expand geochemists' repertoire of analytical approaches to resolve the timing of distinct geologic events in the formation history of orebodies. 
 
-For multistage systems in particular, the co-application of independent
-radiochronometers is often useful to distinguish the timings for
-hydrothermal alteration from uplift, cooling, exhumation, and
-potentially earlier emplacement of host rocks. For example, \citet{selby2002}
-demonstrate that Re-Os molybdenite is more likely to accurately
-record the age of sulfide mineralization in the Tintina Gold Belt,
-Alaska, relative to the comparatively thermally-sensitive Ar-Ar mica
-ages. However, molybdenite is far from a ubiquitous phase in
-sulfide-bearing ores, unlike pyrite. A pyrite U-Th/He geochronometer
-would expand such opportunities to co-apply radiochronometers that
-interrogate processes operating at different times and temperatures to a
-much more diverse and expansive array of locales that experienced
-complex histories. Similar geochronometers developed for other sulfide
-phases such as arsenopyrite, galena, and sphalerite may offer the
-opportunity to disentangle multiple episodes of sulfide mineralization
-and alteration within an ore body, allowing geologists to better
-understand the sequence of events that lead to economic ore formation.
-
-One such example of an opportunity for applying U-Th/He sulfide
-geochronology is in the world\textquotesingle s largest known
+One such potential application for U-Th/He sulfide
+geochronology is in the world's largest known
 platinum-group element deposit, the Bushveld Complex of South Africa,
 which hosts the Merensky Reef and Platreef PGE deposits in the sulfide-bearing
-upper critical zone, for which geochronometers yield a surprising diversity of ages:
-zircon U/Pb ages vary from $\approx$2057-2060 Ma, while rutile ages are significantly younger at $\approx$2053 Ma 
-\citep{scoates2021}, yet Re-Os systematics show evidence for
-multiple sulfide mineralization events within the same horizon
-\citep{schoenberg1999}. The Re-Os and Rb-Sr isochron ages they report
-are unable to resolve these distinct mineralization events from the
-zircon U/Pb emplacement age. Unlike Re-Os dating, the U-Th/He system
-produces distinct ages for every dated aliquot, potentially offering the
-opportunity to resolve the timings of prolonged volatile activity or
-late hydrothermal Re-Os disturbance.
-
-Similarly, at the Norilsk-Talnakh deposits of the Siberian Traps, the
-ore-bearing intrusions can be correlated with a specific transition in
-flood basalt source and eruptive style \citep{yao2021}, yet only
-three of many differentiated intrusions in the region are economic, and
-the precise timing and mechanism of sulfide saturation relative to trap
-emplacement are not fully understood. In the 1.1 Ga Sonju Lake Intrusion
-of Minnesota, USA, stable isotopic evidence suggests that
-meso/epithermal fluids reacted with primary magmatic sulfides, raising
-questions about when redistribution occurred and how much metal was
-moved \citep{park2004}. These are deposits where independent
-thermochronometric constraints capable of distinguishing primary
-crystallization from later hydrothermal reworking are needed.
+upper critical zone. The Re-Os isotope measurements for these ores show evidence for
+multiple isotopically distinct sulfide mineralization events within the same horizon
+\citep{schoenberg1999}, yet the Re-Os and Rb-Sr isochron ages they report are not resolved from the intrusion's U-Pb zircon crystallization age \citep{scoates2021}. Unlike Re-Os dating, the U-Th/He system
+produces distinct ages for every dated aliquot rather than an isochron, potentially offering the
+opportunity to resolve the timings of distinct magmatic sulfide saturation and later hydrothermal remobilization. The timing of primary magmatic crystallization and later hydrothermal reworking is similarly unresolved at
+Norilsk-Talnakh \citep{yao2021} and in the Sonju Lake Intrusion \citep{park2004}.
 
 \subsection{Stabilizing Sulfides for Helium Step Heat Experiments}
 
-Our earliest step heat experiments on sulfides revealed that vacuum experiments
-produced sudden, profound, irreversible increases in apparent diffusivity at temperatures above 300 \textdegree C,
-similar to the behavior observed of dehydrating goethite \citep{farley2024}. Such experiments occasionally
-displayed obvious signs of reaction with the copper packet that housed the pyrite grains within the heating cell
-(Figure \ref{fig:ch3-vacuum-decomposition}).
+Our earliest step heat experiments on sulfides revealed sudden, profound, irreversible increases in apparent diffusivity at temperatures above 300 \textdegree C,
+similar to the behavior observed of dehydrating goethite \citep{farley2024}. In extreme examples, experiments displayed obvious signs of reaction with the copper packet that housed the pyrite grains within the heating cell
+(Fig.~\ref{fig:ch3-vacuum-decomposition}).
 
 \begin{figure}[htbp]
   \centering
@@ -116,17 +81,9 @@ displayed obvious signs of reaction with the copper packet that housed the pyrit
     \caption{}
     \label{fig:ch3-kcpyst05-decomp}
   \end{subfigure}
-  \caption{Evidence of pyrite breakdown during early vacuum step heat experiments.
-  (a) A copper packet recovered after a vacuum step heat experiment, corroded and perforated where it
-  reacted with the enclosed, desulfurized pyrite grains; dark, brittle reaction residues are scattered on the surrounding surface.
-  (b) Secondary-electron image of copper packet residues formed from reaction with sulfur emitted from pyrite during a vacuum step heat experiment,
-  showing pervasive cracking and fragmentation. 
-  This step heat experiment only went as hot as 315 \textdegree C, yet decomposition was pervasive. This experiment was associated with a dramatic spike 
-  in helium release after 300 \textdegree C. These experiments in vacuum clearly interrogate the decomposition kinetics, motivating another approach to stabilize
-  sulfides for step heat experiments.}
+  \caption{A copper packet recovered after a vacuum step heat experiment on unencapsulated pyrite, corroded and perforated after reacting with enclosed pyrite grains, producing brittle reaction residues are scattered on the surrounding surface. (a) Visible light. (b) Secondary electron image.}
   \label{fig:ch3-vacuum-decomposition}
 \end{figure}
-
 
 Figure \ref{fig:ch3-fes-fs2-t} shows the sulfur fugacities required to keep pyrite stable over the
 temperature range of our step heat experiments. Encapsulating pyrite in silica glass tubes using the 
@@ -136,9 +93,9 @@ to maintain a sulfur liquid phase controls the sulfur fugacity, stabilizing the 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.8\textwidth]{Fe-S_fS2_T.pdf}
-  \caption{Stability of pyrite in $\log_{10} f_{\mathrm{S_2}}$--temperature space, figure adapted from \citet{toulminbarton1964}. The upper black curve
-  is the sulfur fugacity in equilibrium with pure liquid sulfur, computed from NASA Glenn thermodynamic
-  polynomials \citep{mcbride2002}; the grey field above it is inaccessible. The lower black curve is
+  \caption{Stability of pyrite in $\log_{10} f_{\mathrm{S_2}}$--temperature space adapted from \citet{toulminbarton1964}. The upper black curve
+  is the sulfur fugacity in equilibrium with pure liquid sulfur, computed from thermodynamic
+  polynomials of \citep{mcbride2002}. The grey field above it is inaccessible. The lower black curve is
   the pyrite--pyrrhotite univariant boundary of \citet{toulminbarton1964}, which meets liquid-sulfur
   saturation at an invariant point near 747 \textdegree C. Dashed curves are pyrrhotite composition
   isopleths from the \citet{toulminbarton1964} pyrrhotite equation, labelled on the right-hand axis
@@ -183,12 +140,10 @@ but does not prevent the breakdown of marcasite (\S\ref{ch3-sem-imaging-tube-buf
 \caption{Secondary electron SEM images of pyrite (top row), arsenopyrite (middle row), and marcasite
 (bottom row) surface textures before heat treatment (control), and after heat treatment at 400°C for
 at least 4 hours, both unbuffered and buffered in a silica glass ampoule with fused sulfur (pyrite and
-marcasite) or mineral realgar (AsS; arsenopyrite). Unbuffered pyrite was heated in open air,
-unbuffered arsenopyrite in a sealed silica glass capsule without realgar, and unbuffered marcasite in
-ultra-high vacuum. The buffered pyrite and arsenopyrite maintain the smooth surfaces and clear cleavage
-faces that the controls have, showing no evidence of devolatilization. A thin reaction rim of pyrite on arsenopyrite is thermodynamically predicted. Such a reaction may not have clearly manifested itself in the SEM images, or it may have been kinetically limited. The unbuffered samples show clear
+marcasite) or mineral realgar (AsS; arsenopyrite). The buffered pyrite and arsenopyrite maintain the smooth surfaces and clear cleavage
+faces that the controls have, showing no evidence of devolatilization. The unbuffered samples show clear
 evidence of decomposition by devolatilization, indicated by contraction cracks and surface roughening
-(pyrite and arsenopyrite) and recessive \textasciitilde1~µm rounded craters (marcasite). The buffered
+(pyrite and arsenopyrite) and recessive \textasciitilde1~$\mu$m rounded craters (marcasite). The buffered
 marcasite instead develops a raised layer of angular, presumably pyrite, crystals, indicating that
 encapsulation does not suppress phase breakdown for marcasite as it does for pyrite and arsenopyrite.
 See \S\ref{sem-imaging-of-buffered-and-decomposed-sulfides} for details on the experimental methods
@@ -199,57 +154,31 @@ and sample preparation.}
 
 
 
-\subsection{The Single-Jump Migration Model and its Application to Pyrite}
+\subsection{Previous Work on Sulfide U-Th/He Geochronology}
 
-The Russian school of noble gas geochronology spearheaded by
-Shukolyukov and Yakubovich approaches the problem of helium migration
-in minerals through a theoretical framework that differs fundamentally
-from the volume diffusion model used to describe noble gas migration
-dominant in the Western thermochronological literature \citep{dodson1973,
-harrison1985,fortiergiletti1989,lovera1991,wolf1996,farley2000,lee1997}. In the Shukolyukov
-``single-jump model,'' helium atoms occupy discrete energy minima within
-the crystal structure, and migration proceeds through thermally
-activated jumps between these sites \citep{shukolyukov2009,yakubovich2010}.
+\citet{shukolyukov2009} and \citet{yakubovich2010} describe helium migration with a first order
+``single-jump'' model, in which helium occupies distinct positions within the crystal and is instantaneously released at a temperature dependent rate rather than with the volume diffusion model used in thermochronology \citep{dodson1973,
+harrison1985,fortiergiletti1989,lovera1991,wolf1996,farley2000,lee1997}. Within this framework, \citet{shukolyukov2012} developed the \textsuperscript{190}Pt-\textsuperscript{4}He chronometer for native platinum. \citet{yakubovich2015} extended this method to sperrylite (PtAs\textsubscript{2}), which is isostructural with
+pyrite and proved to be highly helium retentive. 
 
-Within this framework, \citet{shukolyukov2012} developed the \textsuperscript{190}Pt-\textsuperscript{4}He
-system as a new geochronometer for native platinum minerals,
-demonstrating through thermal desorption analysis that radiogenic \He\ in
-isoferroplatinum is retained to temperatures approaching the melting point
-of platinum, and obtaining \textsuperscript{190}Pt-\textsuperscript{4}He ages from the Galmoenan and Kondyor
-massifs consistent with independent Sm-Nd and Rb-Sr estimates. They model helium migration in native platinum with 
-a first order single jump model, wherein helium atoms are envisaged to be trapped and to accumulate in vesicles
-and clusters at dislocation cores and grain boundaries, and need only to escape their hosting trap to be instantaneously released from the sample. Western scientists similarly model helium migration in metals with single-jump mechanisms, although these single jumps are not typically modeled to
-instantaneously liberate helium; instead, the modeled single jump allows
-the atom to spontaneously travel a distance of some angstroms with some
-frequency, introducing a spatial scale from which a diffusivity can be
-evaluated \citep{ratzke1992,costhickman1975,wilson1973}.
-
-\citet{yakubovich2015} extended this method to sperrylite (PtAs\textsubscript{2}), a
-rare mineral found in magmatic PGE deposits that is isostructural with
-pyrite. \textsuperscript{190}Pt-\textsuperscript{4}He ages from sperrylite at the Kondyor and
-Norilsk-Oktyabrsky deposits were geologically consistent, and the high
-He retentivity demonstrated in this arsenide predicts similar behavior
-in pyrite.
-
-Without considering the effects of sample decomposition during heating under vacuum, \citet{yakubovich2019}
-interpreted ramped-heating experiments for a variety of silica glass
-encapsulated sulfides under the single-jump model. Pyrite,
-in particular, was found to have promisingly high retentivity of helium. 
 The first application of U-Th/He pyrite geochronometry to a natural ore
 deposit was reported by \citet{yakubovich2019,yakubovich2020} for the Uzelga
 Cu-Zn VMS deposit of the South Urals, yielding a consistent weighted
 mean age of 382 $\pm$ 12 Ma that is older than regional prehnite-pumpellyite
 metamorphism, demonstrating that pyrite can survive a metamorphic
-overprint without complete isotopic resetting. While these results
-establish the viability of pyrite as a U-Th/He geochronometer, their
-analytical approach employs a simple, low-resolution monotonic heating schedule without
+overprint without complete isotopic resetting. 
+
+\citet{yakubovich2019} interpreted ramped-heating experiments for a variety of sulfides in vacuum under this single-jump model without considering the effects of sample decomposition. Their
+experimental approach employs a simple, low-resolution monotonic heating schedule without
 grain-size scaling experiments, sulfur buffers, or proton-implanted \textsuperscript{3}He
 domain mapping, leaving the diffusion/migration physics of sulfides
-undercharacterized. Unsurprisingly, given the rapid heating rates used in their experiments, 
+undercharacterized. Unsurprisingly, given the rapid heating rates used in their experiments (>6\textdegreeC minute\textsuperscript{-1})
 their results for pyrite generally show abrupt helium loss at temperatures corresponding to the upper stability 
 field of pyrite around 700°C \citep{toulminbarton1964}, and therefore are unlikely to contain substantial information about helium loss 
 in natural pyrite over geologic timescales. Extending these initial observations into a robust, predictive thermochronometric framework requires the more
 rigorous experimental and theoretical treatment that is one of the aims of this work. 
+
+
 
 \section{Step Heat Experimental Methods}\label{sec:ch3-experimental-methods-step-heats}
 
@@ -257,8 +186,7 @@ rigorous experimental and theoretical treatment that is one of the aims of this 
 
 Nine helium step heat experiments of sulfides (pyrite, arsenopyrite,
 chalcopyrite, galena, chalcocite, and sphalerite) sealed in silica glass
-ampoules performed at the Noble Gas Laboratory at Caltech are discussed
-here. Table \ref{tab:ch3-step-heat-tubes} shows the dimensions, geometric factors, and encapsulated
+ampoules were performed at the Noble Gas Laboratory at Caltech. Table \ref{tab:ch3-step-heat-tubes} shows the dimensions, geometric factors, and encapsulated
 materials of this work. All sulfides of this study were sourced from the
 Caltech Mineral Collection from visually pure, well-formed euhedral
 crystals with half prism widths greater than 200 microns, often larger
@@ -373,48 +301,20 @@ cm\textsuperscript{-2} & 0.9 & \textasciitilde0.2 mg Fused Sulfur &
 
 \subsection{Encapsulation}
 
-Before encapsulating the sulfide samples, glass tubes were cleaned and
-pulled into pipettes. 10 cm long segments of pure silica glass tubes
-with an outer diameter of 4 mm and an inner diameter of 3 mm were
-submerged and sonicated within acetone, ethanol, then MilliQ water baths
-in sequence, and then were dried overnight in a 100°C oven. The glass
-tubes were hand-pulled into thinner pipettes using a natural gas and
-oxygen welding torch and the thin ends were fused closed.
-
-Aliquots of sulfides were weighed and loaded into room temperature glass
-tubes along with fused sulfur in the presence of an ionizing fan to
-mitigate static. The arsenopyrite ampoule was loaded with crystalline
-realgar (arsenic sulfide) instead of fused sulfur, and one pyrite
-ampoule was loaded with silica glass pieces above and below the pyrite
-aliquot to separate the pyrite from the sulfur liquid during the
-experiment. To seal, the top of each pipette was interfaced with a
-vacuum line and the tube was pumped to a pressure of \textless60
-millitorr, which greatly aided the ease and quality of the final seal.
-After attaining rough vacuum, a fine-flamed welding torch was used to
-seal the top of each ampoule. To determine the geometric factors for
-permeation of the ampoules, the inner and outer diameters of most
-ampoules were measured using the measurement function of the Amscope
-stereo microscope software, which was calibrated and tested during early
-development of this method. LVCOPy230630 was completed without these geometric measurements.
-For this experiment, a geometric factor of 3000 cm\textsuperscript{-2}
-was arbitrarily assigned to estimate uncertainties of the measurements
-due to permeation lag. This assumption is unlikely to affect the interpretation
-of the results.
-
-The sealed ampoules were placed in copper foil packets and mounted to a
-K-type thermocouple within an ultra-high vacuum projector lamp heating
-cell described in detail by \citet{farley1999}. Before the experiment
-began, each ampoule was washed with ethanol, air-dried, loaded in the
-lamp cell, pumped to high vacuum, and was held at 100°C for at least 30
-minutes under dynamic vacuum to desorb ethanol, water, and other
-atmospheric species on the ampoule, copper packet, and lamp cell.
+Ampoules were prepared as described in Chapter~\ref{ch:apparatus}. Weighed sulfide aliquots were
+loaded into silica glass pipettes with fused sulfur except for arsenopyrite then evacuated to $<$60~mtorr and flame-sealed. Arsenopyrite was loaded with crystalline realgar instead of sulfur. This was done to pair the solid arsenopyrite sample with a liquid of approximately equivalent arsenic/sulfur ratios; however it would have been superior to use a more arsenic-rich buffer, because arsenopyrite is in equilibrium with liquid that is comparatively arsenic rich at experimental temperatures \citep{barton1969}. In one pyrite ampoule
+(112123LVCOPyIrr), silica glass shards were loaded above and below the pyrite grains to limit contact between the pyrite and the sulfur liquid. Inner and outer diameters were measured with a calibrated stereo microscope to determine
+the geometric factors, which are reported in Table~\ref{tab:ch3-step-heat-tubes}. For LVCOPy230630, ampoule dimensions were not measured, so we arbitrarily assigned 3000~cm\textsuperscript{-2} to estimate the uncertainties due to permeation lag. This assumption is unlikely to affect the interpretation of the results. Ampoules were mounted in copper packets on a K-type thermocouple in an ultra-high-vacuum lamp heating cell
+\citep{farley1999} and held at 100\textdegree C under dynamic vacuum for at least 30 minutes before
+each experiment to desorb ethanol, water, and other
+volatile species on the ampoule, copper packet, and lamp cell surfaces.
 
 \subsection{Helium Mass Spectrometry}
 
 Heating steps and \textsuperscript{3}He measurements for all samples were automated using
 custom LabView routines on a Helix-MC-Plus\textsuperscript{10K}
-multi-collector mass spectrometer, or a Pfeiffer Prisma QMS 200
-quadrupole mass spectrometer for the Rustenburg Pyrite ampoule. For all
+multi-collector mass spectrometer. Evolved \textsuperscript{4}He from the Rustenberg pyrite ampoule was quanitfied with a Pfeiffer Prisma QMS 200
+quadrupole mass spectrometer. For all
 ampoules, a Watlow temperature controller held the ampoule at the
 temperature set point for a pre-programmed duration, after which the
 ampoule was allowed to cool while the evolved gas was prepared for
@@ -428,19 +328,18 @@ pulse-counting electron multiplier, while \textsuperscript{4}He was detected on 
 detector. The Helix-MC-Plus\textsuperscript{10K} mass spectrometer was
 operating in peak hopping mode and the majority of the analysis time was
 spent measuring \textsuperscript{3}He. Every few hours, the background was mass-scanned to
-set the \textsuperscript{3}He and \textsuperscript{4}He measure points; each was taken to be a constant mass
-offset from the background HD\textsuperscript{+} peak. These mass
-offsets are precisely measured when tuning the
+set the \textsuperscript{3}He and \textsuperscript{4}He measure points, each of which was taken to be a constant mass
+offset from the background HD\textsuperscript{+} peak that was measured when tuning the
 Helix-MC-Plus\textsuperscript{10K} for helium isotope analysis. Mass resolution was sufficient to completely resolve the HD\textsuperscript{+} and \textsuperscript{3}He peaks. Measurements of high \textsuperscript{3}He MM gas standard
-were analyzed every 8 hours to track instrumental drift of \textsuperscript{3}He and \textsuperscript{4}He
+were taken every 8 hours to track instrumental drift of \textsuperscript{3}He and \textsuperscript{4}He
 sensitivities and to quantify internal reproducibility.
 
 After the step heat experiments, the LVCOPy230630 and GalTS230630 ampoules 
 were broken and then completely degassed following the step heat experiments by heating to 1100 \textdegree C in a resistance furnace, then 
-\textsuperscript{3}He and \textsuperscript{4}He yields were quantified using a Thermo Fisher Helix SFT. The total \textsuperscript{3}He yields 
+\textsuperscript{3}He yields were quantified using a Thermo Fisher Helix SFT. The total \textsuperscript{3}He yields 
 for the remainder of the irradiated pyrite samples were inferred assuming the measured \textsuperscript{3}He concentration of LVCOPy230630. 
-The chalcopyrite experiment was assumed to be entirely degassed in the step heat experiment without the final fusion step. 
-The total \textsuperscript{4}He content of the Rustenburg pyrite was assumed to be 200 nccSTP, a conservatively low estimate based on the measured \textsuperscript{4}He content of other Rustenburg pyrite aliquots.
+The chalcopyrite experiment was assumed to be entirely degassed in the step heat experiment. 
+The total \textsuperscript{4}He content of the Rustenburg pyrite was assumed to be 200 nccSTP, a conservatively low estimate based on the measured \textsuperscript{4}He content of other Rustenburg pyrite aliquots. 
 
 Radiogenic \textsuperscript{4}He evolved during step heats of the encapsulated Rustenburg
 Pyrite was quantified using isotope dilution with a high purity \textsuperscript{3}He
@@ -455,76 +354,44 @@ the mass spectrometer by raising the temperature to 36~K.
 
 \subsection{Analytical Methods}\label{sec:ch3-analytical-methods}
 
-We designed these helium step heat experiments according to the 
-assumption that the silica glass ampoule was effectively ``helium transparent.'' Thus, permeation steps 
-(as discussed in Chapters~\ref{ch:apparatus} and~\ref{ch:goethite}) were
-rarely used. This assumption was acceptable for most of the pyrite and arsenopyrite step heats, and much of the galena
-and chalcopyrite step heats. Unfortunately, the assumption was not valid for any of the sphalerite or chalcocite step heats, 
-nor for some of the lower temperature steps of the other sulfides, which can only be discussed here qualitatively.
-The helium yields for steps at high temperatures are approximately the measured value, and the uncertainty of this estimation due to 
-permeation lag is constrained by upper bounds following the uncertainty-bounding 
-approach presented in Chapter~\ref{ch:apparatus} (\S\ref{bounding-method}). This approach
-requires no permeation steps or knowledge of the helium content within the ampoule from previous
-steps, instead calculating the maximum possible helium content remaining within
-the ampoule following a given high-temperature measurement, provided the step was long and hot
-enough for the helium inventory of the tube to have reached a steady state concentration. According to Eq.~\eqref{eq:s6-8} in Chapter~\ref{ch:apparatus}, only 1.8\% of the
-difference between the previous step's remaining helium content and the
-current step's steady state helium content remains when
-\(\lambda t = 4\). In this work, the steady state assumption is only
-applied for steps long and hot enough for \(\lambda t \geq 4,\ \)where
-\(\lambda = KGRT\), \emph{K} is the temperature-dependent permeation
-coefficient for \textsuperscript{4}He or \textsuperscript{3}He through silica glass, \emph{G} is the ampoule
-geometric factor, \emph{R} is the gas constant, \emph{T} is the
-temperature in Kelvin, and \emph{t} is the time in seconds. The \textsuperscript{4}He
-permeation coefficient \emph{K} is taken from \citet{swets1961}; and
-these coefficients are multiplied by the permeation coefficient ratio
-from \citet{jones1953} to yield the \textsuperscript{3}He permeation coefficient.
-
-Many heating steps, especially near the beginning of the experiments
-where lower temperature steps were used, are not interpreted or plotted
-in this work because \(\lambda t < 4\); however, some steps with
-\(\lambda t < 4\) are used when Eq.~\eqref{eq:steadystate} is used to place upper bound
-constraints on preceding steps, so that Eq.~\eqref{eq:s6-8} can in turn be used to
-quantify the uncertainty on the yields of steps that have not reached steady
-state. 
-
-This method of calculating uncertainties produces an asymmetric upper
-and lower uncertainty for each step. These asymmetric uncertainties are propagated 
-through the diffusivity inversion of \citet{fechtigkalbitzer1966} with Eq.~\eqref{eq:diffusivity-bounds}
-in Chapter~\ref{ch:goethite}. In general, the 2$\sigma$ analytical uncertainties as calculated using the
-reproducibility of standards are greatly exceeded by the uncertainties
-due to the permeation lag of the ampoule as constrained by the procedure outlined in \S\ref{bounding-method}.
+The ampoules were treated as effectively transparent to helium, so permeation steps
+(Chapters~\ref{ch:apparatus} and~\ref{ch:goethite}) were rarely used. This was adequate for most
+pyrite and arsenopyrite steps and many galena and chalcopyrite steps, but not for the sphalerite and
+chalcocite experiments or for some low-temperature steps of the others, which are discussed only
+qualitatively. For the remaining steps we bound the helium left in the ampoule with the method of
+Chapter~\ref{ch:apparatus} (\S\ref{bounding-method}), which requires no permeation steps but assumes helium permeation from the ampoule has reached steady state with the release rate from the encapsulated mineral. We apply it only to steps with $\lambda t \geq 4$, for which 1.8\% of the previous
+step's excess remains (Eq.~\eqref{eq:s6-8}); $\lambda = KGRT$, where $K$ is the permeation
+coefficient for \textsuperscipt{4}He \citep{swets1961} scaled to \textsuperscript{3}He with the ratios of \citet{jones1953},
+$G$ the geometric factor, $R$ the gas constant, $T$ temperature and $t$ time. Steps with
+$\lambda t < 4$ are not plotted but bound preceding steps (Eq.~\eqref{eq:steadystate}). The
+resulting asymmetric uncertainties are propagated through the inversion of
+\citet{fechtigkalbitzer1966} (Eq.~\eqref{eq:diffusivity-bounds}) and greatly exceed the analytical
+uncertainties.
 
 \section{U-Th/He Geochronology Methods}\label{sec:ch3-experimental-methods}
 
-\subsection{Geologic Setting}\label{sec:ch3-geologic-setting}
+\subsection{Geologic Settings}\label{sec:ch3-geologic-setting}
 
-Pyrite and arsenopyrite were collected from two economic ore deposits of different ages, each with relatively simple thermal histories, as a practical test of sulfide U-Th/He geochronometry: the Archean Kidd Creek volcanigenic massive sulfide (VMS) deposit and the Permian-Triassic Gympie Group gold deposit of Queensland, Australia.
+Pyrite and arsenopyrite were collected from two economic ore deposits of different ages, each with relatively simple thermal histories, as a practical test of sulfide U-Th/He geochronometry: the Archean Kidd Creek volcanigenic massive sulfide (VMS) deposit of Ontario, Canada and the Permian-Triassic Gympie Group gold deposit of Queensland, Australia.
 
 The Kidd Creek VMS deposit is among the largest and most profitable VMS deposits in the
-world, with past production and reserves exceeding 138.5 Mt at average
-grades of 2.4 percent Cu, 6.5 percent Zn, 0.23 percent Pb, and 90 g/t Ag
-\citep{hannington1999}. U-Pb zircon geochronology
-brackets the ore-forming interval between 2711--2716 Ga. 
-
-The interior of the Canadian shield has been a stable platform for hundreds of millions of years, 
-as documented by U-Th/He and fission track dating of apatite \citep{sturrock2024}. 
+world, with past production and reserves exceeding 138.5 Mt \citep{hannington1999}. U-Pb zircon geochronology
+brackets the ore-forming interval between 2711--2716 Ga. It is hosted within the interior of the Canadian shield, which has been a stable platform for hundreds of millions of years as documented by U-Th/He and fission track dating of apatite \citep{sturrock2024}. 
 Kidd Creek has been of particular interest for its famously ancient
 groundwaters that sustain a low-biomass but metabolically active community of sulfate-reducing and
 alkane-oxidizing microorganisms \citep{lollar2019}. The Kidd Creek deposit is thus an 
 ideal natural laboratory for testing the long-term He retentivity of pyrite and arsenopyrite.
 
-The Gympie gold deposit is hosted in an accreted Permian submarine volcanic sequence, whose exact age is not known. They may be related to nearby $\sim$300-310 Ma 
+The Gympie gold deposit is hosted in an accreted Permian submarine volcanic sequence, whose exact age is not known but may be related to nearby $\sim$300-310 Ma 
 granodiorite magmatism and rapid uplift of the regional epidote-blueschist-facies basement, 
 which record $^{40}$Ar/$^{39}$Ar hornblende cooling ages around 297 Ma \citep{little1995,holcombe1997}. This arc terrane is
-inferred to have accreted to the Gondwana margin by about 220 Ma (Early to
-Middle Triassic), based on cross-cutting granitoid relationships with
+inferred to have accreted to the Gondwana margin by about 220 Ma, based on cross-cutting granitoid relationships with
 adjacent New England Orogen terranes \citep{sivellmcculloch2001}. Gold-bearing pyrite-quartz mineralization at Gympie occurs in fibrous extensional veins, which have been dated at about 235 Ma by the K/Ar method \citep{holcombe1997}. 
 
 \subsection{Sample Preparation}
 
 Intact crystals of arsenopyrite (and pyrite from the Kidd Creek deposit) were extracted from Kidd Creek and Gympie samples using a 
-hammer and chisel at Caltech (Fig.~\ref{fig:ch3-kidd-creek-arsenopyrite-twin}) and the University of Queensland, respectively. Pyrite is present in the Gympie sample in smaller crystals but was not dated in this work. The majority of the Kidd Creek samples were silver bipyramidal arsenopyrite, but brassy cubes of pyrite were also analyzed.
+hammer and chisel at Caltech (Fig.~\ref{fig:ch3-kidd-creek-arsenopyrite-twin}) and the University of Queensland, respectively. Pyrite is present in the Gympie sample in smaller crystals but was not dated in this work. The Kidd Creek samples include both silver bipyramidal arsenopyrite and brassy pyrite cubes.
 A subsample of the Gympie arsenopyrites was leached in 1M HCl for 4 hours to remove any surface contamination and then rinsed in MilliQ water and dried.
 Individual crystals were washed in a sequence of acetone, ethanol, and MilliQ water baths, then promptly dried using clean, lint-free wipes.
 These samples, along with MI-43 (MS) from Gogebic, Michigan \citep{hofmann2020,farleymckeon2015}, and the apatite standard from 
@@ -534,13 +401,21 @@ prepared ampoules were recorded so that the helium and trace metal analyses coul
 
 \subsection{Helium Analysis}\label{ch3-geochron-helium-methods}
 
-Encapsulated samples were wrapped in Ni-foil and loaded into a custom-built autosampler with the procedural blank loaded first. The autosampler was wrapped in heating tape, which was used
-to warm the samples to 80-100°C for at least 12 hours in ultra-high vacuum before the first step heat to allow for atmospheric helium to escape. Initial 
-efforts in method development showed that atmospheric helium contamination was significant (Fig.~\ref{fig:ch3-durango-age-vs-ra}). This atmospheric helium payload of an ampoule equilibrated with air is on the order of 10s of nccSTP helium per ampoule (Chapter~\ref{ch:apparatus}, \S\ref{experimental-methods}).
-It is difficult to mathematically correct for even when \textsuperscript{3}He can be accurately measured, because helium diffusion and permeation through silica glass fractionates \textsuperscript{3}He/\textsuperscript{4}He ratios \citep{shelby1971,jones1953}, and the 
-ampoules were each geometrically unique and therefore had different permeation rates. Still, we found the best results when we applied a simple correction to the helium data after substantially mitigating this contamination with the warm (80-100°C) degassing step. To correct for the much smaller remaining atmospheric contamination, we subtract \textsuperscript{4}He proportionally to measured \textsuperscript{3}He by
-the atmospheric \textsuperscript{3}He/\textsuperscript{4}He isotope ratio: 1.39 $\times$ 10\textsuperscript{-6}. The procedural blanks showed that atmospheric helium contamination was reduced by a factor of 5-10, which was sufficient for these helium-rich samples with 100s of nccSTP helium (Fig.~\ref{fig:ch3-durango-age-vs-ra}). Future work may develop a more rigorous
-approach to experimentally remove atmospheric helium contamination or to mathematically correct for it using the first order framework presented in Chapter~\ref{ch:apparatus} (\S\ref{theoretical-framework-of-permeation-lag}).
+Encapsulated samples were wrapped in Ni foil and loaded into an autosampler, with an empty ampoule loaded first to serve as a procedural blank. The ampoules were held at 80--100\textdegree C under ultra-high vacuum for at least
+12~h to remove atmospheric helium. Without this step, the atmospheric helium entrained in each ampoule (tens of
+nccSTP; Chapter~\ref{ch:apparatus}) introduced significant atmospheric \textsuperscript{4}He into each measurement, requiring large and inaccurate corrections (Fig.~\ref{fig:ch3-durango-age-vs-ra}). The step reduced the atmospheric helium of the procedural
+blanks by a factor of 5--10. We corrected for the remainder by subtracting \textsuperscript{4}He in
+proportion to measured \textsuperscript{3}He at the atmospheric ratio (1.39 $\times$ 10\textsuperscript{-6}).
+This correction is approximate, because permeation through silica glass fractionates
+\textsuperscript{3}He/\textsuperscript{4}He \citep{shelby1971,jones1953} and each ampoule permeates
+differently according to its geometry and thermal history; however, the correction is small for these samples, which contain hundreds of nccSTP of helium. Durango
+aliquots $>$0.5~mg give a weighted mean age of 32.1 $\pm$ 0.2~Ma, matching the accepted age
+\citep{farley2000}. Samples were then dropped individually into a resistance furnace and heated to
+1000--1200\textdegree C for 15~minutes, far above the stability fields of pyrite and arsenopyrite,
+and helium was measured on a Thermo Fisher Helix SFT after purification on charcoal at 77~K, an SAES-10
+getter, a heated titanium getter, and cryofocusing at 14~K before release at 34~K. Sensitivities were
+calibrated against a \textsuperscript{3}He-enriched air standard.
+
 
 \begin{figure}[htbp]
   \centering
@@ -548,43 +423,33 @@ approach to experimentally remove atmospheric helium contamination or to mathema
   \caption{The atmosphere-corrected age for encapsulated Durango apatite is plotted against the measured helium isotope ratio $\left(^{3}\mathrm{He}/^{4}\mathrm{He}\right)$, normalized to atmosphere (Ra),
   illustrating the atmospheric-contamination problem motivating the experimental correction protocol
   described in \S\sssref{ch3-geochron-helium-methods}. Aliquots with low measured Ra (i.e., a small
-  atmospheric \textsuperscript{4}He contribution relative to radiogenic \textsuperscript{4}He) require insignificant mathematical correction, preserving the accuracy of the ages and agreeing with the 32.1~Ma accepted age \citep{farley2000}. 
-  Aliquots measured before implementing the experimental atmosphere-degassing step contain more \textsuperscript{3}He and require stronger corrections. Because these corrections are 
-  unaware of the true isotopic composition of fractionated atmosphere in the ampoule, they yield inaccurate ages when they are large with respect to the sample's total measured helium. 
-  The weighted average age of the aliquots with mass $>$0.5 mg, 32.1 $\pm$ 0.2 Ma, agrees well with the accepted age, affirming the fundamental accuracy of the measurements.}
+  atmospheric \textsuperscript{4}He contribution relative to radiogenic \textsuperscript{4}He) require insignificant mathematical correction, preserving the accuracy of the ages and agreeing with the 32.1~Ma accepted age \citep{farley2000}.}
   \label{fig:ch3-durango-age-vs-ra}
 \end{figure}
 
-After 12 hours, unheated furnace blank measurements were periodically taken until the measured value was similar to such blanks 
-taken for batches of samples not encapsulated in silica glass, then samples were individually dropped into a resistance furnace and baked at 1000-1200°C for 15 minutes to degas their helium contents. 
-Although pyrite and arsenopyrite are unusually retentive of helium at lower temperatures, these temperatures were far above these phases' stability field, and so they were readily degassed. 
-Helium abundances and isotope ratios were measured on a Thermo Fisher Helix SFT mass spectrometer. Gases evolved during the bake were passed through a charcoal filter held at 77~K, then exposed to an SAES-10 getter and a heated 
-titanium getter before being cryofocused at 14~K, then released at 34~K. Sensitivities were quantified using a calibrated \textsuperscript{3}He-enriched air standard several times throughout the analysis.
-
 \subsection{Trace Metal Analysis}
-The encapsulated, now degassed samples were removed from the furnace and were matched to their pre-bake photos and masses. Around 20\% of samples were typically lost during the helium analysis process,
-with ampoules either broken by the autosampler or by thermal stresses during the bakes. Samples bearing residual nickel-foil that had fused to the surface of the glass were scratched clean with a dental pick,
-and the remaining glass ampoule was sonicated in a sequence of ethanol then MilliQ water baths. Samples were then placed in an acid-washed Teflon beaker and were broken underwater by an agate pestle, to prevent 
-loss of sample material. The pestle was rinsed with MilliQ water between samples to avoid cross-contamination. Excess water was pipetted away from each sample and disposed of, then the remaining water was evaporated on a hot plate.
-The vast majority of the samples were then spiked with a $^{235}U$, $^{230}Th$, and vanadium-enriched spike and digested in concentrated HNO\textsubscript{3} in closed Teflon beakers, leaving the glass intact. 
-The uranium and thorium concentrations of the glass ampoules were measured to be $\approx$ 50 and 30 ppb by mass respectively, but this contaminant payload was only delivered when the glass was dissolved in HF; 
-the uranium and thorium contents of concentrated nitric or hydrochloric acid in extended contact with broken glass were below detection limits. 
 
-After this point, the Kidd Creek pyrite/arsenopyrite and Durango Apatite solutions were pipetted and diluted to an ICPMS-ready solution. The Gympie samples, however, required further processing to dissolve fine U-Th bearing rutile inclusions. The Gympie and MI-43 hematite samples, now mostly digested
-in concentrated HNO\textsubscript{3}, were dried down and put back up in small volumes of concentrated HCl, then were loaded into Parr vessels and baked at 200°C for 24 hours. 
-The Gympie samples were then dried down again and put back up in concentrated HNO\textsubscript{3} before the concentrated acid was transferred and diluted to an ICPMS-ready solution. U and Th contents were quantified with isotope dilution using an Agilent 8800 ICP-MS. 
-Other trace elements were measured as ratios with spike vanadium. Arsenic was quantified to discriminate pyrite from arsenopyrite aliquots and as a consistency check against measured Fe and the balance-determined mass. The U-Th contents of the spikes and the sensitivities of the other quantified trace metals relative to vanadium were continuously monitored by analyzing a standard solution of known composition that was spiked with the same U-Th-V spike as the samples.
-The same empty tube procedural blank used for the helium analysis was also processed through the same acid digestion and ICPMS analysis, and the measured U, Th, and other trace metal contents were subtracted from the measured values of the samples. The U-Th contents of the procedural blank were below detection limits, and the other trace metals were typically 1-5\% of the measured values of the samples.
+After helium analysis, ampoules were matched to their pre-analysis photographs and masses; about
+20\% broke in the autosampler or furnace and were lost. From the surviving ampoules, residual Ni foil was removed and
+the ampoules were cleaned ultrasonically in ethanol and water, then were broken under MilliQ water with an agate
+pestle in clean Teflon beakers, and dried. Samples were spiked with \textsuperscript{235}U,
+\textsuperscript{230}Th and V and digested in concentrated HNO\textsubscript{3} on a hot plate.
+The glass contains $\approx$50~ppb U and 30~ppb Th and thus was not dissolved; nitric or hydrochloric acid in prolonged
+contact with it carried no detectable U or Th. Kidd Creek and Durango solutions were then diluted for
+analysis. Gympie samples, to dissolve fine rutile inclusions, and Gogebic hematite were additionally
+dried, put up in concentrated HCl, and heated in Parr vessels at 200\textdegree C for 24~h, then dried,
+returned to HNO\textsubscript{3}, and diluted for analysis.
 
-The Gogebic Iron Range hematite \citep{farleymckeon2015} was carried through this same Parr-vessel digestion step alongside the Gympie arsenopyrite, serving as an in-run check on how completely this digestion protocol recovers U-Th from an oxide phase. Fig.~\ref{fig:ch3-gogebic-he-vs-eu} plots each Gogebic aliquot's measured \textsuperscript{4}He against its eU, normalized by the sample mass calculated from measured Fe content where available 
-and by the pre-analysis balance mass otherwise. Except for one outlier (with an age in excess of 1.5~Ga), 
-these samples agree with two independently published ages for Gogebic, Michigan hematite: 453 Ma (U-Th/\textsuperscript{21}Ne, aliquot MI-45; \citealp{farleymckeon2015}) 
-and 579 Ma (U-Th/He, aliquot MI-43; \citealp{hofmann2020}). Here the outlier is interpreted to have been incompletely digested because its helium content is similar to the other aliquots yet with significantly lower eU. 
+U and Th were measured by isotope dilution on an Agilent 8800 quadrupole ICP-MS, and other elements as ratios
+to spike V, calibrated against a spiked standard solution analyzed throughout the run. Arsenic was
+measured to distinguish pyrite from arsenopyrite and as a check against Fe and the weighed mass. The
+procedural blank, measured from an empty glass ampoule processed identically to the samples, had U and Th below the detection limit and other elements at <5\%
+of sample values, and was subtracted from 
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{Gogebic_He_vs_eU.pdf}
-  \caption{Atmosphere corrected \textsuperscript{4}He (nccSTP/mg) vs. eU (ppm), with 2$\sigma$ error bars, for the MI-43 Gogebic hematite aliquots analyzed alongside Gympie arsenopyrite 
+  \caption{\todo{CHANGE THIS PLOT TO EU VS AGE?} Atmosphere corrected \textsuperscript{4}He (nccSTP/mg) vs. eU (ppm), with 2$\sigma$ error bars, for the MI-43 Gogebic hematite aliquots analyzed alongside Gympie arsenopyrite 
   (Table~\ref{tab:ch3-main-geochron}), normalized by mass calculated from Fe molar abundances measured on ICPMS. Fe was not measured for two samples: 
   they are plotted as triangles using their balance-measured mass. These two measures of mass are compared to assess internal consistency within samples. 
   Points are colored by ``mass anomaly'' in percent: $\frac{M_{Fe}-M_{B}}{M_{Fe}} \times 100$. Anomalies are generally small: with absolute values 11\% or 
@@ -592,8 +457,7 @@ and 579 Ma (U-Th/He, aliquot MI-43; \citealp{hofmann2020}). Here the outlier is 
   mass was significantly higher than the mass inferred from the iron abundance. Two isochrons of independently published ages for Gogebic 
   hematite are plotted: 453 Ma (MI-45, U-Th/\textsuperscript{21}Ne; \citealp{farleymckeon2015}) and 579 Ma \citep{hofmann2020}. Only the low eU outlier 041323MG16b 
   falls outside of this age range. With anomalously low eU at an otherwise unremarkable \textsuperscript{4}He 
-  content, it is interpreted here as an example of U-loss. Its large mass anomaly may point to the presence of an insoluble phase such as quartz, however, 
-  it is difficult to explain why an insoluble phase would affect only the eU concentration and not the helium concentration of the hematite.}
+  content, it is interpreted here as an example of U-loss.}
   \label{fig:ch3-gogebic-he-vs-eu}
 \end{figure}
 
@@ -660,14 +524,7 @@ the common diffusivity trend on the Arrhenius plot for the three experiments (Fi
   \ln(D/a^2)_\mathrm{LVCO\ ref}$) vs.\ cumulative helium yield for all
   four pyrite step-heat experiments of this study, each referenced to
   the shared LVCOPy230630 regression line of
-  Fig.~\ref{fig:ch3-sulfide-arrhenius-compilation}. The three irradiated
-  Leadville pyrite experiments (LVCOPy230630, BigLVCOPy230707,
-  112123LVCOPyIrr) initially decrease, then plateau near $\Delta = 0$, with the
-  large-grained BigLVCOPy230707 aliquot recording lower diffusivities than the other two at 
-  a given cumulative fractional yield. The Rustenburg pyrite (\S\ref{ch3-compare-pyrites-discussion})
-  departs sharply from all three, reaching $\Delta$ values up to +6 at
-  low cumulative yield before decreasing toward $\Delta = 0$ at higher
-  yield.}
+  Fig.~\ref{fig:ch3-sulfide-arrhenius-compilation}.}
   \label{fig:ch3-pyrite-delta-compilation}
 \end{figure}
 
@@ -685,9 +542,7 @@ energy decreases monotonically throughout the experiment (Fig.~\ref{fig:ch3-rust
   \centering
   \includegraphics[width=0.7\textwidth]{Rustenburg_Pyrite_arrhenius.pdf}
   \caption{Apparent \textsuperscript{4}He diffusivity Arrhenius plot for
-  the Rustenburg pyrite step-heat experiment (isotope-dilution-quantified
-  on a Pfeiffer Prisma QMS 200 quadrupole mass spectrometer;
-  \S\sssref{ch3-geochron-helium-methods}). The solid black line is the
+  the Rustenburg pyrite step-heat experiment. The solid black line is the
   regression fit to the five down-temperature retrograde steps used to
   define the Rustenburg activation energy (highlighted points; Ea =
   \ChThreeRustEaKcal\ $\pm$ \ChThreeRustEaKcalErr\ kcal/mol,
@@ -746,7 +601,7 @@ The first four aliquots analyzed (013023PVGyPy-1 through -4) were prepared
 under an early iteration of the protocol that predated both the
 tube-blank atmospheric helium degassing step and the Parr-vessel HCl digestion
 step (\S\ref{sec:ch3-experimental-methods-geochronology}) later
-adopted to fully dissolve fine U-Th-Sm-bearing rutile inclusions. The measured
+adopted to fully dissolve fine rutile inclusions. The measured
 ages of these aliquots are unreasonable: ranging from 638 to 1008 Ma (mean 834 Ma, n=4), 
 though it is unclear to what extent the bias is due to atmospheric contamination, incomplete digestion of rutile, or both.  
 The ages of these four early aliquots are therefore
@@ -772,22 +627,19 @@ pyrite and arsenopyrite aliquots.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{Gympie_Age_vs_eU.pdf}
-  \caption{Atmospherically corrected age vs. eU for the eleven reliable,
+  \caption{Atmospherically corrected age vs. eU for the eleven
   newer-protocol Gympie arsenopyrite aliquots (Table~\ref{tab:ch3-main-geochron}),
   split by HCl-leaching. Reference lines mark the 235 Ma K/Ar syntectonic
   quartz-vein age \citep{cuneen1994,holcombe1997} and the 307 Ma Ar/Ar
-  regional plutonism age \citep{little1995}. The four early-protocol
-  aliquots and the 0413PyGy-4 outlier (\S\ref{ch3-results-gympie-ages})
-  are excluded here; see Fig.~\ref{fig:ch3-gympie-4he-outlier-si} (SI) for
-  the outlier.}
+  regional plutonism age \citep{little1995}.}
   \label{fig:ch3-gympie-age-vs-eu}
 \end{figure}
+\todo{Vein age not consistent throughout? Macro-tize it?}
 
 \section{Discussion}\label{sec:ch3-discussion}
 
 \subsection{Effectiveness of the Ampoule Method in Stabilizing Sulfides}\label{ch3-sem-imaging-tube-buffered-sulfides}
-The methodology for the heating treatments and SEM imagery of pyrite, arsenopyrite, and marcasite 
-surfaces following thermal treatments in different conditions is discussed in \S\ref{sem-imaging-of-buffered-and-decomposed-sulfides}.
+
 The SEM imagery reveals deformed, variably raised, \textasciitilde10 µm
 cracked surfaces on pyrite and marcasite that are heated in open
 air (open-air marcasite not shown), and for arsenopyrite heated in a closed capsule without a
@@ -812,20 +664,12 @@ reaction being suppressed, supporting the use of this method for helium step hea
 
 The central finding of this chapter's step heat experiments
 (\S\ref{ch3-sulfide-step-heat-experiments}) is that pyrite (and to a lesser extent, arsenopyrite) are extraordinarily retentive of
-helium against thermal loss: cumulative fractional yields never exceeded 5\% for any pyrite or
-arsenopyrite experiment, even after repeated heating cycles at temperatures between 500-600 \textdegree C. These cumulative fractional yields are difficult to interpret without a reference 
-diffusive timescale, so these step heat results are contextualized against the helium retentivity of 
-other phases in Fig.~\ref{fig:ch3-fo-comparison}. This in effect places the step heat experiments of
-the sulfides of this study on the same diffusive-dose axis as
-step heat experiments of several other minerals that are often used for U-Th/He dating: single-crystal and polycrystalline hematite, vacuum- and
-hydrothermally-degassed goethite, zircon, and monazite. To do this, the activation energy of hematite 
-from \citet{farley2018} is used to convert the time and temperature of each step heat into a cumulative diffusive time, expressed as a Fourier number ($Fo = \frac{D}{a^2}_{\mathrm{ref}}t$). 
-The Fourier number can also be thought of as a dimensionless diffusive time, real time divided by the diffusive timescale of a reference domain, $\tau = \frac{a^2}{D}$. $\tau$ here is
-referenced to a 1 $\mu$m single-crystal hematite domain. The aim of such a plot is to flatten complex heating histories into a single value so that 
-phases with complex helium migration behavior can be compared on a common scale. Admittedly, this is not
-strictly correct because the activation energies of different phases (and indeed diffusive domains within a single phase) are not identical; however, this plot preserves the relative ordering of phases
-regardless of the choice of reasonable activation energy: we tested 149-171 kJ/mol. Therefore, this plot is a useful tool for comparing the relative retentivity of different phases, 
-even though the absolute diffusive dose is not strictly correct.
+helium against thermal loss: cumulative fractional yields
+never exceeded 5\% in any experiment, even after repeated heating at 500--600\textdegree C. To
+compare these yields with other minerals heated on different schedules, we convert each step's
+time and temperature to a Fourier number, $Fo = (D/a^2)_\mathrm{ref}\,t$, for a 1~$\mu$m
+single-crystal hematite domain \citep{farley2018} (Fig.~\ref{fig:ch3-fo-comparison}). Because phases
+differ in activation energy, this is only an approximate diffusive dose, but the ranking of phases is the same regardless of activation energies within 149--171~kJ/mol. 
 
 On this comparison, pristine pyrite sits at the retentive extreme of the compilation, at diffusive
 doses orders of magnitude beyond where the reference 1~$\mu$m single-crystal hematite domain
@@ -846,37 +690,12 @@ Gympie case studies (\S\ref{ch3-results-kiddcreek-ages}, \S\ref{ch3-results-gymp
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{Fo_Plot_hematite_ref_SulfideMineralComparison.pdf}
-  \caption{Cumulative fractional He yield vs. cumulative diffusive time
-  (Fourier number, $Fo = D_{\mathrm{ref}}t/a_{\mathrm{ref}}^2$) for each
-  heating step of every experiment plotted, referenced to a common 1
-  $\mu$m single-crystal hematite domain diffusivity \citep{farley2018}
-  ($\ln(D_0/a^2) = 0.66$, $E_a$ = 171 kJ/mol). Expressing step power this
-  way, rather than as raw time or temperature, puts experiments run under
-  very different heating schedules, temperatures, and durations onto one
-  common, directly comparable dose axis: a phase reaching a given
-  cumulative yield only at a much larger $Fo$ is more helium-retentive
-  than one reaching the same yield at a smaller $Fo$, regardless of how
-  either was actually heated. Because cumulative fractional yield is
-  dimensionless, isotope-specific normalization is not required to
-  combine step heats of different helium isotopes on one axis: $^3$He
-  step heats of proton-irradiated pyrite, arsenopyrite, zircon,
-  monazite, and vacuum-degassed hematite/goethite are plotted alongside
-  $^4$He step heats of the (non-irradiated, isotope-dilution-quantified)
-  Rustenburg pyrite and the hydrothermally degassed goethite. Plotted
-  data: this chapter's own sulfur-buffered pyrite and arsenopyrite step heats; 11
-  vacuum step heat aliquots of polycrystalline hematite from the Grand
-  Canyon, Arizona \citep{farleyflowers2012} and the Gogebic Range,
-  Michigan \citep{farleymckeon2015}; 9 vacuum step heat aliquots of
-  polycrystalline goethite (Win-06-01b and Cap\~ao, Minas Gerais, Brazil)
-  \citep{monteiro2017,farley2024}; the hydrothermal step heat of Win-06-01b
-  goethite from Chapter~\ref{ch:goethite} of this dissertation; and
-  proton-irradiated zircon \citep{guenthner2013} and synthetic monazite
-  \citep{farley2007} step heats. The dashed black reference curve is the
-  forward-diffusion cumulative-yield curve for the reference 1 $\mu$m
-  hematite domain itself (i.e., $Fo$ vs. its own resulting cumulative
-  yield, with no data plotted against it), included so every other
-  curve's retentivity can be read directly relative to this single
-  benchmark.}
+  \caption{Cumulative fractional helium yield vs.\ cumulative diffusive time (Fourier number,
+referenced to a 1~$\mu$m single-crystal hematite domain; \citealp{farley2018}) for step heats of
+pyrite and arsenopyrite (this study), polycrystalline hematite \citep{farleyflowers2012,farleymckeon2015},
+vacuum-degassed goethite \citep{monteiro2017,farley2024}, goethite degassed under water saturated conditions
+(Chapter~\ref{ch:goethite}), zircon \citep{guenthner2013} and monazite \citep{farley2007}. The
+dashed curve is the yield curve of the hematite reference domain.}
   \label{fig:ch3-fo-comparison}
 \end{figure}
 
@@ -888,10 +707,9 @@ high helium retentivity, and for those experiments only a very small
 fraction of the total yield evolved (\textless5\% for the arsenopyrite
 and Rustenburg pyrite; \textless3\% for the Leadville pyrite), similarly
 to previous work on highly helium retentive phases such as baddeleyite
-\citep{baughmanflowers2018}. For these sulfides, a
-mechanism responsible for bulk helium loss besides desulfurization
-cannot be identified. For some well-studied phases like zircon and
-titanite, Arrhenius plots of the earliest fractions of evolved helium
+\citep{baughmanflowers2018}. 
+
+It is unclear to what extent these data capture the bulk helium loss systematics for these retentive sulfides. For some well-studied phases like zircon and titanite, Arrhenius plots of the earliest fractions of evolved helium
 often reflect processes or conditions that are accessory to the bulk
 mechanism for helium migration through the mineral, such as radiation
 damage annealing or surface roughness \citep{reinersfarley1999,
@@ -900,46 +718,26 @@ migration through the pristine mineral is volume diffusion. These
 apparent departures from the bulk helium migration behavior can be
 caused by properties of natural samples, like surface roughness or
 fine-scale cracks and fractures \citep{reinersfarley1999} that produce
-complex grain size distributions even in carefully sieved, (apparently)
-single grains. Contrastingly, some other complexities in the helium loss
-behavior at early loss fractions can be ephemeral and altered during
-experimental heating, such as the annealing of radiation damage \citep{shusterfarley2009}. For radiation damaged samples, understanding the
-migration behavior of helium before and during annealing is essential to
-understand the sample's retentivity in nature and
-therefore the earliest fraction of helium evolved in step heats is the
+complex grain size distributions even for carefully sieved
+single grains. Other properties revealed in early helium release fractions, such as radiation damage, are themselves permanently altered during
+experimental heating, e.g., through processes such as the annealing of crystalline defects \citep{shusterfarley2009}. For studying the relationship between radiation damage and helium retentivity in particular, the earliest fraction of helium evolved in step heats is the
 focus of many studies \citep{shusterfarley2009,flowers2009,flowers2007,shuster2006}.
 
 The fraction of total helium evolved before the predominant migration
-mechanism's behavior can be characterized in helium step heats varies:
-\citet{guenthner2013} show that significantly non-zero delta or
-ln(r/r0) values persist in zircon until about 2\% of the total helium is
-degassed for typical natural samples; \citet{reinersfarley1999} observe
-apparent diffusivities of helium in titanite converging to linearity
-after 5\% of the total helium is evolved. Similar experiments
-on proton-irradiated synthetic samples seem not to be marred by the same
-complexities: helium step heat data for synthetic monazite converge
-nearly immediately to a linear array at very low cumulative helium loss
-fractions \citep{farley2007}.
-
-The step heat experiments on pyrite and arsenopyrite in this study would
+mechanism's behavior becomes obvious in helium step heats varies:
+for natural zircon and titanite, departures from linear Arrhenius behavior persist until
+about 2--5\% of the helium is released \citep{reinersfarley1999,guenthner2013}, whereas
+proton-irradiated synthetic monazite converges almost immediately \citep{farley2007}. The step heat experiments on pyrite and arsenopyrite in this study would
 have benefited from longer steps at high temperature to degas more
 helium to better understand the bulk behavior of helium, but even at
 small loss fractions some key observations about helium loss in sulfides
-can be made.
+can be made. For example, the consistent decrease in delta values for the apparent diffusivity of helium for all pyrite samples suggest that these experiments are interrogating the least retentive domains, if radiation damage or surface roughness are affecting these measured apparent diffusivities \citep{reinersfarley1999,shuster2006,guenthner2013}
 
 \subsection{Comparison of Helium Step Heat Experiments of Natural Pyrites}\label{ch3-compare-pyrites-discussion}
 
-In this work, four encapsulated, sulfur-buffered aliquots of pyrite
-taken from two localities are subjected to helium step heat experiments.
-Step heats for the three irradiated pyrites from Leadville, CO are
-broadly similar, but contrast markedly with step heats of non-irradiated
-pyrite from Rustenburg, South Africa; therefore, differences between
-pyrites of different localities are discussed before the variation within
-the aliquots from Leadville, CO.
+Both Rustenberg and Leadville samples follow the expectations for helium release governed by MDD systematics as described by \citet{farley2018} and \citet{lovera1991}: when referenced against their respective activation energies, their delta (or $r/r_{0}$) plots record a clear monotonic decrease with cumulative fractional yield (Figs.~\ref{fig:ch3-pyrite-delta-compilation}~and~\ref{fig:ch3-rustenburg-delta}). 
 
-Radiogenic helium evolution during step heats of octahedral pyrite from
-Rustenburg, South Africa shows that this sample is less retentive than
-the pyritohedral pyrite from Leadville, Colorado (Fig.~\ref{fig:ch3-pyrite-delta-compilation}).
+Rustenburg samples are less retentive than the Leadville, Colorado samples (Fig.~\ref{fig:ch3-pyrite-delta-compilation}).
 Apparent diffusivities of these samples also have distinct
 geometries when plotted in an Arrhenius plot. The Rustenburg pyrite
 shows a striking feature of very steep slopes (corresponding to an
@@ -948,63 +746,33 @@ retrograde-prograde heating cycles at temperatures lower than the
 previous maximum temperature step heat, whereas the maximum apparent
 diffusivity for a given temperature seemed to follow a much shallower
 slope, similar to the lower activation energy of the Leadville, CO pyrite: \ChThreeLVCOEa\ $\pm$ \ChThreeLVCOEaErr\
-kJ/mol. This upper, low activation envelope parallels the Leadville array but sits at higher $D/a^2$, matching the expectation if the same bulk process operated in both samples over smaller effective domains in the Rustenburg pyrite, however the high activation energy suggests a distinct helium release mechanism. 
+kJ/mol. This upper, low activation envelope parallels the Leadville array but sits at higher $D/a^2$, matching the expectation if the same bulk process operated in both samples over smaller effective domains in the Rustenburg pyrite, however the higher activation energy may point towards a distinct helium release mechanism. 
 
-The geometry of the step heats in an Arrhenius
-plot for the irradiated Leadville, CO pyrite is generally simpler:
-generally slowly decreasing in a delta plot, or for isothermal steps
-(Fig.~\ref{fig:ch3-pyrite-delta-compilation}) as would be expected for helium release governed by
-MDD systematics \citep{farley2018}.
-
-Natural pyrite is known to develop fractures and crystalline
-dislocations in metamorphic and experimental conditions \citep{gill1969,
-mcclayellis1983,barrie2011}. Abundant fractures of
-micron-scale widths were clearly visible in the Rustenburg pyrite of
-this study (Fig.~\ref{fig:ch3-rustenburg-control-fractures}). Those pyrites were surprisingly easy to crush,
-presumably breaking easily along fine pre-existing fractures. Although
-pyrites from Leadville are known to be associated with faulted
-dolomites, especially along deformation planes which likely served as
-pathways for mineralizing hydrothermal fluids \citep{nash1979}, the samples
-used here were exceptionally sturdy and visually homogeneous under SEM.
-Rare veins and coatings of dolomite within and around the pyrites were
-present but were avoided when preparing the sample for irradiation.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.6\textwidth]{BVPY_control_2um2.pdf}
-  \caption{Secondary-electron SEM image of Rustenburg (Bushveld
-  Complex) pyrite prior to heat treatment (control), showing the
-  pervasive, micron-scale fractures characteristic of this sample
-  (\S\ref{ch3-compare-pyrites-discussion}). These fractures likely subdivide each grain into effective diffusion domains much smaller than the grain itself (\S\ref{ch3-compare-pyrites-discussion}).}
-  \label{fig:ch3-rustenburg-control-fractures}
-\end{figure}
-
-We attribute the lower helium retentivity of the Rustenburg pyrite to a smaller effective diffusion
-domain size, due to pervasive micron-scale fractures within the sample (Fig.~\ref{fig:ch3-rustenburg-control-fractures}). A smaller domain size does not,
+Deformation of the Rustenberg pyrite may offer an explanation for the difference in retentivity between the two samples. Pyrite develops fractures and dislocations during deformation
+\citep{gill1969,mcclayellis1983,barrie2011}. The Rustenburg pyrite contains abundant micron-scale
+fractures (Fig.~\ref{fig:ch3-rustenburg-control-fractures}) and crushed easily, whereas the
+Leadville pyrite was mechanically robust and homogeneous under SEM. Fractures may have reduced the effective diffusion domain size for the Rustenberg pyrite relative to the Leadville pyrite. A smaller domain size does not,
 however, explain the steeper apparent activation energy on retrograde steps. We cannot confidently offer a mechanistic
 interpretation for this feature from a single experiment. It might reflect a change in the
 sample during heating (e.g. annealing of fractures) or be complicated by heterogeneously distributed radiogenic \textsuperscript{4}He. Step heat experiments on
 proton-irradiated, deformed pyrite could distinguish these possibilities.
 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{BVPY_control_2um2.pdf}
+  \caption{Secondary electron image of unheated Rustenburg pyrite showing micron-scale fractures.}
+  \label{fig:ch3-rustenburg-control-fractures}
+\end{figure}
+
 \subsection{Leadville, CO Pyrite: Effects of Grain Size and Sulfur Liquid}\label{ch3-leadville-pyrite-sulfur-liquid-control}
 
-Three helium step heat experiments for the irradiated Leadville, CO
-pyrite are discussed here. Grain size was varied by a factor of 2
-between a half-prism width of 200 microns for LVCOPy230630 and 400
-microns for BigLVCOPy230707 to investigate the dependence of
-helium migration in pyrite on grain size. The aim of the third experiment,
-112123LVCOPyIrr, was to test the effect of isolating the pyrite from the
-liquid sulfur during the experiment to investigate the role of
-dissolution and (re)crystallization of pyrite by the ampoule's sulfur
-fluid. Silica glass shards were added to this ampoule below and above
-the pyrite aliquot, forcing the pyrite grains to remain in the middle of
-the ampoule, and not at the edges/bottom, where sulfur liquid is
-presumed to accumulate. All three samples overlap in their Arrhenius plots (Fig.~\ref{fig:ch3-sulfide-arrhenius-compilation}),
-and all three samples record declining diffusivities consistent with MDD systematics (Fig.~\ref{fig:ch3-pyrite-delta-compilation}). 
-The larger grained aliquot recorded lower cumulative fractional yields at these common apparent diffusivities. 
-The smaller-grained aliquots, LVCOPy230630 and 112123LVCOPyIrr,
-have essentially identical delta plots (Fig.~\ref{fig:ch3-pyrite-delta-compilation}), 
-providing no evidence for a sulfur-liquid control in driving helium loss for these experiments. 
+Grain size differed by a factor of two between LVCOPy230630 (200~$\mu$m half-prism width) and
+BigLVCOPy230707 (400~$\mu$m), and in 112123LVCOPyIrr glass shards kept the pyrite grains out of the sulfur
+liquid. All three experiments overlap on the Arrhenius plot and record declining delta values
+consistent with MDD behavior (Figs.~\ref{fig:ch3-sulfide-arrhenius-compilation}
+and~\ref{fig:ch3-pyrite-delta-compilation}). The two smaller-grained aliquots have nearly identical
+delta plots, so contact with sulfur liquid had no resolvable effect.
 
 Very little helium was evolved from any of the exceptionally retentive Leadville pyrite samples: none evolved
 more than 3\% of its cumulative fractional yield, in spite of the intense heating schedules (at temperatures up to 600\textdegree C) they were subjected to.
@@ -1012,7 +780,6 @@ The three experiments differ only in their delta plots. Because their Arrhenius 
 least retentive domains sampled in these experiments do not scale with grain size, but they hold a
 smaller proportion of the helium in the larger-grained aliquot. With one aliquot of each grain size
 and less than 3\% of the helium released, these data only weakly constrain what these domains are (Fig.~\ref{fig:ch3-pyrite-delta-compilation}).
-
 
 \subsection{Relevance of Helium Step Heat Data of Encapsulated,
 Sulfur-Buffered Sulfides in Nature}
@@ -1028,29 +795,25 @@ helium in the Uzelga pyrite was retained through metamorphism.
 
 \subsection{Arsenopyrite}\label{ch3-discussion-arsenopyrite}
 
+Arsenopyrite (FeAsS) has a distorted marcasite structure whose distortion, and therefore presumably
+its helium diffusivity, varies with arsenic content \citep{morimotoclark1961}.
+
 Arsenopyrite (FeAsS) adopts a distorted, lower-symmetry variant of the
 marcasite structure in which arsenic substitutes irregularly for sulfur
 \citep{morimotoclark1961}, in contrast to pyrite's simple cubic lattice. 
 Because the degree of distortion scales with arsenic content \citep{morimotoclark1961},
-helium diffusion is likewise expected to vary with composition. 
-Unfortunately, equilibrium arsenopyrite composition is not
-itself fixed: arsenic content increases systematically with formation
-temperature \citep{barton1969,morimotoclark1961}, so the same
-crystal-chemical property expected to govern helium retentivity should
-also vary with an arsenopyrite sample's thermal history, complicating
-any attempt to generalize helium retentivity from a single experimental
-aliquot to arsenopyrite as a mineral species. Similarly, the composition of the arsenopyrite subjected to
-step heats herein may itself have changed during the experiment, further distancing 
-these experimental results from helium loss from arsenopyrite in nature.
+helium diffusion is likewise expected to vary with composition. Arsenopyrite's equilibrium
+arsenic content in turn increases with formation temperature \citep{barton1969,morimotoclark1961},
+so retentivity may differ between samples, and the composition of an arsenopyrite sample could change during
+a step-heat experiment. One experiment cannot characterize arsenopyrite as a species.
 
 A more specific concern arises from the buffer itself. The thermochemical data of
-\citet{barton1969} (Fig. 2) predict that arsenopyrite in contact with a liquid of realgar composition reacts
-with it to form pyrite, enriching the liquid in arsenic until it is in equilibrium with
+\citet{barton1969}, Fig. 2, predict that arsenopyrite in contact with a liquid of realgar composition reacts to form pyrite, enriching the liquid in arsenic until it is in equilibrium with
 arsenopyrite. In practice, the reaction may not proceed that far: pyrite formed at the grain boundary is itself in
 equilibrium with the liquid and may armor the remaining arsenopyrite. Either way, helium released
 from the arsenopyrite during the experiment would have to cross a pyrite rim, which this study shows
 to be highly retentive. The arsenopyrite step heat may therefore overstate the helium retentivity of
-arsenopyrite, and we interpret it qualitatively only. Future step heat experiments on arsenopyrite should instead be buffered with pure arsenic, which is in equilibrium with
+arsenopyrite, and we interpret it qualitatively only. Future step heat experiments on arsenopyrite should instead be buffered with pure arsenic or an arsenic-rich S-As liquid which is in equilibrium with
 arsenopyrite at the experimental conditions.
 
 With these caveats, the step heat results obtained here
@@ -1064,24 +827,16 @@ reported by \citet{yakubovich2019}.
 Qualitatively, the arsenopyrite experiment plots within the range of the most retentive zircon (Fig.~\ref{fig:ch3-fo-comparison}; \citealp{guenthner2013}), although for the reasons above
 these results may overstate the retentivity of arsenopyrite.
 
-\subsection{Thermal Helium Migration Systematics for Other Sulfides}
-
-Discussion of the thermal helium migration systematics of the four
-remaining, non-pyrite/arsenopyrite sulfides of this study (chalcopyrite,
-chalcocite, sphalerite, and galena) is given in the Supplementary Information
-(\S\ref{sec:ch3-SI}); neither copper sulfide nor galena is considered a
-promising U-Th/He geochronometer or helium isotope target.
-
 \subsection{Origin of Radiogenic Helium in Sulfides}\label{ch3-discussion-radiogenic-he-origin}
 
-Backscattered-electron imagery of the Kidd Creek arsenopyrite/pyrite directly shows a surprising abundance of apatite inclusions. Superficially, hand-picked crystals appear as optically clean, blocky euhedral
-crystals with smooth, striated faces (Fig.~\ref{fig:ch3-kidd-creek-arsenopyrite-twin}), but in
-cross-section the same grains, set within a finer silicate groundmass, incorporate
+Backscattered-electron imagery of the Kidd Creek arsenopyrite/pyrite revealed apatite inclusions. Superficially, hand-picked crystals appear as optically clean, blocky euhedral
+crystals with smooth, striated faces, but in
+cross-section these same grains are shown to incorporate
 abundant small inclusions rather than being the pure, homogeneous sulfide
-their exteriors suggest (Fig.~\ref{fig:ch3-kcpy-groundmass}). For the Kidd Creek sulfides, these inclusions are dominantly apatite
+their exteriors suggest (Fig.~\ref{fig:ch3-kcpy-surface-section). For the Kidd Creek sulfides, these inclusions are dominantly apatite
 (Fig.~\ref{fig:ch3-kcpy-apatites}), ranging in
 size from sub-6 micron grains at the limit of SEM resolution up to
-$\sim$30 micron half-width. The Gympie arsenopyrite similarly are optically clean, euhedral single crystals, yet they host their own texturally distinct population of inclusions. SEM imagery
+$\sim$30 micron half-width. The Gympie arsenopyrite similarly are optically clean, euhedral single crystals, yet they host their own texturally distinct population of rutile and feldspar inclusions. SEM imagery
 (Fig.~\ref{fig:ch3-gympie-inclusions}) shows abundant blocky feldspar and smaller, equant
 rutile inclusions which could host significant U-Th.
 
@@ -1123,10 +878,7 @@ Because included phases may contain significant U and Th, digestion protocols mu
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{GYMPS2.pdf}
-  \caption{Backscattered-electron image of Gympie arsenopyrite showing
-  abundant fine, needle-like rutile inclusions and much larger, blocky feldspar inclusions. 
-  Ineffective rutile digestion is implicated in the anomalously old ages discussed in
-  \S\ref{ch3-results-gympie-ages}.}
+  \caption{Backscattered-electron image of Gympie arsenopyrite showing blocky rutile inclusions and much larger feldspar inclusions.}
   \label{fig:ch3-gympie-inclusions}
 \end{figure}
 
@@ -1177,7 +929,7 @@ $253 \pm 45$~Ma, n=5; unleached $263 \pm 28$~Ma, n=6), so we regard it as a harm
 step. The ages do not correlate with any measured chemical property of the aliquots (eU, U, Th, Sm,
 Th/U, Zr, As, Cu, Ag, Sb, or Ti ; $p \geq 0.2$, n=11). We therefore attribute the scatter mainly to methodological sources
 that are not captured by the analytical uncertainties, potentially including the atmospheric correction
-for helium-poor aliquots and incomplete digestion of U-Th bearing inclusions. A digestion protocol utilizing HF would be more likely to completely recover a sample's uranium and thorium inventory, but it was not practical in this work because the silica glass encapsulating the samples contained significant uranium and thorium (of order 10 ppb). A more comprehensive acid digestion protocol that uses HF to digest the entire ampoule has already been adopted by \citet{yakubovich2021}, but they have not accounted for the potential for U-Th contamination from the glass ampoule. Future studies may address this challenge by sourcing more pure silica glass and designing an approach to correct for this glass contribution of uranium and thorium after dissolution with HF. 
+for helium-poor aliquots and incomplete digestion of U-Th bearing inclusions. A digestion protocol utilizing HF would be more likely to completely recover a sample's uranium and thorium inventory, but it was not practical in this work because the silica glass encapsulating the samples contained significant uranium and thorium (of order 10 ppb). A more comprehensive acid digestion protocol that uses HF to digest the entire ampoule has already been adopted by \citet{yakubovich2021}, but they have not accounted for the potential for U-Th contamination from the glass ampoule. Future studies may address this challenge by sourcing more pure silica glass and designing an approach to correct for this glass contribution of uranium and thorium after dissolution with HF. The precision and accuracy of the Durango apatite standard aliquots measured using this protocol (weighted average age: mass $>$0.5 mg, 32.1 $\pm$ 0.2 Ma) suggests that higher methodological precision should be possible (Fig.~\ref{fig:ch3-durango-age-vs-ra}).
 
 The mean age, $258 \pm 35$~Ma (1$\sigma$), lies between the $\sim$235~Ma K/Ar age of alteration
 associated with the auriferous veins \citep{holcombe1997} and the $\sim$297--307~Ma Ar/Ar ages of
@@ -1187,8 +939,7 @@ consistent with independent constraints at Gympie, but they are too scattered to
 \section{Conclusions}\label{sec:ch3-conclusions}
 
 Sulfide geochronology has so far relied almost entirely on the Re-Os
-system, which is compositionally restricted to a handful of phases and
-analytically restricted to a few specialized laboratories
+system, which is restricted to a handful of phases and specialized laboratories
 (\S\ref{sec:ch3-introduction}). This chapter tested whether U-Th/He
 dating of pyrite and arsenopyrite can serve as an accessible complement to Re-Os geochronology
 through a set of sulfur-buffered helium step heat experiments designed to characterize the underlying
@@ -1201,15 +952,14 @@ diffusive-dose axis, pristine pyrite is comparable to monazite and more retentiv
 hematite, and goethite (Fig.~\ref{fig:ch3-fo-comparison}). Arsenopyrite also appears to be relatively
 retentive (comparable to zircon) but these data may be biased toward high retentivity by the growth of
 a pyrite rim during the experiment (\S\ref{ch3-discussion-arsenopyrite}). Galena and the copper
-sulfides are far less retentive or could not be stabilized, and are less promising U-Th/He targets
+sulfides are far less retentive or could not be stabilized, and therefore are less promising U-Th/He targets
 (\S\ref{ch3-si-cu-pb-sulfides}).
 
 The step heat data also indicate that brittle deformation lowers the helium retentivity of pyrite. The
 fractured Rustenburg pyrite is less retentive than the visually homogeneous, irradiated Leadville
 pyrite, which we attribute to smaller effective diffusion domains, and it records a steeper apparent
 activation energy on retrograde steps (\ChThreeRustEa\ $\pm$ \ChThreeRustEaErr\ vs.\
-\ChThreeLVCOEa\ $\pm$ \ChThreeLVCOEaErr\ kJ/mol). The origin of this high activation energy feature present in retrograde sequences of the Rustenburg pyrite (and not in the comparatively pristine Leadville pyrite) cannot be resolved from one
-experiment (\S\ref{ch3-compare-pyrites-discussion}). Within the Leadville suite, contact with sulfur liquid had no resolvable effect on helium loss, and the
+\ChThreeLVCOEa\ $\pm$ \ChThreeLVCOEaErr\ kJ/mol). The origin of this high activation energy feature present in retrograde sequences of the Rustenburg pyrite (and not in the comparatively pristine Leadville pyrite) is not resolved by this work (\S\ref{ch3-compare-pyrites-discussion}). Within the Leadville suite, contact with sulfur liquid had no resolvable effect on helium loss, and the
 larger-grained aliquot held a smaller proportion of its helium in the least retentive domains
 (\S\ref{ch3-leadville-pyrite-sulfur-liquid-control}).
 
@@ -1223,15 +973,15 @@ Ma apatite cooling age \citep{sturrock2024}. The diffusion parameters determined
 Gympie arsenopyrite ages range from 191 to 306~Ma (mean $258 \pm 35$~Ma, 1$\sigma$, n=11;
 \S\ref{ch3-results-gympie-ages}), consistent with the $\sim$235--307~Ma span of independent age
 constraints, but with scatter well beyond analytical uncertainty that we attribute mainly to
-methodological sources such as incomplete digestion. Both of these test cases showed that euhedral, crystalline sulfides may appear homogeneous on the outside, but contain abundant inclusions that can be important sources of uranium and thorium that may require a digestion protocol that is distinct from their sulfide host. 
+methodological sources such as incomplete digestion or atmospheric helium entrainment. Both of these test cases showed that euhedral, crystalline sulfides may appear homogeneous on the outside, but contain abundant inclusions that can be important sources of uranium and thorium that may require a digestion protocol that is distinct from their sulfide host. 
 
 These results support further development of pyrite and arsenopyrite U-Th/He dating
 as a complement to Re-Os geochronology in multistage sulfide
 systems, yet the method remains immature and the helium loss systematics of sulfides in nature remain poorly understood. Future work may include:
 \begin{enumerate}
-	\item dating samples from localities with well-understood thermal and metamorphic histories to better understand the circumstances under which helium is lost within these sulfides in nature, especially samples that are known to have recrystallized during metamorphic or metasomatic events.	
-	\item improving acid digestion protocols to dissolve sulfides with complex and diverse inclusions without introducing U-Th 
-	\item improving protocols to degas atmospheric helium entrained by the silica glass ampoule 
-	\item conducting buffered step heat experiments that more-effectively stabilize arsenopyrite using a pure arsenic buffer rather than a realgar buffer (see Fig. 2 of \citet{barton1969}).
+	\item dating more samples from localities with well-understood thermal and metamorphic histories to better understand the circumstances under which helium is lost within these sulfides in nature, especially samples that are known to have recrystallized during metamorphic or metasomatic events.	
+	\item improving acid digestion protocols to dissolve sulfides with complex and diverse inclusions that minimizes and handles U-Th contamination from the silica glass ampoule
+	\item improving protocols to degas atmospheric helium entrained by the silica glass ampoule without degassing the samples
+	\item conducting buffered step heat experiments that more-effectively stabilize arsenopyrite, potentially using a pure As or As-rich liquid buffer rather than a realgar buffer (see Fig. 2 of \citet{barton1969}).
 
 

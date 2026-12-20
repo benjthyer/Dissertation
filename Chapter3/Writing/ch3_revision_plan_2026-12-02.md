@@ -712,8 +712,6 @@ The footnotes already define * and †. Drop `ROUNDING_CAPTION`.
 
 **Helium per gram.** The spreadsheet's per-mass column (`'4He ncc/mg meas.'`, index 2) is the *measured*, not atmosphere-corrected, value. I'd report atmosphere-corrected ⁴He per gram, computed from column 17 ('1Ra atm-corrected 4He (ncc)') divided by mass (column 1), in ncc/g or nmol/g, because it is the quantity the age is computed from. Code: add `he4corr=17` to `COLS`; in `data_row_main` and `data_row_full` replace `fmt(g(row,'he4'), …)` with the per-gram value; change `('$^4$He', '(ncc)')` to `('$^4$He', '(ncc/g)')` in `MAIN_COLS` and `FULL_COLS`; regenerate. Use the weighed mass, as for eU.
 
-Also update Results › Gympie (line 853–855), which quotes ⁴He in ncc/mg; once the table is per gram, give those values in the same unit.
-
 ### 8.8 U and Th in sulfides: remove the assertions (Ken #10 and related notes)
 
 §5 and 3i already delete the passage Ken quotes (lines 1171–1178), the "essentially non-radiogenic" sentence (1177–1178, the only instance of "non-radiogenic"), and the conclusion "Neither pyrite nor arsenopyrite itself hosts appreciable U or Th…" (1380–1383). Ken's point that eU ~1 ppm is high means nothing in the chapter should imply the opposite. Four further places assert, rather than show, that inclusions carry the U and Th:
